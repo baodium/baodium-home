@@ -34,8 +34,6 @@ jobs:
 
   copy-lint:
     runs-on: ubuntu-latest
-    # Soft until Phase 2 content/copy work.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

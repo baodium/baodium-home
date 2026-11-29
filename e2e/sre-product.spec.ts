@@ -10,10 +10,10 @@ test("homepage preserves the portrait introduction and direct reading links", as
     page.getByRole("region", { name: "Introduction" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Read the book for free", exact: true }),
+    page.getByRole("link", { name: "Read Chapter 1 free", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Chapter 1 lab", exact: true }),
+    page.getByRole("link", { name: "Try an incident", exact: true }),
   ).toBeVisible();
   expect(
     await page.evaluate(
@@ -41,7 +41,7 @@ test("guided lessons list all eight lessons and link each to a product incident"
   await page.goto("/sre-labs/instrument");
   await expect(
     page.getByRole("navigation", { name: "Breadcrumb" }),
-  ).toContainText("Labs/Guided lessons");
+  ).toContainText("Labs/Lessons");
 });
 
 test("guided cascade recovers, replays the same evidence and records assessed completion", async ({

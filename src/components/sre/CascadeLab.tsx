@@ -972,7 +972,7 @@ function CascadeSession({
                 elapsed clock time and resulting evidence are reproduced.
               </p>
               <Link href="/sre-labs" className="product-text-link">
-                Back to guided lessons
+                Back to lessons
               </Link>
             </section>
           ) : null}

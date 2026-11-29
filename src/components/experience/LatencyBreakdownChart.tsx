@@ -68,7 +68,7 @@ export function LatencyBreakdownChart({ snap }: { snap: EngineSnapshot }) {
           <h3 className="font-serif text-lg text-[color:var(--exp-fg)]">Where the time goes</h3>
           <p className="mt-1 max-w-xl text-sm leading-relaxed text-[color:var(--exp-muted)]">
             Each completion splits into caller time on Product Page, acquire wait at the shared
-            pool, and the database hold. Time spent waiting for a pool connection is not counted in Product Page's own latency.
+            pool, and the database hold. Time spent waiting for a pool connection is not counted in Product Page latency.
           </p>
         </div>
         {last ? (

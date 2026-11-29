@@ -19,7 +19,7 @@ test("labs domain redirects to apex while the main homepage stays separate", asy
   expect([301, 308]).toContain(redirect.status());
   expect(redirect.headers().location).toBe("/labs/exercises");
   const home = await request.get("/");
-  expect(await home.text()).toContain("Read the book for free");
+  expect(await home.text()).toContain("Read Chapter 1 free");
 });
 
 test("coding roadmap filters and links to real exercises", async ({ page }) => {

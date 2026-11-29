@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "prebuild": "node scripts/convert-manuscript.mjs && node scripts/enhance-book-html.mjs",
+    "prebuild": "npm run content:validate && node scripts/convert-manuscript.mjs && node scripts/enhance-book-html.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "content:validate": "npx --yes tsx content/validate.ts",
     "copy:lint": "node scripts/copy-lint.mjs",
     "test:e2e": "playwright test",
     "convert-book": "node scripts/convert-manuscript.mjs",
@@ -58,7 +59,8 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "shiki": "^4.5.0",
-    "unified": "^11.0.5"
+    "unified": "^11.0.5",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@lhci/cli": "^0.15.1",

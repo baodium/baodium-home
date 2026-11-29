@@ -269,7 +269,7 @@ export function SreExperience({ lab }: { lab: SreLabId }) {
                   <>
                     {" "}
                     Completion saved in this browser.{" "}
-                    <Link href="/sre-labs">Back to guided lessons</Link>
+                    <Link href="/sre-labs">Back to lessons</Link>
                   </>
                 ) : null}
               </motion.p>

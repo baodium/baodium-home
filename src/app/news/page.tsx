@@ -6,14 +6,12 @@ import { site } from "@/data/site";
 import { at } from "@/lib/strict";
 
 export const metadata: Metadata = {
-  title: "News",
-  description:
-    "Featured news.",
+  title: "Press and milestones",
+  description: "Press and milestones from Baodium and Adewale Obadimu.",
   alternates: { canonical: `${site.url}/news` },
   openGraph: {
-    title: "News · Baodium",
-    description:
-      "Featured news.",
+    title: "Press and milestones · Baodium",
+    description: "Press and milestones from Baodium and Adewale Obadimu.",
     url: `${site.url}/news`,
   },
 };
@@ -29,7 +27,7 @@ export default function NewsPage() {
         <div className="mx-auto max-w-5xl">
           <p className="text-base font-medium text-[#8d3d2c]">News</p>
           <h1 className="mt-5 max-w-[18em] font-[family-name:var(--font-lab-serif)] text-[clamp(2.6rem,5vw,4.15rem)] font-medium leading-[1.15] tracking-[-0.02em]">
-            Featured news
+            Press and milestones
           </h1>
 
           <Featured story={lead} banner />

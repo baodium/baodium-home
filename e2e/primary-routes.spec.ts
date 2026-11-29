@@ -38,7 +38,7 @@ test.describe("primary routes", () => {
     for (const label of ["SRE Labs", "Drills", "About"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toHaveCount(0);
     }
-    await expect(page.getByRole("link", { name: "Read the book for free" })).toHaveCount(1);
-    await expect(page.locator("#top").getByRole("link", { name: /Read the book for free/i })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Read Chapter 1 free" })).toHaveCount(1);
+    await expect(page.locator("#top").getByRole("link", { name: /Read Chapter 1 free/i })).toHaveCount(0);
   });
 });

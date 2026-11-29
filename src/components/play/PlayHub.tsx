@@ -43,10 +43,10 @@ export function PlayHub() {
                 <span className="absolute inset-0 rounded-full bg-[color:var(--drill-signal,#1b6b62)]" />
                 <span className="play-cue-ring absolute inset-0 rounded-full bg-[color:var(--drill-signal,#1b6b62)]" />
               </span>
-              Drills
+              Book labs
             </p>
             <h1 className="mt-5 max-w-3xl text-balance font-serif text-[clamp(2.4rem,5.6vw,4rem)] leading-[1.02] tracking-[-0.04em] text-ink">
-              Reliability drills from the book.
+              Short book-chapter scenarios.
             </h1>
             <p className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-muted">
               Five failures from{" "}
@@ -57,11 +57,11 @@ export function PlayHub() {
               cache miss sends every reader to Catalog, and acquire wait climbs
               while the query stays flat. The{" "}
               <Link href="/system-design/experience" className="text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink/50">
-                chapter labs
+                book labs
               </Link>{" "}
               and the{" "}
               <Link href="/labs" className="text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink/50">
-                product labs
+                incidents
               </Link>{" "}
               go through the same ideas with logs, traces, and code.
             </p>

@@ -249,7 +249,7 @@ export function OperationsLab({ kind }: { kind: OperationsKind }) {
             </p>
           )}
           <Link href="/sre-labs" className="product-text-link">
-            Back to guided lessons
+            Back to lessons
           </Link>
         </aside>
         <div className="ops-environment">

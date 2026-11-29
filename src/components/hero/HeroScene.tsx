@@ -1,61 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { KineticRoles } from "@/components/hero/KineticRoles";
-import { SignatureTrace } from "@/components/hero/SignatureTrace";
 import { Magnetic } from "@/components/Magnetic";
-import { book } from "@/data/writing";
+import { homeCopy } from "../../../content/copy/home";
 import { useHeroMotionOk, usePrefersReducedMotion } from "@/lib/motion-prefs";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** The trace finishes drawing into "Engineer" at LOCK_MS; that is when the word locks in. */
-const TRACE_DELAY = 1.15;
-const LOCK_MS = 1950;
-
 export function HeroScene({ hasVideo }: { hasVideo: boolean }) {
-  const ref = useRef<HTMLElement>(null);
-  const photoRef = useRef<HTMLDivElement>(null);
-  const wordRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const reduce = usePrefersReducedMotion();
   const motionOk = useHeroMotionOk();
-  const [active, setActive] = useState(-1);
-  const [locked, setLocked] = useState(false);
-  const [steering, setSteering] = useState(false);
-
-  useEffect(() => {
-    const lock = window.setTimeout(
-      () => {
-        setActive(0);
-        setLocked(true);
-      },
-      reduce ? 0 : LOCK_MS,
-    );
-    return () => window.clearTimeout(lock);
-  }, [reduce]);
-
-  const select = (index: number) => setActive(index);
-
-  /** The signal routes to whichever role sits nearest the pointer; on leave it rests there. */
-  const steer = (clientY: number) => {
-    const distances = wordRefs.current.map((node) => {
-      if (!node) return Infinity;
-      const rect = node.getBoundingClientRect();
-      return Math.abs(rect.top + rect.height / 2 - clientY);
-    });
-    const nearest = distances.indexOf(Math.min(...distances));
-    // A little hysteresis so the line doesn't flicker when the pointer sits between two words.
-    setActive((value) => {
-      const nearestDist = distances[nearest] ?? Infinity;
-      const currentDist = distances[value] ?? Infinity;
-      return value < 0 || nearestDist + 10 < currentDist ? nearest : value;
-    });
-  };
-
 
   // Depth: portrait (back) and type (front) drift against each other with the pointer.
   const px = useMotionValue(0);
@@ -69,19 +26,13 @@ export function HeroScene({ hasVideo }: { hasVideo: boolean }) {
 
   return (
     <section
-      ref={ref}
       aria-label="Introduction"
       onPointerMove={(event) => {
         if (event.pointerType !== "mouse") return;
-        if (locked && window.innerWidth >= 1024) {
-          if (!steering) setSteering(true);
-          steer(event.clientY);
-        }
         if (reduce) return;
         px.set(event.clientX / window.innerWidth - 0.5);
         py.set(event.clientY / window.innerHeight - 0.5);
       }}
-      onPointerLeave={() => setSteering(false)}
       className="grain relative isolate flex h-full min-h-0 flex-col overflow-hidden bg-night"
     >
       {/* Far plane: a flat warm field. No decorative gradient. */}
@@ -92,7 +43,6 @@ export function HeroScene({ hasVideo }: { hasVideo: boolean }) {
       <motion.div className="relative min-h-0 w-full flex-1 max-lg:mt-16 lg:absolute lg:inset-0 lg:h-full">
         <motion.div style={{ x: photoX, y: photoPY }} className="absolute -inset-6">
           <motion.div
-            ref={photoRef}
             initial={{ scale: 1.06 }}
             animate={{ scale: 1 }}
             transition={{ duration: 2.2, ease }}
@@ -114,11 +64,6 @@ export function HeroScene({ hasVideo }: { hasVideo: boolean }) {
         </motion.div>
       </motion.div>
 
-      {/* Near plane: the signature trace, drawn into the roles. */}
-      <div className="pointer-events-none absolute inset-0 z-[4] hidden lg:block">
-        <SignatureTrace sectionRef={ref} photoRef={photoRef} wordRefs={wordRefs} active={active} drawDelay={reduce ? 0 : TRACE_DELAY} instant={reduce} />
-      </div>
-
       <div className="relative z-[3] shrink-0 px-5 pb-6 sm:px-8 lg:absolute lg:inset-0 lg:flex lg:items-center lg:px-0 lg:pb-0">
         <div className="flex w-full flex-col gap-8 lg:ml-[max(2.5rem,calc((100vw-84rem)/2))] lg:mr-[max(1.5rem,calc((100vw-84rem)/2))] lg:max-w-[84rem] lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <motion.div
@@ -136,9 +81,8 @@ export function HeroScene({ hasVideo }: { hasVideo: boolean }) {
                 transition={{ duration: reduce ? 0 : 1.1, delay: reduce ? 0 : 0.2, ease }}
                 className="block text-[clamp(2rem,min(6.4vw,8vh),5.5rem)] font-semibold leading-[0.9] tracking-[-0.055em] text-cream"
               >
-                <span className="text-flame">BAODIUM</span>
+                <span className="text-flame">{homeCopy.h1}</span>
               </motion.span>
-              <KineticRoles active={active} wordRefs={wordRefs} onSelect={select} />
             </h1>
 
             <motion.p
@@ -147,8 +91,7 @@ export function HeroScene({ hasVideo }: { hasVideo: boolean }) {
               transition={{ duration: reduce ? 0 : 0.75, delay: reduce ? 0 : 1.15, ease }}
               className="mt-4 max-w-[28rem] text-[clamp(0.95rem,min(1.45vw,2.4vh),1.18rem)] leading-relaxed text-cream/90 lg:mt-6"
             >
-              Products, a system-design book, and labs that let you operate
-              the failures the chapters explain.
+              {homeCopy.paragraphPlain}
             </motion.p>
 
             <motion.div
@@ -159,10 +102,10 @@ export function HeroScene({ hasVideo }: { hasVideo: boolean }) {
             >
               <Magnetic>
                 <Link
-                  href={book.readPath}
+                  href={homeCopy.primaryHref}
                   className="btn btn-cream group relative min-h-12 overflow-hidden px-6 text-[0.95rem]"
                 >
-                  <span className="relative">Read the book for free</span>
+                  <span className="relative">{homeCopy.primaryCta}</span>
                   <ArrowRight
                     aria-hidden="true"
                     className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
@@ -171,10 +114,10 @@ export function HeroScene({ hasVideo }: { hasVideo: boolean }) {
                 </Link>
               </Magnetic>
               <Link
-                href="/system-design/experience/chapter-1"
+                href={homeCopy.secondaryHref}
                 className="inline-flex min-h-12 items-center gap-1.5 px-2 text-[0.95rem] text-cream/90 underline decoration-cream/40 underline-offset-4 transition-colors hover:text-cream hover:decoration-cream/70"
               >
-                Chapter 1 lab
+                {homeCopy.secondaryCta}
               </Link>
             </motion.div>
           </motion.div>

@@ -4,9 +4,9 @@ import { ArrowRight, Download } from "lucide-react";
 import { OBSERVABILITY_COURSE } from "@/lib/sre/observability-course";
 import { SreChrome } from "@/components/sre/SreChrome";
 export const metadata: Metadata = {
-  title: "Hands-on observability course",
+  title: "Local lab",
   description:
-    "Run Express and FastAPI services with Prometheus, Grafana, OpenTelemetry and Jaeger. Eight actionable labs with named verification steps.",
+    "Run Express and FastAPI services with Prometheus, Grafana, OpenTelemetry and Jaeger via Docker or Codespaces.",
   alternates: { canonical: "/sre-labs/observability" },
 };
 export default function CourseOverview() {
@@ -14,8 +14,8 @@ export default function CourseOverview() {
     <SreChrome>
       <section className="course-overview">
         <header>
-          <p className="product-eyebrow">Hands-on course</p>
-          <h1>Run the payments stack on your own machine.</h1>
+          <p className="product-eyebrow">Local lab</p>
+          <h1>Run Express and FastAPI with Prometheus, Grafana and Jaeger on your own machine.</h1>
           <p>
             Generate requests, inspect the signals, introduce a fault, then
             confirm recovery in the numbers.

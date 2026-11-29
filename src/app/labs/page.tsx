@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { LabsShell } from "@/components/labs/LabsShell";
 import { ProductShowcase } from "@/components/labs/ProductShowcase";
-import { labsCopy, labsFormatCards } from "@content/copy/labs";
+import { labsCopy, labsFormatCards } from "../../../content/copy/labs";
 import "@/components/labs/labs-hub.css";
 
 export const metadata: Metadata = {

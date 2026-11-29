@@ -4,14 +4,14 @@ import { PlayHub } from "@/components/play/PlayHub";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Drills",
+  title: "Book labs",
   description:
-    "Short reliability drills from Practical System Design: SLO Watch, Traffic Surge, Cascade, Cache Roulette, and Tail Latency.",
+    "Short book-chapter scenarios from Practical System Design: SLO Watch, Traffic Surge, Cascade, Cache Roulette, and Tail Latency.",
   alternates: { canonical: `${site.url}/play` },
   openGraph: {
-    title: "Drills · Baodium",
+    title: "Book labs · Baodium",
     description:
-      "Five reliability drills from Practical System Design, each running on a simulated service you can change while it runs.",
+      "Five book-chapter reliability scenarios from Practical System Design, each running on a simulated service you can change while it runs.",
     url: `${site.url}/play`,
   },
 };
