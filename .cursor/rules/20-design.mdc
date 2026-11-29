@@ -1,0 +1,99 @@
+---
+description: Visual design system for baodium.com. Tokens, type, layout, components and what not to draw.
+globs: src/**/*.tsx, src/**/*.css, tailwind.config.*
+alwaysApply: false
+---
+
+# Design rules
+
+The reference sites are Stripe Docs, Linear, Vercel, Tailscale and Fly.io. Quiet surfaces, one accent, real product screenshots, generous whitespace, dense data where data is the point (the lab workspace).
+
+## Tokens (`src/styles/tokens.css`)
+
+Define as CSS custom properties on `:root` and map them in the Tailwind theme. Components use the Tailwind names, never raw values.
+
+```css
+:root {
+  /* neutrals: warm grey */
+  --bg:            #FBFBFA;
+  --surface:       #FFFFFF;
+  --surface-2:     #F4F4F2;
+  --border:        #E4E3DF;
+  --border-strong: #CFCDC7;
+  --text:          #1A1A18;
+  --text-2:        #55534E;   /* secondary text, ≥ 7:1 on --bg */
+  --text-3:        #6B6963;   /* meta text, ≥ 4.5:1 on --bg and --surface-2 */
+
+  /* one accent: Baodium green (from the current labs teal, darkened for contrast) */
+  --accent:        #1F6B57;
+  --accent-hover:  #18594A;
+  --accent-soft:   #E6F0EC;
+  --on-accent:     #FFFFFF;
+
+  /* status: only in telemetry, resolution checks and status labels */
+  --ok:            #1E7A46;
+  --warn:          #A35A00;
+  --bad:           #B4261C;
+  --info:          #2457A6;
+
+  /* reading surface: book reader only */
+  --paper:         #F7F3EA;
+
+  --focus:         0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-2: 0 4px 16px rgb(0 0 0 / 0.08);
+}
+```
+
+Dark mode is out of scope until Phase 9. The home page does not get its own dark theme.
+
+## Type
+
+- Geist for UI and headings. Geist Mono for code, log lines, metric values, timestamps, IDs. Newsreader for book body text only.
+- Scale (px / line-height): 12/16, 14/20, 16/24, 18/28, 20/28, 24/32, 32/40, 40/48, 48/56. Nothing else.
+- H1 48 on home and catalog pages, 32 on inner pages. H2 24. H3 18. Body 16. Meta 14. Fine print 12.
+- Weights: 400 and 600. 500 only in UI controls. No 700+.
+- Letter spacing: default. No wide-tracked uppercase eyebrows ("B A O D I U M"). The wordmark is the one exception and is an SVG.
+- Numbers in tables and telemetry use `font-variant-numeric: tabular-nums`.
+
+## Layout
+
+- 4 px base grid; spacing tokens 4, 8, 12, 16, 24, 32, 48, 64, 96.
+- Content max width 1200 px, gutters 24 px (mobile 16 px). Reading column 68ch.
+- Header: full width, 56 px, `--surface` background, 1 px bottom `--border`, sticky. Left: wordmark. Center or right: Book, Labs, Projects, News, About. Active item from the route segment (`usePathname`), shown with `--text` color and a 2 px bottom bar in `--accent`. No pill, no floating capsule, no blur.
+- Footer: same background as the page, top border, three columns (Site, Labs, Contact), copyright.
+- Sections on marketing pages separated by 96 px, not by colored bands.
+
+## Components
+
+Build these once in `src/components/ui/` and show every variant on `/dev/ui` (excluded from the sitemap and `noindex`):
+
+Button (primary, secondary, ghost; sm, md), Link (inline, with trailing icon), Tag (neutral, accent, status), Tabs, Table (sortable header, sticky header), Callout (info, warn, bad, ok), Dialog, Tooltip, Kbd, Breadcrumb, PageHeader (eyebrow optional, title, description, actions, media), Card (only for items that are clickable as a whole), EmptyState, Skeleton.
+
+- Cards: 1 px `--border`, `--radius-lg`, no shadow at rest, `--shadow-2` on hover only if the whole card is a link.
+- Focus ring: `--focus` on every interactive element.
+- Icons: Lucide, 16 or 20 px, stroke 1.75, `currentColor`.
+
+## Images
+
+- Product images are real captures of the labs, exported at 2× and served through `next/image` with explicit width and height.
+- Any looping preview is an MP4 or WebM, muted, `playsInline`, ≤ 600 KB, with a poster frame, and pauses when `prefers-reduced-motion` is set.
+- People: only real photographs supplied by the owner. No generated or composited images of the owner, ever.
+
+## Do not draw
+
+- Particle fields, star fields, floating dots, glowing orbs.
+- Circuit traces, node-and-wire decorations, animated connector lines that do not represent data.
+- Gradient meshes, glassmorphism, blur panels, neon glows.
+- Numbered decorative labels (01, 02, 03) on things that are not ordered steps.
+- Isometric 3D icons, robot or brain icons, "AI sparkle" glyphs.
+- Background-removed portrait cut-outs over dark backgrounds.
+- Fake UI mockups. If you show a product, show the product.
+
+## Lab workspace
+
+- Dense by design: 14 px base text, 12 px for log lines and axis labels, tabular numbers.
+- Telemetry colors: series use `--text-2` for baseline, `--accent` for the main metric, `--bad` only for failure series, `--info` for deploy and release markers.
+- Panel chrome: 40 px tab bar, 1 px borders between panels, no rounded corners inside the shell.
+- The product under test keeps its own brand (Larder's serif, Northlight's dark player). Frame it in a neutral browser chrome so the boundary between "Baodium" and "the product" is obvious.
