@@ -6,7 +6,7 @@ import { SreChrome } from "@/components/sre/SreChrome";
 export const metadata: Metadata = {
   title: "Hands-on observability course",
   description:
-    "Run Express and FastAPI services with Prometheus, Grafana, OpenTelemetry and Jaeger. Eight actionable labs with evidence checkpoints.",
+    "Run Express and FastAPI services with Prometheus, Grafana, OpenTelemetry and Jaeger. Eight actionable labs with named verification steps.",
   alternates: { canonical: "/sre-labs/observability" },
 };
 export default function CourseOverview() {
@@ -40,8 +40,8 @@ export default function CourseOverview() {
           <p className="product-eyebrow">Recommended, in the browser</p>
           <h2 id="workspace-title">Launch the tools in GitHub Codespaces</h2>
           <p>Create your own workspace from the repository. Its startup task builds the five-service lab and verifies real telemetry. Wait for “Workspace ready” in the creation log, then use the Ports tab to open Grafana, Prometheus and Jaeger. Run exercise commands in labs/observability.</p>
-          <a className="product-button" href="https://codespaces.new/baodium/baodium-home?ref=main" target="_blank" rel="noopener noreferrer">Create SRE workspace ↗<span className="sr-only"> (opens in a new tab)</span></a>
-          <p>Requires GitHub and available Codespaces quota or billing. First startup takes several minutes. Keep forwarded ports private. When finished, run node lab.mjs down, then stop or delete the Codespace in GitHub to release compute and storage. Local Docker remains available through the download.</p>
+          <a className="product-button" href="https://codespaces.new/baodium/baodium-home?ref=main" target="_blank" rel="noopener noreferrer">Create SRE workspace<span className="sr-only"> (opens in a new tab)</span></a>
+          <p>Requires GitHub and available Codespaces quota or billing. First startup takes several minutes, so keep forwarded ports private. When finished, run node lab.mjs down, then stop or delete the Codespace in GitHub to release compute and storage. Local Docker remains available through the download.</p>
         </section>
         <div className="course-overview-facts">
           <div>

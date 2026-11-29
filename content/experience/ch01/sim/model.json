@@ -1,6 +1,6 @@
 {
   "chapter": 1,
-  "about": "One Recommendation Service instance, as in the chapter. The browser experience, the Killercoda lab (at 1/4 scale) and the book must agree on these numbers.",
+  "about": "One Recommendation Service instance, as in the chapter. The browser lab, the Killercoda lab (at 1/4 scale) and the book must agree on these numbers.",
   "parameters": {
     "pool_connections": 40,
     "occupancy_mean_ms": 71.5,

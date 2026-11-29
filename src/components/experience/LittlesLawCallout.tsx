@@ -59,8 +59,8 @@ export function LittlesLawCallout({
         demand is ~{read.demand.toFixed(0)} connections ({formatLittles(littles)}). Utilization is {utilPct}%,
         from {read.busy} busy connections out of {read.poolSize}. Utilization stops at 100%.
         {over
-          ? " Offered demand is past the pool. The extra requests wait. Busy connections stay at 40."
-          : " Offered demand fits in the pool. Waiters should stay near zero."}
+          ? " Offered demand is past the pool, so the extra requests wait. Busy connections stay at 40."
+          : " Offered demand fits in the pool, so waiters should stay near zero."}
       </p>
 
       <div className="mt-4">

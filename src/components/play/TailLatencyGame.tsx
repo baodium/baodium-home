@@ -45,7 +45,7 @@ import {
 const catalog = getPlayGame("tail-latency");
 
 const idleSnap: TailSnap = emptyTailSnap(
-  "The query hold stays at 70 ms. Acquire p95 is the line that moves with the offered lookup rate.",
+  "The query hold stays at 70 ms. Acquire p95 rises with the offered lookup rate while query hold stays at 70 ms.",
 );
 
 function toneFor(met: boolean | null): CriterionTone {
@@ -106,7 +106,7 @@ export function TailLatencyGame() {
     setResult(null);
     setShareError(false);
     setCopied(false);
-    setSnap(emptyTailSnap("Collecting latency samples…"));
+    setSnap(emptyTailSnap("Collecting latency samples"));
     setPaused(false);
     setPhase("running");
     if (stepMode) {
@@ -291,7 +291,7 @@ export function TailLatencyGame() {
         <DrillControlLabel
           label="Lookups per second"
           tip="How many recommendation lookups ask the 40-connection pool for a connection."
-          help="How many recommendation lookups ask the 40-connection pool for a connection. 400 a second passes. 560 a second does not."
+          help="How many recommendation lookups ask the 40-connection pool for a connection. 400 a second passes the bar while 560 a second does not."
           value={`${controls.lookupsPerSec}/s`}
         />
         <input
@@ -419,7 +419,7 @@ export function TailLatencyGame() {
                     <tr>
                       <td>Query</td>
                       <td>{snap.p50.toFixed(0)} ms</td>
-                      <td>Time a connection is held. This stays at 70 ms.</td>
+                      <td>Time a connection is held stays at 70 ms.</td>
                     </tr>
                     <tr>
                       <td>Acquire p95</td>

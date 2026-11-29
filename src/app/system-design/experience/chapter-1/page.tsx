@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ChapterExperience } from "@/components/experience/chapter/ChapterExperience";
 
 export const metadata: Metadata = {
-  title: "Chapter 1 experience · Resource Contention",
+  title: "Chapter 1 lab · Resource Contention",
   description:
     "Follow the product page into the recommendation call, the flag, and a full connection pool.",
   alternates: { canonical: "/labs/book/chapter-1" },

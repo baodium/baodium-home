@@ -227,7 +227,7 @@ const STAT_NOTES: Record<string, string> = {
     "Warehouse util is how busy the warehouse writers are. A high reading does not, by itself, mean ingest batches are failing.",
   "Short burn": "Short burn is the 12-second window against the 99.5 percent budget.",
   "Long burn": "Long burn is the 60-second window. A page waits until it agrees with the short window.",
-  Clock: "Clock is simulation seconds, not wall time.",
+  Clock: "Clock is simulation seconds rather than wall time.",
 };
 
 function Stat({ label, value }: { label: string; value: string }) {

@@ -10,5 +10,5 @@
  {"id": 9,  "slug": "glacier-sunglasses", "name": "Glacier sunglasses",       "price": 65,  "category": "Apparel",    "icon": "sunglasses", "tint": "#ebe7f0", "blurb": "Category 4 lenses and side shields for snow and high altitude."},
  {"id": 10, "slug": "storm-umbrella",     "name": "Storm umbrella",           "price": 35,  "category": "Apparel",    "icon": "umbrella",   "tint": "#e6eaf2", "blurb": "Vented canopy that stays the right way out in a 60 km/h gust."},
  {"id": 11, "slug": "down-jacket",        "name": "800-fill down jacket",     "price": 189, "category": "Apparel",    "icon": "cloud-snow", "tint": "#e9eef3", "blurb": "Warm at minus ten, packs into its own pocket."},
- {"id": 12, "slug": "summit-binoculars",  "name": "Summit binoculars 8x32",   "price": 119, "category": "Navigation", "icon": "binoculars", "tint": "#ece9e3", "blurb": "Bright, light, and sharp to the edges. Spot the next cairn first."}
+ {"id": 12, "slug": "summit-binoculars",  "name": "Summit binoculars 8x32",   "price": 119, "category": "Navigation", "icon": "binoculars", "tint": "#ece9e3", "blurb": "Bright, light, and sharp to the edges so you can spot the next cairn first."}
 ]

@@ -55,7 +55,7 @@ const MODES = [
   {
     id: "challenge" as const,
     label: "Challenge",
-    title: "Challenge starts mid-incident. The prompt does not name the fix. A pass comes from the numbers.",
+    title: "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers.",
   },
 ];
 
@@ -260,7 +260,7 @@ function CascadeSession({
       Object.entries(partial)
         .map(
           ([key, value]) =>
-            `${CONTROL_LABELS[key as keyof CascadeControls]} → ${value === null ? "off" : value}`,
+            `${CONTROL_LABELS[key as keyof CascadeControls]}: ${value === null ? "off" : value}`,
         )
         .join("; "),
     );
@@ -663,7 +663,7 @@ function CascadeSession({
               value={notes}
               maxLength={3000}
               onChange={(event) => setNotes(event.target.value)}
-              placeholder="Which dependency is slow? What evidence supports your next action?"
+              placeholder="Name the slow dependency and the evidence that supports your next action."
             />
             <small>
               Notes are for reflection in this run. They are not automatically
@@ -882,8 +882,8 @@ function CascadeSession({
                   )}
                   empty={
                     view.logs.length
-                      ? "No events match these filters. Broaden the service, event or text filter."
-                      : "No log events yet. Play or step the clock."
+                      ? "No events match these filters; broaden the service, event or text filter."
+                      : "No log events yet; play or step the clock."
                   }
                 />
               </>
@@ -972,7 +972,7 @@ function CascadeSession({
                 elapsed clock time and resulting evidence are reproduced.
               </p>
               <Link href="/sre-labs" className="product-text-link">
-                Back to guided lessons →
+                Back to guided lessons
               </Link>
             </section>
           ) : null}
@@ -1011,7 +1011,7 @@ function Metrics({ view }: { view: CascadeView }) {
         <Metric
           name="Provider slot use"
           value={`${Math.round(view.providerUtilization * 100)}%`}
-          about={`Slots running provider work, divided by ${view.providerSlots}. This stays at or under 100%. Extra attempts wait in the queue.`}
+          about={`Slots running provider work, divided by ${view.providerSlots}, staying at or under 100%. Extra attempts wait in the queue.`}
         />
         <Metric
           name="Gateway p99"
@@ -1021,7 +1021,7 @@ function Metrics({ view }: { view: CascadeView }) {
         <Metric
           name="Successful arrivals"
           value={`${view.okPerSec.toFixed(1)} /s`}
-          about={`Checkouts that returned in time, per second. The arrival rate is ${view.controls.arrivalRate} per second.`}
+          about={`Checkouts that returned in time per second, against an arrival rate of ${view.controls.arrivalRate} per second.`}
         />
         <Metric
           name="Measured provider work"

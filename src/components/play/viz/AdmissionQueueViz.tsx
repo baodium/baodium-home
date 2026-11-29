@@ -49,7 +49,7 @@ export function AdmissionQueueViz({
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full"
         role="img"
-        aria-label={`Load test stages. Current stage ${stage.toFixed(0)} lookups per second. Admission limit ${limit.toFixed(0)}. Acquire p95 ${p95.toFixed(0)} milliseconds. Rejections ${(reject * 100).toFixed(1)} percent.`}
+        aria-label={`Load test stages at ${stage.toFixed(0)} lookups per second with admission limit ${limit.toFixed(0)}, acquire p95 ${p95.toFixed(0)} milliseconds, and rejections ${(reject * 100).toFixed(1)} percent.`}
       >
         <line
           x1={PAD.l}

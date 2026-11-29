@@ -205,7 +205,7 @@ export function CascadeGame() {
         gettingStarted:
           phase === "won"
             ? "Run it again without cancellation and watch leftover provider work continue after checkout returns."
-            : "Read which line failed. Cancellation stops a call that already started. Refusing the outbound permit never starts the call.",
+            : "Read which line failed; cancellation stops a call that already started. Refusing the outbound permit never starts the call.",
         takeaway: result?.takeaway ?? takeaway,
       };
     }
@@ -476,7 +476,7 @@ export function CascadeGame() {
                     <tr>
                       <td>Still running</td>
                       <td>{orphanMs.toFixed(0)} ms</td>
-                      <td>Provider work after checkout returns. Pass when this is 0.</td>
+                      <td>Provider work after checkout returns; pass when this is 0.</td>
                     </tr>
                     <tr>
                       <td>Permit</td>

@@ -51,7 +51,7 @@ export function PorchApp({ runtime }: { runtime: PorchRuntime }) {
       setView({ name: "home" });
     } else {
       setSignedIn(false);
-      setNotice("Your session ended. Sign in again.");
+      setNotice("Your session ended; sign in again to continue.");
     }
     setBusy(false);
   }
@@ -237,7 +237,7 @@ function Feed({ runtime, mine, open }: { runtime: PorchRuntime; mine: Post[]; op
       const page = runtime.feedPage(from);
       setLoading(false);
       if (page.error) {
-        setError("Something went wrong loading posts. Refresh to try again.");
+        setError("Something went wrong loading posts; refresh to try again.");
         return;
       }
       setError(null);
@@ -270,7 +270,7 @@ function Feed({ runtime, mine, open }: { runtime: PorchRuntime; mine: Post[]; op
       </ul>
       {error ? <p className="pc-notice">{error}</p> : null}
       {done ? (
-        <p className="pc-end">You’re all caught up. That’s everything from the last day.</p>
+        <p className="pc-end">You’re all caught up on everything from the last day.</p>
       ) : (
         <button
           type="button"
@@ -308,7 +308,7 @@ function Timeline({ runtime, viewer, open }: { runtime: PorchRuntime; viewer: st
   const note = (post: Post | LivePost) => {
     if (!("mine" in post) || !post.mine || post.author !== viewer) return undefined;
     const count = post.followers.toLocaleString();
-    return post.deliveredAt !== undefined && post.deliveredAt <= runtime.now ? `Shared with ${count} neighbors` : `Sharing with ${count} neighbors…`;
+    return post.deliveredAt !== undefined && post.deliveredAt <= runtime.now ? `Shared with ${count} neighbors` : `Sharing with ${count} neighbors`;
   };
   return (
     <>
@@ -326,7 +326,7 @@ function Timeline({ runtime, viewer, open }: { runtime: PorchRuntime; viewer: st
           Show more posts
         </button>
       ) : (
-        <p className="pc-end">You’re all caught up. That’s everything from the last day.</p>
+        <p className="pc-end">You’re all caught up on everything from the last day.</p>
       )}
     </>
   );
@@ -460,7 +460,7 @@ export function AuthConfig({ runtime }: { runtime: PorchRuntime }) {
     <>
       <section className="pl-config" aria-labelledby="rollout-title">
         <h3 id="rollout-title">Auth rollout</h3>
-        <p>Share of new sign-ins that auth 2.14.0 handles. The rest go to 2.13.4. A browser keeps its group between attempts.</p>
+        <p>Share of new sign-ins that auth 2.14.0 handles. The rest go to 2.13.4, and a browser keeps its group between attempts.</p>
         <div className="pl-segmented" role="group" aria-label="Auth 2.14.0 traffic">
           {steps.map((value) => (
             <button key={value} type="button" aria-pressed={runtime.canary === value} onClick={() => runtime.setCanary(value)}>

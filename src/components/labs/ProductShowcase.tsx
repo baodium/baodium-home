@@ -62,7 +62,7 @@ function NorthlightPreview() {
     <div className="hub-preview hub-northlight" aria-hidden="true">
       <Still title={title} t={24} className="hub-northlight-still" />
       <div className="hub-northlight-top">
-        <span>✦ Northlight</span>
+        <span>Northlight</span>
         <span>{title.name}</span>
       </div>
       <span className="hub-northlight-spinner" />
@@ -87,7 +87,7 @@ function PorchPreview() {
         </span>
         <strong>Sign in to Porch</strong>
         <small>Ravenswood, Chicago</small>
-        <p>Your session ended. Sign in again.</p>
+        <p>Your session ended; sign in again to continue.</p>
         <span className="hub-porch-field">theo.park@fastmail.com</span>
         <span className="hub-porch-field">••••••••••••</span>
         <span className="hub-porch-button">Sign in</span>

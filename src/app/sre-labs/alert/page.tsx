@@ -4,7 +4,7 @@ import { SreExperience } from "@/components/sre/SreExperience";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Whether this failure should page someone",
+  title: "Decide which search failures page on-call",
   description: "Compare a CPU threshold with a multiwindow burn-rate alert on search queries.",
   alternates: { canonical: `${site.url}/labs/lessons/alert` },
 };

@@ -45,7 +45,7 @@
       "id": "operate",
       "title": "The pool",
       "minutes": 12,
-      "source": "existing site: /system-design/experience/chapter-1 (Guided, Practice, Challenge)",
+      "source": "existing Guided, Practice, and Challenge lab at the chapter-1 route",
       "note": "Keep your current implementation. Start it from the recommendation-call act's state (100% rollout, pool full)."
     },
     {
@@ -84,7 +84,7 @@
   ],
   "next_teaser": {
     "chapter": 2,
-    "text": "Baodium plans capacity for its biggest sale, and you do the arithmetic before the rollout, not after."
+    "text": "Baodium plans capacity for its biggest sale, and you do the arithmetic before the rollout begins."
   },
   "files": {
     "reference_experience": "experience/reference.html",

@@ -55,7 +55,7 @@ export function TailDistributionViz({
           viewBox={`0 0 ${W} ${H}`}
           className="h-auto w-full"
           role="img"
-          aria-label={`Acquire time histogram. Query ${queryMs.toFixed(0)} milliseconds. Acquire p95 ${p95.toFixed(0)} milliseconds. Bar ${budgetMs} milliseconds.`}
+          aria-label={`Acquire time histogram with query at ${queryMs.toFixed(0)} milliseconds, acquire p95 ${p95.toFixed(0)} milliseconds, and bar ${budgetMs} milliseconds.`}
         >
           {hist.bins.map((bin, i) => {
             const x0 = bin.x0 ?? 0;

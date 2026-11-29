@@ -126,7 +126,7 @@ export function CodingRoadmap({
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Logs, retries, deployment…"
+            placeholder="Logs, retries, deployment"
           />
         </label>
         <label>

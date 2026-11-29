@@ -151,7 +151,7 @@ export function OperationsLab({ kind }: { kind: OperationsKind }) {
                   ? "In Guided, you finish the current step before the next one opens."
                   : item === "practice"
                     ? "In Practice, the controls stay open after you have seen the incident once."
-                    : "Challenge starts mid-incident. The prompt does not name the fix. A pass comes from the numbers."}
+                    : "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers."}
               </span>
             </button>
           ))}
@@ -233,7 +233,7 @@ export function OperationsLab({ kind }: { kind: OperationsKind }) {
               </li>
               <li>
                 {capacity
-                  ? "Add edge replicas or enable autoscaling. Keep traffic at 500 fetches/s or higher."
+                  ? "Add edge replicas or enable autoscaling while keeping traffic at 500 fetches/s or higher."
                   : "Roll back, or repair the release’s failure rate before increasing its exposure."}
               </li>
               <li>
@@ -249,7 +249,7 @@ export function OperationsLab({ kind }: { kind: OperationsKind }) {
             </p>
           )}
           <Link href="/sre-labs" className="product-text-link">
-            Back to guided lessons →
+            Back to guided lessons
           </Link>
         </aside>
         <div className="ops-environment">

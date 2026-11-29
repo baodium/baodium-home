@@ -36,7 +36,7 @@ export function ConnectionPoolGrid({
       : snap.timeoutCount > 0 && snap.controls.acquireTimeoutSec !== null
         ? `${snap.timeoutCount} acquire timeout${snap.timeoutCount === 1 ? "" : "s"}`
         : read.waiting > 0
-          ? `${read.waiting} pending acquisitions. Acquire p99 ${(read.acquireWaitP99Sec * 1000).toFixed(0)} ms.`
+          ? `${read.waiting} pending acquisitions with acquire p99 ${(read.acquireWaitP99Sec * 1000).toFixed(0)} ms.`
           : fillRatio > 0.85
             ? `${read.busy} of ${read.poolSize} connections are assigned.`
             : null;

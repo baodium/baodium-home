@@ -42,7 +42,7 @@ export function GuidedProgress({
           ? "Practice. The controls stay open."
           : mode === "challenge"
             ? "Challenge. The prompt does not name the fix."
-            : `Step ${activeIdx + 1} of ${total}. ${guided[activeIdx]?.title ?? ""}`}
+            : `Step ${activeIdx + 1} of ${total}: ${guided[activeIdx]?.title ?? ""}`}
       </p>
     </div>
   );

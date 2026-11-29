@@ -98,7 +98,7 @@ export function CodePanel({ runtime }: { runtime: LabRuntime }) {
     const failed = run.results.filter((row) => !row.passed).length;
     update({ results: run.results });
     if (failed) {
-      set("tests", { state: "failed", detail: `${failed} of ${run.results.length} failing. Nothing was deployed.` });
+      set("tests", { state: "failed", detail: `${failed} of ${run.results.length} failing, and nothing was deployed.` });
       update({ busy: undefined });
       return;
     }
@@ -154,7 +154,7 @@ export function CodePanel({ runtime }: { runtime: LabRuntime }) {
                 </button>
               ) : null}
               <button type="button" className="pl-ghost" onClick={test} disabled={Boolean(session.busy)}>
-                {session.busy === "tests" ? "Running tests…" : "Run tests"}
+                {session.busy === "tests" ? "Running tests" : "Run tests"}
               </button>
               <button type="button" className="pl-primary" onClick={deploy} disabled={Boolean(session.busy) || !dirty}>
                 {session.busy === "deploy" ? "Deploying…" : "Deploy"}
@@ -178,7 +178,7 @@ export function CodePanel({ runtime }: { runtime: LabRuntime }) {
           className="pl-editor"
         />
         {!host ? (
-          <p className="pl-note">This incident has no code change. The levers are in Releases and config.</p>
+          <p className="pl-note">This incident has no code change; the levers are in Releases and config.</p>
         ) : null}
         {session.steps ? (
           <ol className="pl-pipeline" aria-label="Deploy pipeline" aria-live="polite">

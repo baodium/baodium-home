@@ -113,7 +113,7 @@ function describeNext(snap: EngineSnapshot, flagOff: boolean): string {
   if (snap.controls.exposurePct <= 0) {
     return "The flag is on and exposure is 0%, so the next page stays on Catalog and takes no connection.";
   }
-  return `The flag lets ${snap.controls.exposurePct}% of users through. Those calls take one of ${handler.poolSize} connections inside Recommendation, and the page waits for that call.`;
+  return `The flag admits ${snap.controls.exposurePct}% of users. Those calls take one of ${handler.poolSize} connections inside Recommendation, and the page waits for that call.`;
 }
 
 function describePage(request: SimRequest | null): {
@@ -127,7 +127,7 @@ function describePage(request: SimRequest | null): {
       hasProduct: false,
       pending: false,
       recs: "idle",
-      note: "No response yet. Run the handler. The page returns only after the calls in the listing finish.",
+      note: "No response yet; run the handler. The page returns only after the calls in the listing finish.",
     };
   }
   if (request.phase === "waiting") {
@@ -144,7 +144,7 @@ function describePage(request: SimRequest | null): {
       hasProduct: false,
       pending: true,
       recs: "waiting",
-      note: `catalog_service.fetch has the product. The query is on ${slot}. The page stays open until that connection is released.`,
+      note: `catalog_service.fetch has the product and the query is on ${slot}. The page stays open until that connection is released.`,
     };
   }
   if (request.phase === "arriving") {
@@ -152,7 +152,7 @@ function describePage(request: SimRequest | null): {
       hasProduct: false,
       pending: true,
       recs: "waiting",
-      note: "catalog_service.fetch is running. That lookup does not take a connection.",
+      note: "catalog_service.fetch is running without taking a connection.",
     };
   }
   if (request.invokedRecommendation && request.phase === "done") {
@@ -171,13 +171,13 @@ function describePage(request: SimRequest | null): {
       hasProduct: request.fetchedCatalog,
       pending: false,
       recs: "absent",
-      note: "The shed gate skipped recommendation_service.get. This response took no connection.",
+      note: "The shed gate skipped recommendation_service.get, so this response took no connection.",
     };
   }
   return {
     hasProduct: request.fetchedCatalog,
     pending: false,
     recs: "absent",
-    note: "The flag check skipped recommendation_service.get. This response took no connection.",
+    note: "The flag check skipped recommendation_service.get, so this response took no connection.",
   };
 }

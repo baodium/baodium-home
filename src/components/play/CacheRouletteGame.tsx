@@ -132,7 +132,7 @@ export function CacheRouletteGame() {
     setResult(null);
     setShareError(false);
     setCopied(false);
-    setSnap(emptyCacheSnap("The key has missed. Count catalog reads against the reader count."));
+    setSnap(emptyCacheSnap("The key has missed; count catalog reads against the reader count."));
     setPaused(false);
     setPhase("running");
     if (stepMode) {
@@ -475,7 +475,7 @@ export function CacheRouletteGame() {
               <div className="mt-1 grid gap-4 sm:grid-cols-2">
                 <PlayMeter
                   label="Catalog reads"
-                  tip="fetch_metadata calls this missed key produces. The pass is one."
+                  tip="fetch_metadata calls this missed key produces, and the pass is one."
                   value={snap.inFlightMisses}
                   max={Math.max(8, controls.readers)}
                   format={(n) => n.toFixed(0)}

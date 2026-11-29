@@ -76,7 +76,7 @@ const MODES = [
   {
     id: "challenge" as const,
     label: "Challenge",
-    title: "Challenge starts mid-incident. The prompt does not name the fix. A pass comes from the numbers.",
+    title: "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers.",
   },
 ];
 
@@ -269,7 +269,7 @@ export function SreExperience({ lab }: { lab: SreLabId }) {
                   <>
                     {" "}
                     Completion saved in this browser.{" "}
-                    <Link href="/sre-labs">Back to guided lessons →</Link>
+                    <Link href="/sre-labs">Back to guided lessons</Link>
                   </>
                 ) : null}
               </motion.p>
@@ -631,7 +631,7 @@ function AlertPicker({
       <p className="text-sm leading-relaxed text-[color:var(--exp-muted)]">
         {lab === "analytics"
           ? "Run scenes on the rule board, including late batches. Then name which situation deserves a page under the burn-rate rule."
-          : "Which situation deserves a page under the burn-rate rule?"}
+          : "Name the situation that deserves a page under the burn-rate rule."}
       </p>
       <div className="flex flex-col gap-2">
         {pageRows.map(([id, label]) => (
@@ -1026,7 +1026,7 @@ function apiGuided(input: GuidedInput) {
   const story = serviceStory(input.lab);
   const steps = [
     {
-      title: `${articleLabel(story.noun)} is the journey, not the host`,
+      title: `${articleLabel(story.noun)} tracks request path latency rather than the host`,
       ready: input.controls.journey === "checkout",
       body: (
         <>
@@ -1294,7 +1294,7 @@ function sloGuided(input: GuidedInput) {
   const story = serviceStory(input.lab);
   const steps = [
     {
-      title: `${articleLabel(story.noun)} is the journey, not the CPU`,
+      title: `${articleLabel(story.noun)} tracks request path latency rather than the CPU`,
       ready: input.controls.journey === "checkout",
       body: (
         <>
@@ -1639,7 +1639,7 @@ function objective(lab: SreLabId, mode: Mode): string {
   return mode === "challenge"
     ? `Something paged. From the ${story.product.toLowerCase()} telemetry, decide whether a ${story.client.toLowerCase()} is failing badly enough to wake someone.`
     : lab === "analytics"
-      ? `Choose the burn-rate alert, then name the situation that deserves a page: sustained warehouse rejects, not a busy warehouse alone.`
+      ? `Choose the burn-rate alert, then name the situation that deserves a page: sustained warehouse rejects rather than a busy warehouse alone.`
       : `Choose the burn-rate alert, then name the situation that deserves a page: the sustained ${story.noun} failure.`;
 }
 
