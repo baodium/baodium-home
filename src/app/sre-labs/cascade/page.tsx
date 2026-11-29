@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "A slow card provider fills its slots",
   description:
     "A gateway, checkout, payment, and an external provider on one clock. Provider work, retries, and mitigations change the same spans.",
-  alternates: { canonical: `${site.url}/sre-labs/cascade` },
+  alternates: { canonical: `${site.url}/labs/lessons/cascade` },
 };
 
 export default function CascadeLabPage() {

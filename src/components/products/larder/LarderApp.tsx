@@ -16,6 +16,7 @@ import {
   type LarderRuntime,
 } from "@/lib/products/larder";
 import { clock } from "@/lib/products/telemetry";
+import { at, defined } from "@/lib/strict";
 import { BrowserFrame } from "../BrowserFrame";
 import { ProductArt } from "./ProductArt";
 import "./larder.css";
@@ -64,7 +65,7 @@ export function LarderApp({ runtime }: { runtime: LarderRuntime }) {
             { sku: "coffee", quantity: 1 },
           ],
   );
-  const [card, setCard] = useState(CARDS[0].id);
+  const [card, setCard] = useState(at(CARDS, 0).id);
   const [promo, setPromo] = useState("");
   const [promoDraft, setPromoDraft] = useState("");
   const [promoError, setPromoError] = useState("");
@@ -176,7 +177,7 @@ export function LarderApp({ runtime }: { runtime: LarderRuntime }) {
       </div>
     );
   } else if (route.name === "product") {
-    const item = itemBySku[route.sku];
+    const item = defined(itemBySku[route.sku], `item ${route.sku}`);
     page = (
       <div className="ld-product">
         <ProductArt sku={item.sku} className="ld-product-art" />
@@ -205,7 +206,7 @@ export function LarderApp({ runtime }: { runtime: LarderRuntime }) {
           <div className="ld-cart-grid">
             <ul className="ld-lines">
               {cart.map((line) => {
-                const item = itemBySku[line.sku];
+                const item = defined(itemBySku[line.sku], `item ${line.sku}`);
                 return (
                   <li key={line.sku}>
                     <ProductArt sku={line.sku} className="ld-thumb" />
@@ -343,16 +344,19 @@ export function LarderApp({ runtime }: { runtime: LarderRuntime }) {
         </div>
         <aside className="ld-summary">
           <ul className="ld-mini-lines">
-            {cart.map((line) => (
+            {cart.map((line) => {
+              const item = defined(itemBySku[line.sku], `item ${line.sku}`);
+              return (
               <li key={line.sku}>
                 <ProductArt sku={line.sku} className="ld-thumb" />
                 <span>
-                  {itemBySku[line.sku].name}
+                  {item.name}
                   <small>Qty {line.quantity}</small>
                 </span>
-                <span>{dollars(itemBySku[line.sku].priceCents * line.quantity)}</span>
+                <span>{dollars(item.priceCents * line.quantity)}</span>
               </li>
-            ))}
+              );
+            })}
           </ul>
           <Summary summary={summary} promo={promo} total={shownTotal} />
           <button type="button" className="ld-link" onClick={() => go({ name: "cart" })}>
@@ -378,26 +382,29 @@ export function LarderApp({ runtime }: { runtime: LarderRuntime }) {
             <span className="ld-confirm-mark" aria-hidden="true">
               <Check size={22} />
             </span>
-            <h2>Thank you, {customer.name.split(" ")[0]}. Your order is confirmed.</h2>
+            <h2>Thank you, {defined(customer.name.split(" ")[0])}. Your order is confirmed.</h2>
             <p className="ld-muted">
               Order {result.orderId}. We’ve emailed a receipt to {customer.email}. It arrives Tuesday.
             </p>
           </>
         )}
         <ul className="ld-mini-lines">
-          {result.lines.map((line) => (
+          {result.lines.map((line) => {
+            const item = defined(itemBySku[line.sku], `item ${line.sku}`);
+            return (
             <li key={line.sku}>
               <ProductArt sku={line.sku} className="ld-thumb" />
               <span>
-                {itemBySku[line.sku].name}
+                {item.name}
                 <small>Qty {line.quantity}</small>
               </span>
-              <span>{dollars(itemBySku[line.sku].priceCents * line.quantity)}</span>
+              <span>{dollars(item.priceCents * line.quantity)}</span>
             </li>
-          ))}
+            );
+          })}
         </ul>
         <p className="ld-charged">
-          Charged to {(CARDS.find((item) => item.id === result.card) ?? CARDS[0]).label.split(",")[0]}: <strong>{dollars(result.amount ?? 0)}</strong>
+          Charged to {defined((CARDS.find((item) => item.id === result.card) ?? at(CARDS, 0)).label.split(",")[0])}: <strong>{dollars(result.amount ?? 0)}</strong>
         </p>
         {charging ? <OrderCharges runtime={runtime} result={result} /> : null}
         <button type="button" className="ld-primary" onClick={() => go(route.viewing ? { name: "orders" } : { name: "shop" })}>
@@ -422,7 +429,7 @@ export function LarderApp({ runtime }: { runtime: LarderRuntime }) {
                   <button type="button" className="ld-order-row" onClick={() => go({ name: "order", result: order, viewing: true })}>
                     <strong>{order.orderId}</strong>
                     <span>
-                      {order.lines.map((line) => `${itemBySku[line.sku].name} × ${line.quantity}`).join(", ")}
+                      {order.lines.map((line) => `${defined(itemBySku[line.sku], `item ${line.sku}`).name} × ${line.quantity}`).join(", ")}
                       <small>Today {clock(order.t).slice(0, 5)}</small>
                     </span>
                     <span className="ld-order-amount">

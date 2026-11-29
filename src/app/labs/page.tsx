@@ -1,3 +1,4 @@
+import { site } from "@/data/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: "Labs",
   description:
     "Practice production engineering on three working products: a pantry shop, a film streaming service, and a neighborhood network, each with logs, traces, code, and releases.",
-  alternates: { canonical: "https://labs.baodium.com/" },
+  alternates: { canonical: `${site.url}/labs` },
 };
 
 const MORE = [

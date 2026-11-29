@@ -9,6 +9,7 @@ import { PRODUCTS, PRODUCT_ORDER } from "@/lib/products/registry";
 import type { ProductId } from "@/lib/products/types";
 import { ProductArt } from "@/components/products/larder/ProductArt";
 import { Still } from "@/components/products/northlight/Still";
+import { at } from "@/lib/strict";
 
 function LarderPreview() {
   return (
@@ -22,10 +23,12 @@ function LarderPreview() {
       <div className="hub-larder-body">
         <div className="hub-larder-items">
           <p className="hub-larder-heading">Your cart</p>
-          {[
-            ["olive-oil", "Arbequina olive oil", "$18.95"],
-            ["sea-salt", "Flaky sea salt", "$4.35"],
-          ].map(([sku, name, price]) => (
+          {(
+            [
+              ["olive-oil", "Arbequina olive oil", "$18.95"],
+              ["sea-salt", "Flaky sea salt", "$4.35"],
+            ] as const
+          ).map(([sku, name, price]) => (
             <div key={sku} className="hub-larder-item">
               <ProductArt sku={sku} />
               <span>
@@ -54,7 +57,7 @@ function LarderPreview() {
 }
 
 function NorthlightPreview() {
-  const title = TITLES[0];
+  const title = at(TITLES, 0, "TITLES");
   return (
     <div className="hub-preview hub-northlight" aria-hidden="true">
       <Still title={title} t={24} className="hub-northlight-still" />
@@ -106,7 +109,9 @@ export function ProductShowcase() {
       {PRODUCT_ORDER.map((id) => {
         const def = PRODUCTS[id];
         const Preview = PREVIEW[id];
-        const next = def.incidents.find((item) => !progress[item.id]) ?? def.incidents[0];
+        const next =
+          def.incidents.find((item) => !progress[item.id]) ??
+          at(def.incidents, 0, `${id}.incidents`);
         const resolved = def.incidents.filter((item) => progress[item.id]).length;
         return (
           <li key={id} className="hub-product">

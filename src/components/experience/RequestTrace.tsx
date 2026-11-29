@@ -7,7 +7,7 @@ import type { SimRequest } from "@/lib/experience/types";
 export function RequestTrace({
   req,
   now,
-  reducedMotion,
+  reducedMotion = false,
 }: {
   req: SimRequest | null;
   now: number;

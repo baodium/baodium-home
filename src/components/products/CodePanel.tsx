@@ -8,8 +8,19 @@ import { runChecks, type TestRow } from "@/lib/products/code";
 import { loadDraft, saveDraft } from "@/lib/products/progress";
 import type { LabRuntime } from "@/lib/products/runtime";
 
-type Step = { id: "build" | "tests" | "canary" | "rollout"; label: string; state: "waiting" | "running" | "passed" | "failed"; detail?: string };
-type Session = { draft: string; results?: TestRow[]; compileError?: string; steps?: Step[]; busy?: "tests" | "deploy" };
+type Step = {
+  id: "build" | "tests" | "canary" | "rollout";
+  label: string;
+  state: "waiting" | "running" | "passed" | "failed";
+  detail?: string | undefined;
+};
+type Session = {
+  draft: string;
+  results?: TestRow[] | undefined;
+  compileError?: string | undefined;
+  steps?: Step[] | undefined;
+  busy?: "tests" | "deploy" | undefined;
+};
 
 const sessions = new WeakMap<LabRuntime, Session>();
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -58,12 +69,24 @@ export function CodePanel({ runtime }: { runtime: LabRuntime }) {
     ];
     const set = (id: Step["id"], patch: Partial<Step>) => {
       const index = steps.findIndex((step) => step.id === id);
-      steps[index] = { ...steps[index], ...patch };
+      const current = steps[index];
+      if (!current) return;
+      steps[index] = { ...current, ...patch };
       update({ steps: [...steps] });
     };
     update({ busy: "deploy", steps: [...steps], results: undefined, compileError: undefined });
-    const replay = host.replay ? { fn: host.replay.fn, inputs: host.replay.inputs() } : undefined;
-    const [run] = await Promise.all([runChecks({ source: draft, exportNames: host.exportNames, testSource: host.testSource, replay }), wait(450)]);
+    const replay = host.replay
+      ? { fn: host.replay.fn, inputs: host.replay.inputs() }
+      : undefined;
+    const [run] = await Promise.all([
+      runChecks({
+        source: draft,
+        exportNames: host.exportNames,
+        testSource: host.testSource,
+        ...(replay ? { replay } : {}),
+      }),
+      wait(450),
+    ]);
     if (run.compileError) {
       set("build", { state: "failed", detail: run.compileError });
       update({ busy: undefined, compileError: run.compileError });

@@ -113,7 +113,7 @@ function Metric({
       </p>
       <motion.p
         className={`mt-1 font-serif tabular-nums tracking-[-0.03em] ${valueSize} ${toneClass[tone]}`}
-        animate={run ? { opacity: [0.7, 1, 0.85, 1] } : undefined}
+        {...(run ? { animate: { opacity: [0.7, 1, 0.85, 1] } } : {})}
         transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay }}
       >
         {value}
@@ -197,7 +197,7 @@ function Sparkline({
           cy={last.y}
           r="3.5"
           className={barClass[tone]}
-          animate={run ? { opacity: [0.5, 1, 0.5] } : undefined}
+          {...(run ? { animate: { opacity: [0.5, 1, 0.5] } } : {})}
           transition={{ duration: 1.6, repeat: Infinity }}
         />
       </svg>

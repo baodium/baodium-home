@@ -1,20 +1,23 @@
 import { expect, test } from "@playwright/test";
 import problems from "../src/lib/labs/coding-problems.json";
 
-test("labs domain serves the hub while the main homepage stays separate", async ({
+test("labs domain redirects to apex while the main homepage stays separate", async ({
   request,
 }) => {
-  const hub = await request.get("/", { headers: { host: "labs.baodium.com" } });
-  expect(hub.ok()).toBe(true);
-  expect(await hub.text()).toContain("Practice production engineering on three working products.");
-  const redirect = await request.get("/sre-labs/coding", {
-    headers: { host: "baodium.com" },
+  const hub = await request.get("/", {
+    headers: {
+      host: "labs.baodium.com",
+      "x-forwarded-host": "labs.baodium.com",
+    },
     maxRedirects: 0,
   });
-  expect(redirect.status()).toBe(308);
-  expect(redirect.headers().location).toBe(
-    "https://labs.baodium.com/sre-labs/coding",
-  );
+  expect([301, 308]).toContain(hub.status());
+  expect(hub.headers().location).toBe("https://baodium.com/labs");
+  const redirect = await request.get("/sre-labs/coding", {
+    maxRedirects: 0,
+  });
+  expect([301, 308]).toContain(redirect.status());
+  expect(redirect.headers().location).toBe("/labs/exercises");
   const home = await request.get("/");
   expect(await home.text()).toContain("Read the book for free");
 });

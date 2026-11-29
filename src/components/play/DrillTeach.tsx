@@ -77,7 +77,7 @@ export function DrillProseHeader({
             aria-label="Drill context"
             initial={reduced ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -4 }}
+            {...(reduced ? {} : { exit: { opacity: 0, y: -4 } })}
             transition={{ duration: reduced ? 0 : 0.3, ease }}
             className="mt-5 overflow-hidden rounded-2xl border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)]"
           >
@@ -113,7 +113,7 @@ export function DrillProseHeader({
             key={key}
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -4 }}
+            {...(reduced ? {} : { exit: { opacity: 0, y: -4 } })}
             transition={{ duration: reduced ? 0 : 0.38, ease }}
             className="mt-6 max-w-3xl space-y-5"
           >
@@ -165,7 +165,7 @@ export function DrillProseHeader({
             key={key}
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -4 }}
+            {...(reduced ? {} : { exit: { opacity: 0, y: -4 } })}
             transition={{ duration: reduced ? 0 : 0.38, ease }}
             className="mt-8 max-w-3xl space-y-7"
           >
@@ -235,38 +235,5 @@ export function DrillPanelHeading({
 export function DrillTakeaway({ children }: { children: ReactNode }) {
   return (
     <p className="mt-2 text-sm leading-relaxed text-[color:var(--drill-muted)]">{children}</p>
-  );
-}
-
-/** @deprecated Prefer DrillProse. Kept for any stray imports during migrate. */
-export type DrillLesson = {
-  simulate: string;
-  why: string;
-  technologies: string[];
-  simulation: string;
-  interpret: string;
-};
-
-/** @deprecated Prefer DrillProseHeader */
-export function DrillTeach({
-  lesson,
-  compact = false,
-}: {
-  lesson: DrillLesson;
-  compact?: boolean;
-}) {
-  return (
-    <DrillProseHeader
-      compact={compact}
-      prose={{
-        title: "Drill",
-        challenge: lesson.simulate,
-        situation: <p>{lesson.why}</p>,
-        objective: lesson.interpret,
-        explore: lesson.technologies,
-        gettingStarted: lesson.simulation,
-        takeaway: lesson.why,
-      }}
-    />
   );
 }

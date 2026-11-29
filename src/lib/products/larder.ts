@@ -1,3 +1,4 @@
+import { at as atIndex, compactDefined, defined } from "../strict";
 import { compileModule } from "./code";
 import {
   LabRuntime,
@@ -50,7 +51,7 @@ export type PricedLine = CartLine & { name: string; price: number; priceCents: n
 
 export function priced(lines: CartLine[]): PricedLine[] {
   return lines.map((line) => {
-    const item = itemBySku[line.sku];
+    const item = defined(itemBySku[line.sku], `larder item ${line.sku}`);
     return { ...line, name: item.name, priceCents: item.priceCents, price: item.priceCents / 100 };
   });
 }
@@ -326,7 +327,10 @@ export class LarderRuntime extends LabRuntime {
           inputs: () => this.replayCarts().map((cart) => [priced(cart.lines), cart.promo]),
           judge: (outputs) => {
             const carts = this.replayCarts();
-            const matched = outputs.filter((value, index) => value === expectedCents(carts[index].lines, carts[index].promo).total).length;
+            const matched = outputs.filter((value, index) => {
+              const cart = atIndex(carts, index, "replay cart");
+              return value === expectedCents(cart.lines, cart.promo).total;
+            }).length;
             return {
               ok: matched === carts.length,
               summary: `${matched} of ${carts.length} recent carts priced to the cent payments expects`,
@@ -368,7 +372,7 @@ export class LarderRuntime extends LabRuntime {
     }
   }
 
-  protected codeService() {
+  protected override codeService() {
     return "storefront";
   }
 
@@ -385,14 +389,14 @@ export class LarderRuntime extends LabRuntime {
     };
   }
 
-  protected install(mod: unknown) {
+  protected override install(mod: unknown) {
     if (this.incident.id === "checkout-errors") this.pricing = mod as Pricing;
     else if (this.incident.id === "slow-checkout") this.reserve = mod as Reserve;
     else this.charger = mod as Charger;
     this.fixAt = this.now;
   }
 
-  protected onReleaseChange() {
+  protected override onReleaseChange() {
     const source = this.live("storefront")?.source;
     if (!source) return;
     const exportName = this.incident.id === "checkout-errors" ? "orderTotalCents" : this.incident.id === "slow-checkout" ? "reserveStock" : "chargeCheckout";
@@ -404,7 +408,7 @@ export class LarderRuntime extends LabRuntime {
     const pool = [...LARDER_ITEMS];
     const lines: CartLine[] = [];
     for (let i = 0; i < count && pool.length; i++) {
-      const [item] = pool.splice(Math.floor(rng() * pool.length), 1);
+      const item = defined(pool.splice(Math.floor(rng() * pool.length), 1)[0], "cart item");
       lines.push({ sku: item.sku, quantity: 1 + Math.floor(rng() * rng() * 3) });
     }
     return { lines, promo: rng() < 0.3 ? "PANTRY10" : "" };
@@ -415,7 +419,7 @@ export class LarderRuntime extends LabRuntime {
     while (this.nextArrival < to) {
       if (this.ruthAt !== undefined && this.ruthAt <= this.nextArrival) {
         const t = this.ruthAt;
-        this.ruthAt = undefined;
+        delete this.ruthAt;
         this.ruthOrder = this.checkout(t, RUTH_CART, "", { customer: "ruth.abernathy", card: "card_visa_4242", latencies: [2700, 320] });
       }
       const cart = this.randomCart();
@@ -429,7 +433,7 @@ export class LarderRuntime extends LabRuntime {
     this.recent = this.recent.filter((row) => row.t > to - 60_000);
   }
 
-  placeOrder(lines: CartLine[], promo: string, card = CARDS[0].id) {
+  placeOrder(lines: CartLine[], promo: string, card = atIndex(CARDS, 0, "card").id) {
     const result = this.checkout(this.now, lines, promo, { mine: true, card, customer: this.customer });
     this.mine.unshift(result);
     this.touch();
@@ -530,8 +534,8 @@ export class LarderRuntime extends LabRuntime {
 
     const finish = (ok: boolean, code?: string, amount?: number, orderId?: string, chargeId?: string) => {
       const ms = Math.round(at + 6 + rng() * 6);
-      spans.unshift({ id: root, service: "storefront", name: "POST /checkout", start: 0, duration: ms, error: ok ? undefined : code, attrs: { checkout_id: checkoutId, lines: lines.length } });
-      tel.trace({ id: traceId, t, name: "POST /checkout", duration: ms, error: ok ? undefined : code, spans, attrs: { checkout_id: checkoutId, lines: lines.length, ...(orderId ? { order_id: orderId } : {}), ...(made.length > 1 ? { charges: made.length } : {}) }, mine });
+      spans.unshift(compactDefined({ id: root, service: "storefront", name: "POST /checkout", start: 0, duration: ms, error: ok ? undefined : code, attrs: { checkout_id: checkoutId, lines: lines.length } }));
+      tel.trace(compactDefined({ id: traceId, t, name: "POST /checkout", duration: ms, error: ok ? undefined : code, spans, attrs: { checkout_id: checkoutId, lines: lines.length, ...(orderId ? { order_id: orderId } : {}), ...(made.length > 1 ? { charges: made.length } : {}) }, mine }));
       tel.count(t, "checkout.total");
       if (code !== "card_declined") tel.count(t, "checkout.eligible");
       if (ok) tel.count(t, "checkout.ok");
@@ -550,7 +554,7 @@ export class LarderRuntime extends LabRuntime {
         this.lastExtraAt = t;
         tel.count(t, `charge.${kind}`);
       }
-      return { ok, checkoutId, orderId, code, amount, expected, ms, lines, promo, t, card, customer, chargeIds: made.map((charge) => charge.id) };
+      return compactDefined({ ok, checkoutId, orderId, code, amount, expected, ms, lines, promo, t, card, customer, chargeIds: made.map((charge) => charge.id) });
     };
 
     let amount: number;
@@ -594,7 +598,7 @@ export class LarderRuntime extends LabRuntime {
     tel.observe(t, "inventory.calls", calls.length);
 
     if (this.incident.id === "double-charge") {
-      return this.chargeStep({ t, at, rng, root, spans, made, checkoutId, customer, card, amount, mine, flags, latencies: options.latencies }, (elapsed, ...rest) => {
+      return this.chargeStep({ t, at, rng, root, spans, made, checkoutId, customer, card, amount, mine, flags, ...(options.latencies !== undefined ? { latencies: options.latencies } : {}) }, (elapsed, ...rest) => {
         at = elapsed;
         return finish(...rest);
       });
@@ -603,7 +607,7 @@ export class LarderRuntime extends LabRuntime {
     const pay = Math.round(lognormal(rng, 175, 0.18));
     const declined = !mine && rng() < 0.006;
     const mismatch = amount !== expected;
-    spans.push({ id: hex(rng, 8), parentId: root, service: "payments", name: "payments.charge", start: at, duration: pay, error: mismatch ? "amount_mismatch" : declined ? "card_declined" : undefined, attrs: { amount_cents: amount } });
+    spans.push(compactDefined({ id: hex(rng, 8), parentId: root, service: "payments", name: "payments.charge", start: at, duration: pay, error: mismatch ? "amount_mismatch" : declined ? "card_declined" : undefined, attrs: { amount_cents: amount } }));
     at += pay;
     if (mismatch) {
       tel.log(t + at, "error", "payments", "charge declined", { checkout_id: checkoutId, reason: "amount_mismatch", expected_cents: expected, received_cents: amount }, flags);
@@ -650,7 +654,13 @@ export class LarderRuntime extends LabRuntime {
       charge: (request) => {
         attempts += 1;
         if (attempts > 6) throw new Error("chargeCheckout sent more than six requests for one checkout");
-        const key = String(request?.idempotencyKey ?? "");
+        const key =
+          typeof request?.idempotencyKey === "string"
+            ? request.idempotencyKey
+            : typeof request?.idempotencyKey === "number" ||
+                typeof request?.idempotencyKey === "boolean"
+              ? String(request.idempotencyKey)
+              : "";
         const timeoutMs = Math.max(1, Number(request?.timeoutMs) || 2000);
         const requested = Number(request?.amountCents);
         const start = at;
@@ -682,7 +692,7 @@ export class LarderRuntime extends LabRuntime {
         }
         const ms = Math.round(wait + 12 + rng() * 10);
         at = start + ms;
-        spans.push({ id: hex(rng, 8), parentId: root, service: "processor", name: "processor.charge", start, duration: ms, error: entry.declined ? "declined" : undefined, attrs: { attempt: attempts, idempotency_key: key || "none", ...(entry.charge ? { charge_id: entry.charge.id } : {}), ...(replay ? { replay: true } : {}) } });
+        spans.push(compactDefined({ id: hex(rng, 8), parentId: root, service: "processor", name: "processor.charge", start, duration: ms, error: entry.declined ? "declined" : undefined, attrs: { attempt: attempts, idempotency_key: key || "none", ...(entry.charge ? { charge_id: entry.charge.id } : {}), ...(replay ? { replay: true } : {}) } }));
         if (replay) tel.log(t + at, "info", "processor", "idempotent replay", { checkout_id: checkoutId, idempotency_key: key, charge_id: entry.charge?.id ?? "none" }, flags);
         if (entry.declined) return { status: "declined", reason: "do_not_honor" };
         return { status: "succeeded", chargeId: entry.charge!.id };
@@ -696,10 +706,20 @@ export class LarderRuntime extends LabRuntime {
       tel.log(t + at, "error", "storefront", "charge threw", { checkout_id: checkoutId, error: error instanceof Error ? error.message : String(error) }, flags);
       return finish(at, false, "charge_error", amount);
     }
-    const status = reply && typeof reply === "object" ? (reply as { status?: unknown }).status : undefined;
+    const replyRecord =
+      reply && typeof reply === "object" ? (reply as Record<string, unknown>) : null;
+    const status = replyRecord?.status;
     if (status === "timeout") return finish(at, false, "payment_timeout", amount);
     if (status === "declined") return finish(at, false, "card_declined", amount);
-    const chargeId = status === "succeeded" ? String((reply as { chargeId?: unknown }).chargeId ?? "") : "";
+    const rawChargeId = replyRecord?.chargeId;
+    const chargeId =
+      status === "succeeded"
+        ? typeof rawChargeId === "string"
+          ? rawChargeId
+          : typeof rawChargeId === "number" || typeof rawChargeId === "boolean"
+            ? String(rawChargeId)
+            : ""
+        : "";
     if (!chargeId || !this.charges.some((charge) => charge.id === chargeId)) {
       tel.log(t + at, "error", "storefront", "charge returned no charge id", { checkout_id: checkoutId, returned: JSON.stringify(reply ?? null).slice(0, 80) }, flags);
       return finish(at, false, "charge_error", amount);
@@ -736,7 +756,7 @@ export class LarderRuntime extends LabRuntime {
         { label: "p95", points: tel.series("checkout.ms", from, to, "p95"), tone: "primary" },
         { label: "p50", points: tel.series("checkout.ms", from, to, "p50"), tone: "muted" },
       ],
-      threshold: this.incident.id === "slow-checkout" ? { value: 800, label: "Objective p95 800 ms" } : undefined,
+      ...(this.incident.id === "slow-checkout" ? { threshold: { value: 800, label: "Objective p95 800 ms" } } : {}),
     };
     if (this.incident.id === "double-charge") {
       return [
@@ -810,10 +830,10 @@ export class LarderRuntime extends LabRuntime {
           order.lines.some((line) => line.sku === "sea-salt" && line.quantity === 1),
       );
       return [
-        cleanCheck("mismatch", this.incident.checks[0].label, this.now, this.lastMismatchAt),
+        cleanCheck("mismatch", atIndex(this.incident.checks, 0).label, this.now, this.lastMismatchAt),
         {
           id: "maya",
-          label: this.incident.checks[1].label,
+          label: atIndex(this.incident.checks, 1).label,
           done: Boolean(maya),
           detail: maya ? `Order ${maya.orderId} confirmed` : "Not placed yet",
         },
@@ -825,10 +845,10 @@ export class LarderRuntime extends LabRuntime {
       const good = tested.find((order) => order.ok && order.chargeIds.length === 1);
       const last = tested[0];
       return [
-        cleanCheck("extra", this.incident.checks[0].label, this.now, this.lastExtraAt),
+        cleanCheck("extra", atIndex(this.incident.checks, 0).label, this.now, this.lastExtraAt),
         {
           id: "refunds",
-          label: this.incident.checks[1].label,
+          label: atIndex(this.incident.checks, 1).label,
           done: open.count === 0,
           detail: open.count
             ? `${open.count} ${open.count === 1 ? "charge" : "charges"} to refund, ${dollars(open.cents)}${open.processing ? `, ${open.processing} still processing` : ""}`
@@ -836,7 +856,7 @@ export class LarderRuntime extends LabRuntime {
         },
         {
           id: "mine",
-          label: this.incident.checks[2].label,
+          label: atIndex(this.incident.checks, 2).label,
           done: Boolean(good),
           detail: good
             ? `Order ${good.orderId}, one charge`
@@ -854,7 +874,7 @@ export class LarderRuntime extends LabRuntime {
     return [
       {
         id: "p95",
-        label: this.incident.checks[0].label,
+        label: atIndex(this.incident.checks, 0).label,
         done: settled && p95 !== null && p95 < 800,
         detail:
           p95 === null
@@ -863,9 +883,9 @@ export class LarderRuntime extends LabRuntime {
       },
       {
         id: "mine",
-        label: this.incident.checks[1].label,
+        label: atIndex(this.incident.checks, 1).label,
         done: Boolean(mine),
-        detail: mine ? `Order ${mine.orderId} in ${mine.ms} ms` : this.mine.some((order) => order.lines.length >= 5) ? `Last large order took ${this.mine.find((order) => order.lines.length >= 5)!.ms.toLocaleString()} ms` : "Not placed yet",
+        detail: mine ? `Order ${mine.orderId} in ${mine.ms} ms` : this.mine.some((order) => order.lines.length >= 5) ? `Last large order took ${defined(this.mine.find((order) => order.lines.length >= 5)).ms.toLocaleString()} ms` : "Not placed yet",
       },
     ];
   }

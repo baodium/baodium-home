@@ -11,7 +11,7 @@
   --pl-warn: #a86a12;
   --pl-good: #2e7d4f;
   --pl-blue: #4a63b5;
-  --pl-mono: var(--font-lab-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --pl-mono: var(--font-geist-mono), ui-monospace, monospace;
   min-height: 100dvh;
   padding-top: 5.5rem;
   background: var(--pl-paper);

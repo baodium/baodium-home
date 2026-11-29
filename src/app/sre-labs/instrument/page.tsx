@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "Which call made playback slow",
   description: "Add HTTP metrics, an outbound span, trace context, and structured logs on a play start.",
-  alternates: { canonical: `${site.url}/sre-labs/instrument` },
+  alternates: { canonical: `${site.url}/labs/lessons/instrument` },
 };
 
 export default function InstrumentPage() {

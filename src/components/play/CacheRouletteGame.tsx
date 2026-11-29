@@ -478,7 +478,7 @@ export function CacheRouletteGame() {
                   tip="fetch_metadata calls this missed key produces. The pass is one."
                   value={snap.inFlightMisses}
                   max={Math.max(8, controls.readers)}
-                  format={(n) => `${n.toFixed(0)}`}
+                  format={(n) => n.toFixed(0)}
                   warnAt={0.15}
                   dangerAt={0.3}
                 />
@@ -487,7 +487,7 @@ export function CacheRouletteGame() {
                   tip="Readers who got source_read_limit because the permit was missing."
                   value={snap.waitingOnFill}
                   max={Math.max(8, controls.readers)}
-                  format={(n) => `${n.toFixed(0)}`}
+                  format={(n) => n.toFixed(0)}
                   warnAt={0.05}
                   dangerAt={0.15}
                 />
@@ -505,7 +505,7 @@ export function CacheRouletteGame() {
                   tip="Requests on product-metadata:v1."
                   value={controls.readers}
                   max={120}
-                  format={(n) => `${n.toFixed(0)}`}
+                  format={(n) => n.toFixed(0)}
                   warnAt={0.7}
                   dangerAt={0.9}
                 />

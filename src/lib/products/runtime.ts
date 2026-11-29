@@ -85,7 +85,7 @@ export abstract class LabRuntime {
 
   stop() {
     if (this.timer) clearInterval(this.timer);
-    this.timer = undefined;
+    delete this.timer;
   }
 
   advance(dt: number) {

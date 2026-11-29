@@ -1,3 +1,5 @@
+import { isRecord } from "@/lib/strict";
+
 export type BookNote = {
   id: string;
   slug: string;
@@ -26,19 +28,22 @@ export function bookNotesServerSnapshot() {
   return null;
 }
 
+function isBookNote(item: unknown): item is BookNote {
+  if (!isRecord(item)) return false;
+  return (
+    typeof item.id === "string" &&
+    typeof item.slug === "string" &&
+    typeof item.quote === "string" &&
+    typeof item.note === "string"
+  );
+}
+
 export function parseBookNotes(raw: string | null): BookNote[] {
   if (!raw) return [];
   try {
-    const parsed = JSON.parse(raw) as unknown;
+    const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (item): item is BookNote =>
-        Boolean(item) &&
-        typeof item.id === "string" &&
-        typeof item.slug === "string" &&
-        typeof item.quote === "string" &&
-        typeof item.note === "string",
-    );
+    return parsed.filter(isBookNote);
   } catch {
     return [];
   }

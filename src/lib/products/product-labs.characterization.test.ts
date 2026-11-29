@@ -5,6 +5,7 @@
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { at, defined } from "../strict";
 import {
   ABR_FIX,
   CHARGE_FIX,
@@ -39,7 +40,7 @@ import {
   cacheKey,
   NorthlightRuntime,
   NORTHLIGHT_INCIDENTS,
-  PlaybackSession,
+  type PlaybackSession,
   type CacheRule,
 } from "./northlight";
 import { NorthlightResumeRuntime } from "./northlight-resume";
@@ -78,29 +79,32 @@ function run(runtime: LabRuntime, seconds: number) {
 }
 
 const byId = (incidents: IncidentDef[], id: string) =>
-  incidents.find((incident) => incident.id === id)!;
+  defined(incidents.find((incident) => incident.id === id), id);
 const status = (runtime: LabRuntime) =>
   runtime
     .checks()
     .map((check) => `${check.done ? "ok" : "no"} ${check.detail}`)
     .join(" | ");
 const check = (runtime: LabRuntime, id: string) =>
-  runtime.checks().find((item) => item.id === id)!;
+  defined(runtime.checks().find((item) => item.id === id), id);
 const recent = (
   runtime: LabRuntime,
   chart: string,
   series = 0,
   count = 3,
 ) => {
-  const points = runtime
-    .charts()
-    .find((item) => item.id === chart)!
-    .series[series].points.filter((point) => point.v !== null)
+  const points = at(
+    defined(runtime.charts().find((item) => item.id === chart), chart).series,
+    series,
+  )
+    .points.filter((point) => point.v !== null)
     .slice(-count);
   return (
-    points.reduce((sum, point) => sum + point.v!, 0) / Math.max(1, points.length)
+    points.reduce((sum, point) => sum + defined(point.v), 0) / Math.max(1, points.length)
   );
 };
+const chartSeries = (runtime: LabRuntime, chartIndex = 0, seriesIndex = 0) =>
+  at(at(runtime.charts(), chartIndex).series, seriesIndex);
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
 describe("shipped code vs known fixes (worker)", () => {
@@ -182,9 +186,9 @@ describe("shipped code vs known fixes (worker)", () => {
 
 describe("Larder: checkout-errors", () => {
   it("60s broken is unhealthy; PRICING_FIX then 60s resolves", () => {
-    const lab = new LarderRuntime(LARDER_INCIDENTS[0]).boot();
+    const lab = new LarderRuntime(at(LARDER_INCIDENTS, 0)).boot();
     run(lab, 60);
-    const success = lab.charts()[0].series[0].points.filter((p) => p.v !== null);
+    const success = chartSeries(lab).points.filter((p) => p.v !== null);
     const late = success.slice(-20).map((p) => p.v!);
     expect(mean(late)).toBeLessThan(93);
     const maya = lab.placeOrder(
@@ -216,12 +220,11 @@ describe("Larder: checkout-errors", () => {
 
 describe("Larder: slow-checkout", () => {
   it("60s broken is unhealthy; RESERVE_FIX then 60s resolves", () => {
-    const lab = new LarderRuntime(LARDER_INCIDENTS[1]).boot();
+    const lab = new LarderRuntime(at(LARDER_INCIDENTS, 1)).boot();
     run(lab, 60);
-    const p95 = lab
-      .charts()[0]
-      .series[0].points.filter((p) => p.v !== null)
-      .map((p) => p.v!);
+    const p95 = chartSeries(lab)
+      .points.filter((p) => p.v !== null)
+      .map((p) => defined(p.v));
     expect(p95[p95.length - 2]).toBeGreaterThan(1400);
     const big = [
       "olive-oil",
@@ -288,12 +291,11 @@ function watch(
 
 describe("Northlight: stalls", () => {
   it("60s broken is unhealthy; ABR_FIX then 60s resolves", () => {
-    const lab = new NorthlightRuntime(NORTHLIGHT_INCIDENTS[0]).boot();
+    const lab = new NorthlightRuntime(at(NORTHLIGHT_INCIDENTS, 0)).boot();
     run(lab, 60);
-    const ratio = lab
-      .charts()[0]
-      .series[0].points.filter((p) => p.v !== null)
-      .map((p) => p.v!);
+    const ratio = chartSeries(lab)
+      .points.filter((p) => p.v !== null)
+      .map((p) => defined(p.v));
     expect(mean(ratio.slice(-20))).toBeGreaterThan(3);
     const before = watch(lab, "broadband", 4_200_000, "Chicago", 30);
     expect(before.stalls >= 2 && before.renditionAt().id === "1080p").toBe(true);
@@ -309,9 +311,9 @@ describe("Northlight: stalls", () => {
 
 describe("Northlight: frankfurt", () => {
   it("60s broken is unhealthy; drain fra-2 then 60s resolves", () => {
-    const lab = new NorthlightRuntime(NORTHLIGHT_INCIDENTS[1]).boot();
+    const lab = new NorthlightRuntime(at(NORTHLIGHT_INCIDENTS, 1)).boot();
     run(lab, 60);
-    const byEdge = lab.charts()[0].series;
+    const byEdge = at(lab.charts(), 0).series;
     const tail = (label: string) => {
       const points = byEdge
         .find((s) => s.label === label)!
@@ -410,7 +412,7 @@ describe("Northlight: resume", () => {
 
 describe("Porch: signin", () => {
   it("60s broken is unhealthy; canary rollback then 60s resolves", () => {
-    const lab = new PorchRuntime(PORCH_INCIDENTS[0]).boot();
+    const lab = new PorchRuntime(at(PORCH_INCIDENTS, 0)).boot();
     run(lab, 60);
     expect(lab.mySignIn().ok).toBe(false);
     expect(lab.checks().every((c) => c.done)).toBe(false);
@@ -424,7 +426,7 @@ describe("Porch: signin", () => {
 
 describe("Porch: missing-posts", () => {
   it("60s broken is unhealthy; PAGINATE_FIX then 60s resolves", () => {
-    const lab = new PorchRuntime(PORCH_INCIDENTS[1]).boot();
+    const lab = new PorchRuntime(at(PORCH_INCIDENTS, 1)).boot();
     run(lab, 60);
     const scroll = () => {
       const ids: string[] = [];

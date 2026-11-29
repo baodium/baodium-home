@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { site } from "@/data/site";
 import Link from "next/link";
 import { LabsShell } from "@/components/labs/LabsShell";
 import { CodingRoadmap } from "@/components/labs/CodingRoadmap";
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: "SRE coding roadmap",
   description:
     "SRE functions in Go, TypeScript, or Python. The same checks run in the browser, and a stage moves only when the full suite passes.",
-  alternates: { canonical: "https://labs.baodium.com/sre-labs/coding" },
+  alternates: { canonical: `${site.url}/labs/exercises` },
 };
 export default function CodingPage() {
   return (

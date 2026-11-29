@@ -13,6 +13,7 @@ import {
   subscribePracticeLanguage,
 } from "@/lib/labs/coding-progress";
 import { languageEntrypoint, languageLabel, PRACTICE_LANGUAGES } from "@/lib/labs/languages";
+import { at } from "@/lib/strict";
 export function CodingRoadmap({
   problems,
   categories,
@@ -39,7 +40,8 @@ export function CodingRoadmap({
   const [status, setStatus] = useState("All exercises");
   const complete = problems.filter((problem) => passedIn(problem.id)).length;
   const next =
-    problems.find((problem) => !passedIn(problem.id)) ?? problems[0];
+    problems.find((problem) => !passedIn(problem.id)) ??
+    at(problems, 0, "problems");
   const filtered = problems.filter(
     (problem) =>
       `${problem.title} ${problem.category}`

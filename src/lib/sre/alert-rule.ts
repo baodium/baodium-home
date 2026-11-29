@@ -1,5 +1,6 @@
 import type { EngineState } from "@/lib/sre/engine";
 import { burnRate, isCheckoutGood, type Controls } from "@/lib/sre/model";
+import { isRecord } from "@/lib/strict";
 export type AlertRule = {
   signal: "cpu" | "burn";
   threshold: number;
@@ -18,34 +19,36 @@ export const DEFAULT_RULE: AlertRule = {
   forSeconds: 5,
 };
 export function parseAlertRule(text: string): AlertRule {
-  const rule = JSON.parse(text);
-  if (!rule || (rule.signal !== "cpu" && rule.signal !== "burn"))
+  const parsed: unknown = JSON.parse(text);
+  if (!isRecord(parsed) || (parsed.signal !== "cpu" && parsed.signal !== "burn"))
     throw new Error('signal must be "cpu" or "burn".');
+  const signal = parsed.signal;
   if (
-    typeof rule.threshold !== "number" ||
-    !Number.isFinite(rule.threshold) ||
-    rule.threshold <= 0 ||
-    rule.threshold > (rule.signal === "cpu" ? 1 : 1000)
+    typeof parsed.threshold !== "number" ||
+    !Number.isFinite(parsed.threshold) ||
+    parsed.threshold <= 0 ||
+    parsed.threshold > (signal === "cpu" ? 1 : 1000)
   )
     throw new Error(
       "threshold must be positive, at most 1 for CPU or 1000 for burn rate.",
     );
   if (
-    !Number.isInteger(rule.forSeconds) ||
-    rule.forSeconds < 0 ||
-    rule.forSeconds > 60
+    !Number.isInteger(parsed.forSeconds) ||
+    typeof parsed.forSeconds !== "number" ||
+    parsed.forSeconds < 0 ||
+    parsed.forSeconds > 60
   )
     throw new Error("forSeconds must be a whole number between 0 and 60.");
   if (
-    Object.keys(rule).some(
+    Object.keys(parsed).some(
       (key) => !["signal", "threshold", "forSeconds"].includes(key),
     )
   )
     throw new Error("Only signal, threshold and forSeconds are supported.");
   return {
-    signal: rule.signal,
-    threshold: rule.threshold,
-    forSeconds: rule.forSeconds,
+    signal,
+    threshold: parsed.threshold,
+    forSeconds: parsed.forSeconds,
   };
 }
 /** Replay the rule at one-second sample timestamps. No notification service is used. */

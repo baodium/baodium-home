@@ -3,6 +3,7 @@
 import type { RefObject } from "react";
 import { motion } from "motion/react";
 import { usePrefersReducedMotion } from "@/lib/motion-prefs";
+import { at } from "@/lib/strict";
 
 export const roles = [
   { word: "Engineer" },
@@ -20,8 +21,9 @@ function flameAt(t: number) {
   const scaled = t * (stops.length - 1);
   const i = Math.min(Math.floor(scaled), stops.length - 2);
   const f = scaled - i;
-  const [a, b] = [stops[i], stops[i + 1]];
-  const mix = a.map((value, k) => Math.round(value + (b[k] - value) * f));
+  const a = at(stops, i, "stops");
+  const b = at(stops, i + 1, "stops");
+  const mix = a.map((value, k) => Math.round(value + ((b[k] ?? value) - value) * f));
   return `rgb(${mix.join(",")})`;
 }
 
@@ -79,16 +81,16 @@ export function KineticRoles({
                     wordRefs.current[line] = node;
                   }}
                   className="inline-flex"
-                  animate={
-                    reduce || !isActive
-                      ? undefined
-                      : { x: [0, 1.5, 0, -0.8, 0] }
-                  }
-                  transition={
-                    reduce || !isActive
-                      ? undefined
-                      : { duration: 5.5, repeat: Infinity, ease: "easeInOut" }
-                  }
+                  {...(reduce || !isActive
+                    ? {}
+                    : {
+                        animate: { x: [0, 1.5, 0, -0.8, 0] },
+                        transition: {
+                          duration: 5.5,
+                          repeat: Infinity,
+                          ease: "easeInOut" as const,
+                        },
+                      })}
                 >
                   {letters.map((letter, k) => (
                     <motion.span

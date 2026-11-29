@@ -16,11 +16,14 @@ import {
 } from "@/lib/products/porch";
 import { BrowserFrame } from "../BrowserFrame";
 import "./porch.css";
+import { at, defined } from "@/lib/strict";
 
 type View = { name: "home" } | { name: "profile"; id: string };
 
 function timeOf(iso: string) {
-  const [h, m] = iso.slice(11, 16).split(":").map(Number);
+  const parts = iso.slice(11, 16).split(":").map(Number);
+  const h = at(parts, 0, "time.h");
+  const m = at(parts, 1, "time.m");
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
 }
 
@@ -121,8 +124,8 @@ export function PorchApp({ runtime }: { runtime: PorchRuntime }) {
           <div className="pc-me">
             <Avatar id={viewer} />
             <span>
-              {NEIGHBORS[viewer].name}
-              <small>{NEIGHBORS[viewer].street}</small>
+              {defined(NEIGHBORS[viewer], `NEIGHBORS[${viewer}]`).name}
+              <small>{defined(NEIGHBORS[viewer], `NEIGHBORS[${viewer}]`).street}</small>
             </span>
           </div>
         </aside>
@@ -287,7 +290,7 @@ function Feed({ runtime, mine, open }: { runtime: PorchRuntime; mine: Post[]; op
 }
 
 function Avatar({ id, size = 36 }: { id: string; size?: number }) {
-  const person = NEIGHBORS[id];
+  const person = defined(NEIGHBORS[id], `NEIGHBORS[${id}]`);
   return (
     <span className="pc-avatar" style={{ background: person.tone, width: size, height: size, fontSize: size * 0.36 }} aria-hidden="true">
       {person.name
@@ -314,7 +317,7 @@ function Timeline({ runtime, viewer, open }: { runtime: PorchRuntime; viewer: st
           item.kind === "events" ? (
             <EventsCard key="events" events={item.events} open={open} />
           ) : (
-            <PostCard key={item.post.id} post={item.post} open={open} note={note(item.post)} />
+            <PostCard key={item.post.id} post={item.post} open={open} {...(() => { const n = note(item.post); return n === undefined ? {} : { note: n }; })()} />
           ),
         )}
       </ul>
@@ -330,14 +333,15 @@ function Timeline({ runtime, viewer, open }: { runtime: PorchRuntime; viewer: st
 }
 
 function EventsCard({ events, open }: { events: LivePost[]; open: (id: string) => void }) {
-  const latest = events[0];
+  const latest = at(events, 0, "events");
+  const chamber = defined(NEIGHBORS.chamber, "NEIGHBORS.chamber");
   return (
     <li className="pc-post pc-events" data-post="chamber-events">
       <header>
         <Avatar id="chamber" />
         <div>
           <button type="button" className="pc-name" onClick={() => open("chamber")}>
-            {NEIGHBORS.chamber.name}
+            {chamber.name}
           </button>
           <p className="pc-muted">
             Organization · <time dateTime={latest.createdAt}>{timeOf(latest.createdAt)}</time>
@@ -361,7 +365,7 @@ function EventsCard({ events, open }: { events: LivePost[]; open: (id: string) =
 }
 
 function PostCard({ post, open, exact = false, note }: { post: Post; open: (id: string) => void; exact?: boolean; note?: string }) {
-  const person = NEIGHBORS[post.author];
+  const person = defined(NEIGHBORS[post.author], `NEIGHBORS[${post.author}]`);
   return (
     <li className="pc-post" data-post={post.id}>
       <header>
@@ -515,7 +519,7 @@ export function FanoutConfig({ runtime }: { runtime: PorchRuntime }) {
   const accounts = largeAccounts(runtime.readThreshold);
   const named = Object.entries(ACCOUNTS)
     .filter(([, account]) => runtime.readThreshold > 0 && account.followers > runtime.readThreshold)
-    .map(([id, account]) => `${NEIGHBORS[id].name} (${account.followers.toLocaleString()})`);
+    .map(([id, account]) => `${defined(NEIGHBORS[id], `NEIGHBORS[${id}]`).name} (${account.followers.toLocaleString()})`);
   const wait = (seconds: number) => (seconds < 1 ? "none" : seconds >= 120 ? `${Math.round(seconds / 60)} min` : `${Math.round(seconds)} s`);
   return (
     <>
@@ -568,7 +572,7 @@ export function FanoutConfig({ runtime }: { runtime: PorchRuntime }) {
         <h3 id="import-title">Events import</h3>
         <p>
           {runtime.imported >= IMPORT_TOTAL ? "Finished" : runtime.importPaused ? "Paused" : "Running"}: {runtime.imported} of {IMPORT_TOTAL} Chamber events posted, one every 4.5
-          seconds, each to {ACCOUNTS.chamber.followers.toLocaleString()} followers.
+          seconds, each to {defined(ACCOUNTS.chamber, "ACCOUNTS.chamber").followers.toLocaleString()} followers.
         </p>
         {runtime.imported < IMPORT_TOTAL ? (
           <button type="button" className="pl-ghost" onClick={() => runtime.setImportPaused(!runtime.importPaused)}>

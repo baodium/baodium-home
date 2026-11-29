@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Chapter 1 experience · Resource Contention",
   description:
     "Follow the product page into the recommendation call, the flag, and a full connection pool.",
-  alternates: { canonical: "/system-design/experience/chapter-1" },
+  alternates: { canonical: "/labs/book/chapter-1" },
 };
 
 export default function Chapter1ExperiencePage() {

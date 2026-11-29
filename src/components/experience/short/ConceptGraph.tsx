@@ -13,6 +13,7 @@ import {
 } from "@/components/learning/FlowServiceNode";
 import { flowEdgeTypes, requestEdge, type RequestFlow } from "@/components/learning/RequestEdge";
 import type { ShortLab, LabSnapshot } from "@/lib/experience/short-labs/types";
+import { compactDefined } from "@/lib/strict";
 
 const CALL_LABEL: Record<string, string> = {
   "clients-api": "requests",
@@ -70,7 +71,7 @@ function build(lab: ShortLab, snap: LabSnapshot, reducedMotion: boolean) {
       position: { x: spec.x, y: spec.y },
       initialWidth: ARCH_NODE_WIDTH,
       initialHeight: ARCH_NODE_HEIGHT,
-      data: {
+      data: compactDefined({
         label: spec.label,
         detail: view.detail,
         tone: view.tone,
@@ -78,7 +79,7 @@ function build(lab: ShortLab, snap: LabSnapshot, reducedMotion: boolean) {
         target: spec.target,
         sourceRight: spec.sourceRight,
         sourceBottom: spec.sourceBottom,
-      },
+      }),
       draggable: false,
       selectable: false,
       connectable: false,

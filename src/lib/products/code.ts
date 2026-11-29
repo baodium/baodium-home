@@ -8,19 +8,37 @@ export function moduleBody(source: string, exportNames: string[]) {
 
 export class CompileError extends Error {}
 
-export function compileModule<T>(source: string, exportNames: string[]): T {
-  let mod: Record<string, unknown>;
+type ModuleFactory = () => unknown;
+
+function createModuleFactory(body: string): ModuleFactory {
+  // Product-lab sandbox: compile learner/source modules in-process.
+  const factory: unknown = new Function(body);
+  if (typeof factory !== "function") {
+    throw new CompileError("Module factory is not callable.");
+  }
+  return factory as ModuleFactory;
+}
+
+export function compileModule<T extends Record<string, unknown>>(
+  source: string,
+  exportNames: Array<keyof T & string>,
+): T {
+  let mod: unknown;
   try {
-    mod = new Function(moduleBody(source, exportNames))();
+    mod = createModuleFactory(moduleBody(source, exportNames))();
   } catch (error) {
     throw new CompileError(error instanceof Error ? error.message : String(error));
   }
+  if (!mod || typeof mod !== "object") {
+    throw new CompileError("Module did not return an object.");
+  }
+  const record = mod as Record<string, unknown>;
   for (const name of exportNames) {
-    if (typeof mod[name] !== "function") {
+    if (typeof record[name] !== "function") {
       throw new CompileError(`${name} must be exported as a function.`);
     }
   }
-  return mod as T;
+  return record as T;
 }
 
 export type TestRow = { title: string; passed: boolean; detail: string };
@@ -53,10 +71,21 @@ export function runChecks(input: {
         results: [],
       });
     }, 3000);
-    worker.onmessage = ({ data }) => {
+    worker.onmessage = (event: MessageEvent<unknown>) => {
       clearTimeout(timer);
       worker.terminate();
-      resolve(data as CheckRun);
+      const data = event.data;
+      if (
+        data &&
+        typeof data === "object" &&
+        !Array.isArray(data) &&
+        "results" in data &&
+        Array.isArray((data as { results: unknown }).results)
+      ) {
+        resolve(data as CheckRun);
+        return;
+      }
+      resolve({ compileError: "The test runner returned an unexpected reply.", results: [] });
     };
     worker.onerror = (event) => {
       clearTimeout(timer);

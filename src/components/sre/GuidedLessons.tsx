@@ -7,6 +7,7 @@ import { SRE_LESSONS, type SreLabKey } from "@/lib/sre/catalog";
 import { loadSreProgress, sreServerSnapshot, subscribeSreProgress } from "@/lib/sre/progress";
 import "@/components/labs/labs-hub.css";
 import "./guided.css";
+import { at } from "@/lib/strict";
 
 export type RelatedIncident = { href: string; title: string; product: string };
 
@@ -14,7 +15,7 @@ export function GuidedLessons({ related }: { related: Partial<Record<SreLabKey, 
   const progress = useSyncExternalStore(subscribeSreProgress, loadSreProgress, sreServerSnapshot);
   const passed = SRE_LESSONS.filter(({ id }) => progress[id]?.completedModes.length).length;
   const nextIndex = SRE_LESSONS.findIndex(({ id }) => !progress[id]?.completedModes.length);
-  const next = SRE_LESSONS[nextIndex === -1 ? 0 : nextIndex];
+  const next = at(SRE_LESSONS, nextIndex === -1 ? 0 : nextIndex, "SRE_LESSONS");
 
   return (
     <div className="guided">

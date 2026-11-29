@@ -103,7 +103,9 @@ function choiceEdit(
 }
 
 function line(spans: RunSpan[], runs: boolean, walk = false, select?: RunLine["select"]): RunLine {
-  return { spans, runs, walk: walk && runs, select: runs ? undefined : select };
+  const base = { spans, runs, walk: walk && runs };
+  if (runs || select === undefined) return base;
+  return { ...base, select };
 }
 
 function light(title: string, lines: RunLine[], trace: RunTrace[], elapsed: number, reduced: boolean): RunningProgram {

@@ -58,7 +58,7 @@ export function Segmented<T extends string>({
           >
             {active ? (
               <motion.span
-                layoutId={reduce ? undefined : layoutId}
+                {...(reduce ? {} : { layoutId })}
                 className="seg-pill"
                 initial={false}
                 transition={
