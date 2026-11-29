@@ -4,7 +4,7 @@ import { SreExperience } from "@/components/sre/SreExperience";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Whether these API calls meet 99.5 percent",
+  title: "Count slow 200s against an API SLO",
   description:
     "Practice an API platform SLO: count only gateway calls that succeed under 300 ms, and watch late successes spend the budget.",
   alternates: { canonical: `${site.url}/labs/lessons/api` },

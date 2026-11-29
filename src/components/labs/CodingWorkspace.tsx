@@ -41,7 +41,7 @@ const Editor = dynamic(
   () => import("./PythonEditor").then((module) => module.PythonEditor),
   {
     ssr: false,
-    loading: () => <p className="coding-loading">Loading editor…</p>,
+    loading: () => <p className="coding-loading">Loading editor</p>,
   },
 );
 export function CodingWorkspace({

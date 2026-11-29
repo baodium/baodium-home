@@ -188,7 +188,7 @@ export function ProductLab({ product, incident }: { product: ProductId; incident
           </div>
           <div className="pl-split">
             <div className="pl-product-pane">{app}</div>
-            {runtime ? <OpsConsole key={generation} runtime={runtime} config={config} /> : <div className="pl-console pl-booting">Loading telemetry…</div>}
+            {runtime ? <OpsConsole key={generation} runtime={runtime} config={config} /> : <div className="pl-console pl-booting">Loading telemetry</div>}
           </div>
         </section>
 

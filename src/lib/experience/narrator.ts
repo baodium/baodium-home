@@ -95,7 +95,7 @@ export function narrateChapter1(snap: EngineSnapshot): NarratorFrame {
       "The code is live and the cohort is empty. Raise exposure when you want product pages to call Recommendation.";
   } else {
     goodLooksLike =
-      "Arrivals times the hold should stay under 40. The query stays near its baseline. Acquire wait is the line that moves when the pool fills.";
+      "By Little's law, connections in use = arrival rate × mean hold time. Keep that below 40. When all 40 connections are in use, acquire wait rises while query time stays flat.";
   }
 
   return {

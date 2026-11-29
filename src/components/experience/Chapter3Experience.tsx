@@ -130,11 +130,11 @@ export function Chapter3Experience() {
             beats={[
               {
                 title: "The client stopped waiting",
-                body: "The provider may still settle the charge. The timeout is not the provider’s outcome.",
+                body: "The provider may still settle the charge after the client timeout returns.",
               },
               {
                 title: "The retry went out with a new operation id",
-                body: "That settlement is a second charge. The first timeout stays unresolved.",
+                body: "That settlement is a second charge while the first timeout stays unresolved.",
               },
               {
                 title: "The receipt belongs with the charge",
@@ -175,7 +175,7 @@ export function Chapter3Experience() {
                 label: "Challenge",
                 disabled: !openModes && mode === "guided",
                 title: openModes
-                  ? "Challenge starts mid-incident. The prompt does not name the fix. A pass comes from the numbers."
+                  ? "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers."
                   : "Choose the identity on the retry first.",
               },
             ]}
@@ -335,8 +335,8 @@ export function Chapter3Experience() {
                   {read.challengePassed
                     ? `Passed. Clean streak ${read.cleanStreak}.`
                     : read.challengeFailed
-                      ? `Time ran out. Clean streak ${read.cleanStreak} of ${read.window}.`
-                      : `${(read.remainingMs / 1000).toFixed(1)} seconds left. Clean streak ${read.cleanStreak} of ${read.window}.`}
+                      ? `Time ran out with clean streak ${read.cleanStreak} of ${read.window}.`
+                      : `${(read.remainingMs / 1000).toFixed(1)} seconds left with clean streak ${read.cleanStreak} of ${read.window}.`}
                 </p>
               </section>
             ) : (
@@ -362,13 +362,13 @@ export function Chapter3Experience() {
             body: "",
           },
           {
-            title: "Which retry created the second charge, and what was different about its operation id?",
+            title: "Name the retry that created the second charge and what differed in its operation id.",
             body: "",
           },
         ]}
       />
       <p className="lesson-next">
-        <Link href="/sre-labs/instrument">Which call made playback slow</Link>
+        <Link href="/sre-labs/instrument">Find the slow call in a playback trace</Link>
       </p>
     </div>
   );

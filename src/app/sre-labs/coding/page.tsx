@@ -5,9 +5,9 @@ import { LabsShell } from "@/components/labs/LabsShell";
 import { CodingRoadmap } from "@/components/labs/CodingRoadmap";
 import { codingSummaries, CODING_CATEGORIES } from "@/lib/labs/coding";
 export const metadata: Metadata = {
-  title: "SRE coding roadmap",
+  title: "Exercises",
   description:
-    "SRE functions in Go, TypeScript, or Python. The same checks run in the browser, and a stage moves only when the full suite passes.",
+    "SRE tooling functions in Go, TypeScript, or Python. The same checks run in the browser, and a stage moves only when the full suite passes.",
   alternates: { canonical: `${site.url}/labs/exercises` },
 };
 export default function CodingPage() {
@@ -15,9 +15,10 @@ export default function CodingPage() {
     <LabsShell>
       <header className="coding-roadmap-hero">
         <Link href="/labs" className="labs-back">
-          ← Labs
+          Labs
         </Link>
-        <h1>Write reliability functions in Go, TypeScript, or Python.</h1>
+        <h1>Exercises</h1>
+        <p>Write reliability functions in Go, TypeScript, or Python.</p>
         <p>
           Each exercise is one function from the tooling around a production
           service, such as the filter behind a fleet health page, a latency

@@ -12,7 +12,7 @@ type Evidence = { checkedAt: string; checks: string[] };
 function parseEvidence(value: unknown, checkpoint: string): Evidence {
   if (!value || typeof value !== "object") throw new Error("Choose a JSON checkpoint report from the lab’s reports folder.");
   const row = value as Record<string, unknown>;
-  if (row.course !== "baodium-observability" || row.checkpoint !== checkpoint) throw new Error(`This lesson needs reports/${checkpoint}.json. Run the checkpoint below first.`);
+  if (row.course !== "baodium-observability" || row.checkpoint !== checkpoint) throw new Error(`This lesson needs reports/${checkpoint}.json; run the checkpoint below first.`);
   if (row.passed !== true) throw new Error("This checkpoint failed. Resolve the reported issue and rerun the command before importing a new report.");
   if (typeof row.checkedAt !== "string" || !Number.isFinite(Date.parse(row.checkedAt)) || !Array.isArray(row.checks) || !row.checks.length || row.checks.length > 50 || !row.checks.every(check => typeof check === "string" && check.length > 0 && check.length <= 4000)) throw new Error("The report is missing its timestamp or check results. Generate a new report with the lab CLI.");
   return { checkedAt: row.checkedAt, checks: row.checks as string[] };
@@ -68,9 +68,9 @@ export function CourseWalkthrough({ lesson }: { lesson: CourseLesson }) {
           {current ? <>
             <p>{current.instruction}</p>
             {lesson.slug === "setup" && step === 0 && <div className="course-launch-actions">
-              <a href="https://codespaces.new/baodium/baodium-home?ref=main" target="_blank" rel="noopener noreferrer">Create a Codespace ↗</a>
+              <a href="https://codespaces.new/baodium/baodium-home?ref=main" target="_blank" rel="noopener noreferrer">Create a Codespace</a>
               <a href="/downloads/baodium-observability-lab.zip" download>Download Docker lab ↓</a>
-              <p>Codespaces opens a real workspace in GitHub. Sign-in is required; account quotas and billing apply. Wait for “Workspace ready”, then return here. Keep forwarded ports private. Stop or delete the Codespace when finished.</p>
+              <p>Codespaces opens a real workspace in GitHub. Sign-in is required; account quotas and billing apply. Wait for “Workspace ready”, then return here and keep forwarded ports private. Stop or delete the Codespace when finished.</p>
             </div>}
             {current.command && <CourseCommand key={current.command} command={current.command} />}
             <div className="course-expect"><strong>What you should see</strong><p>{current.expect}</p></div>
@@ -92,14 +92,14 @@ export function CourseWalkthrough({ lesson }: { lesson: CourseLesson }) {
             </label>
             {error && <p role="alert" className="course-report-error">{error}</p>}
             {evidence && <div className="course-report-result" role="status"><strong>Passing report imported</strong><p>Checkpoint recorded at {evidence.checkedAt}</p><ul>{evidence.checks.map((check, index) => <li key={index}>{check}</li>)}</ul></div>}
-            <p className="course-workspace-caption">The report stays in this browser. It records the checkpoint run, not the current health of your stack.</p>
+            <p className="course-workspace-caption">The report stays in this browser and records the checkpoint run rather than the current health of your stack.</p>
           </>}
           <details className="course-hint"><summary>Help with this exercise</summary><p>{lesson.hint}</p></details>
         </div>
         <aside className="course-notebook">
           <label htmlFor="course-notes">Your lab notebook</label>
           <p>Write down what you expect before each step, then what you saw and how it differed.</p>
-          <textarea id="course-notes" value={notes} disabled={!loaded} maxLength={12000} onChange={event => setNotes(event.target.value)} placeholder={"What I expect…\n\nWhat I saw…\n\nWhat I would try next…"} />
+          <textarea id="course-notes" value={notes} disabled={!loaded} maxLength={12000} onChange={event => setNotes(event.target.value)} placeholder={"What I expect:\n\nWhat I saw:\n\nWhat I would try next:"} />
           <span>Saved on this browser when storage is available. Export to keep a copy.</span>
           <button type="button" disabled={!loaded} onClick={() => {
             const url = URL.createObjectURL(new Blob([`# ${lesson.title}\n\n${notes}\n`], { type: "text/markdown" }));
@@ -108,7 +108,7 @@ export function CourseWalkthrough({ lesson }: { lesson: CourseLesson }) {
         </aside>
       </div>
       <div className="course-workspace-controls">
-        <button type="button" disabled={!loaded || step === 0} onClick={() => changeStep(step - 1)}>← Previous task</button>
+        <button type="button" disabled={!loaded || step === 0} onClick={() => changeStep(step - 1)}>Previous task</button>
         <button type="button" disabled={!loaded || step === lesson.steps.length} onClick={() => changeStep(step + 1)}>Next task →</button>
       </div>
     </section>

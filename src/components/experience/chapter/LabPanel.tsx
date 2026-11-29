@@ -309,7 +309,7 @@ export function LabPanel({
       if (left <= 0) {
         writeJson(SESSION_KEY, null);
         setSession(null);
-        setNotice("Your lab session ended. Your task progress is saved.");
+        setNotice("Your lab session ended and your task progress is saved.");
         setPhase("idle");
       }
     }, 1000);
@@ -490,7 +490,7 @@ export function LabPanel({
   return (
     <section className="text-[#241c18]" aria-label="The store">
       {notice ? <p className="mb-3 rounded-lg bg-[#f6f1ea] px-3 py-2 text-sm">{notice}</p> : null}
-      {phase === "boot" ? <p className="text-sm text-[#6f625a]">Checking lab availability…</p> : null}
+      {phase === "boot" ? <p className="text-sm text-[#6f625a]">Checking lab availability</p> : null}
       {phase === "idle" ? (
         <div className="rounded-2xl border border-[#e6ddd2] bg-[#fffdf9] p-7 sm:p-8">
           <p className="font-mono text-[0.75rem] uppercase tracking-[0.14em] text-[#b4532a]">The store</p>

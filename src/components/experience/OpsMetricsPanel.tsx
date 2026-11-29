@@ -38,7 +38,7 @@ export function OpsMetricsPanel({
           name="pool.active"
           value={`${read.busy}`}
           hint={`/ ${read.poolSize}`}
-          tip="Connections currently held. Never exceeds pool size. Overflow waits instead of inventing a 41st slot."
+          tip="Connections currently held, never exceeding pool size. Overflow waits instead of inventing a 41st slot."
           good="Headroom under the cap (often aim ~60–70% busy under load)."
           hot={read.busy >= read.poolSize}
         />
@@ -53,8 +53,8 @@ export function OpsMetricsPanel({
           name="pool.pending"
           value={`${read.waiting}`}
           hint="waiters"
-          tip="Requests waiting for a free connection. Appears when demand (λ×W) exceeds the pool."
-          good="Near zero. Sustained pending = saturation, not a slow SQL string alone."
+          tip="Requests waiting for a free connection when demand (λ×W) exceeds the pool."
+          good="Near zero; sustained pending means saturation rather than a slow SQL string alone."
           hot={read.waiting > 0}
         />
         <Gauge
@@ -76,7 +76,7 @@ export function OpsMetricsPanel({
           name="acquire.wait.p99"
           value={acqP99.toFixed(0)}
           hint="ms"
-          tip="Worst-case acquire wait. This stretches p99 latency first under contention."
+          tip="Worst-case acquire wait that stretches p99 latency first under contention."
           good="Well below connectionTimeout; climbing toward it is the error cliff."
           hot={nearTimeout || acqP99 > 40}
         />
@@ -154,7 +154,7 @@ export function OpsMetricsPanel({
           </div>
           <p className="mt-2 text-xs leading-relaxed text-[color:var(--exp-muted)]">
             {snap.slo.breached
-              ? "The tail is the wait for a connection. The query stays near its baseline. Check acquire.wait.p99 and pool.pending."
+              ? "The tail is the wait for a connection. The query stays near its baseline; check acquire.wait.p99 and pool.pending."
               : "When the pool fills, watch acquire.wait.p99. That wait is the line that moved in the incident."}
           </p>
         </motion.div>

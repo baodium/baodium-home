@@ -223,7 +223,7 @@ function Logs({
           </li>
         ))}
       </ol>
-      {!rows.length ? <p className="pl-empty">No lines match. Clear the search or widen the level.</p> : null}
+      {!rows.length ? <p className="pl-empty">No lines match; clear the search or widen the level.</p> : null}
     </div>
   );
 }

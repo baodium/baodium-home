@@ -139,7 +139,7 @@ function ControlsPanel({
         <DrillControlLabel
           label="Exposure"
           tip="Percent of product-page traffic that calls Recommendation."
-          help="Percent of product-page traffic that calls Recommendation. 100 percent is the whole arrival rate. The pool stays at 40 connections."
+          help="Percent of product-page traffic that calls Recommendation; 100 percent is the whole arrival rate. The pool stays at 40 connections."
           value={`${controls.exposurePct}%`}
         />
         <input
@@ -477,12 +477,12 @@ export function SloWatchGame({
             <tr>
               <td>Pool</td>
               <td>{Math.round(snap.poolUtil * 100)}% of {POOL}</td>
-              <td>Busy connections divided by 40. Utilization stays at or under 100 percent. Extra lookups wait.</td>
+              <td>Busy connections divided by 40, with utilization at or under 100 percent. Extra lookups wait.</td>
             </tr>
             <tr>
               <td>Query</td>
               <td>{QUERY_MS} ms</td>
-              <td>The database hold. It stays here while acquire time moves.</td>
+              <td>The database hold stays here while acquire time moves.</td>
             </tr>
             <tr>
               <td>Pending</td>

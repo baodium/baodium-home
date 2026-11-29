@@ -37,7 +37,7 @@ export function RequestTrace({
       : req.cacheHit
         ? "Cache hit on the recommendation path. The lookup never acquired a pool slot, so it does not add to W."
         : waitMs > 5
-          ? "Most of this request’s extra latency is acquire wait, time spent beside the pool, not inside the query."
+          ? "Most of this request’s extra latency is acquire wait spent beside the pool rather than inside the query."
           : req.exposed
             ? "The database hold is the recommendation lookup on a shared connection. Catalog time is separate and does not occupy a slot."
             : "Baseline path: Product Page calls Catalog and releases. No recommendation query, no pool slot.";

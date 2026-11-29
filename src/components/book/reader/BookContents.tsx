@@ -73,7 +73,7 @@ export function BookContents({ chapters }: { chapters: BookChapterMeta[] }) {
               <FlaskConical className="h-4 w-4" aria-hidden="true" />
               {ch1 ? labActionLabel(ch1) : "The product page and the pool"}
             </Link>
-            <Link href="/system-design/experience" className="inline-flex min-h-12 items-center gap-2 px-3 text-sm text-[var(--reader-muted)] underline underline-offset-4">All chapter experiences</Link>
+            <Link href="/system-design/experience" className="inline-flex min-h-12 items-center gap-2 px-3 text-sm text-[var(--reader-muted)] underline underline-offset-4">All chapter labs</Link>
             <a
               href={book.href}
               target="_blank"

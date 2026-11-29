@@ -16,13 +16,13 @@
       "act": "story",
       "label": "09:02 · 1% of customers",
       "title": "It ships behind a feature flag, to 1% of customers.",
-      "body_md": "A feature flag lets the team turn the row on for a small group first. Nothing changes on the dashboards.",
+      "body_md": "A feature flag turns the row on for a small group first, and the dashboards stay flat.",
       "view": "customer",
       "target": 0.01
     },
     {
       "act": "story",
-      "label": "09:06 → 09:13 · 25%, then 50%",
+      "label": "09:06 to 09:13 · 25%, then 50%",
       "title": "25%. Then 50%. The median page doesn't move.",
       "body_md": "The slowest pages get a little slower, but still well under the 300 ms objective. Nobody is paged.",
       "view": "customer",
@@ -42,7 +42,7 @@
       "act": "xray",
       "label": "The recommendation call",
       "title": "The same moment, from the recommendation call.",
-      "body_md": "Each figure is now a request. Product Page asks Catalog (fast), then calls Recommendation Service, which must **borrow one of 40 database connections** before its query can run.\n\nAll 40 are busy. Everyone else waits in line. That amber line is the incident.",
+      "body_md": "Each figure is now a request. Product Page asks Catalog (fast), then calls Recommendation Service, which must **borrow one of 40 database connections** before its query can run.\n\nAll 40 are busy. Everyone else waits in the amber queue that marks the incident.",
       "view": "xray",
       "target": 1.0,
       "maya": true,
@@ -86,7 +86,7 @@
         "c": "Nothing much, it's one extra call"
       },
       "answer": "b",
-      "reveal": "Requests are waiting for connections. The queries themselves stayed fast."
+      "reveal": "Query time stayed near 70 ms while acquire p99 reached about 600 ms."
     }
   ]
 }

@@ -10,6 +10,7 @@ import type { ProductId } from "@/lib/products/types";
 import { ProductArt } from "@/components/products/larder/ProductArt";
 import { Still } from "@/components/products/northlight/Still";
 import { at } from "@/lib/strict";
+import { incidentById } from "../../../content/registry";
 
 function LarderPreview() {
   return (
@@ -62,7 +63,7 @@ function NorthlightPreview() {
     <div className="hub-preview hub-northlight" aria-hidden="true">
       <Still title={title} t={24} className="hub-northlight-still" />
       <div className="hub-northlight-top">
-        <span>✦ Northlight</span>
+        <span>Northlight</span>
         <span>{title.name}</span>
       </div>
       <span className="hub-northlight-spinner" />
@@ -87,7 +88,7 @@ function PorchPreview() {
         </span>
         <strong>Sign in to Porch</strong>
         <small>Ravenswood, Chicago</small>
-        <p>Your session ended. Sign in again.</p>
+        <p>Your session ended; sign in again to continue.</p>
         <span className="hub-porch-field">theo.park@fastmail.com</span>
         <span className="hub-porch-field">••••••••••••</span>
         <span className="hub-porch-button">Sign in</span>
@@ -125,14 +126,24 @@ export function ProductShowcase() {
               <h3>{def.name}</h3>
               <p>{def.description}</p>
               <ol className="hub-incidents" aria-label={`${def.name} incidents`}>
-                {def.incidents.map((item) => (
+                {def.incidents.map((item) => {
+                  const meta = incidentById(item.id);
+                  const metaLine = meta
+                    ? [
+                        meta.skillArea,
+                        meta.language,
+                        ...meta.concepts,
+                        ...meta.signals,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")
+                    : item.kind;
+                  return (
                   <li key={item.id}>
                     <Link href={`/sre-labs/${id}/${item.id}`}>
                       <span>
                         <strong>{item.title}</strong>
-                        <small>
-                          {item.kind} · {item.skills.join(", ")}
-                        </small>
+                        <small>{metaLine}</small>
                       </span>
                       {progress[item.id] ? (
                         <span className="hub-resolved">
@@ -141,7 +152,8 @@ export function ProductShowcase() {
                       ) : null}
                     </Link>
                   </li>
-                ))}
+                  );
+                })}
               </ol>
               <Link className="labs-button" href={`/sre-labs/${id}/${next.id}`}>
                 {resolved === def.incidents.length ? `Open ${def.name} again` : resolved ? `Continue in ${def.name}` : `Open ${def.name}`}

@@ -162,7 +162,7 @@ function drawShopper(
     const label =
       request.state === "done"
         ? `Maya · ${Math.round(request.total * 1000)} ms`
-        : `Maya · ${Math.round(age * 1000)} ms…`;
+        : `Maya · ${Math.round(age * 1000)} ms`;
     text(ctx, label, x, y - 24, 12, C.copper, 700, "center");
   }
   ctx.globalAlpha = alpha;

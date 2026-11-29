@@ -63,7 +63,7 @@ export const CHAPTERS: ChapterRecord[] = [
     labHref: "/system-design/experience/chapter-2",
     labKind: "short",
     labStatus: "ready",
-    statusLine: "Checkout holds a database connection while it builds its payload, and the pool runs dry under ordinary load.",
+    statusLine: "Checkout holds a database connection while it builds its payload, and the pool reaches its limit under ordinary load.",
     labSubtitle: "Build the payload before the connection is acquired",
     drills: [
       { slug: "traffic-surge", title: "Traffic Surge", href: "/play/traffic-surge" },
@@ -237,7 +237,7 @@ export const CHAPTERS: ChapterRecord[] = [
     labHref: "/system-design/experience/chapter-14",
     labKind: "short",
     labStatus: "ready",
-    statusLine: "One European catalog instance goes down, and the connection pools on the others run out.",
+    statusLine: "One European catalog instance goes down, and the connection pools on the others reach their limits.",
     labSubtitle: "European Catalog pools when one instance is down",
     drills: [],
   },

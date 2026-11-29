@@ -233,8 +233,8 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
     sync();
     logAction(
       live?.invokedRecommendation
-        ? `Ran get_product_page as ${req.id}. The call took a connection.`
-        : `Ran get_product_page as ${req.id}. Recommendation was not called.`,
+        ? `Ran get_product_page as ${req.id}, and the call took a connection.`
+        : `Ran get_product_page as ${req.id}; Recommendation was not called.`,
     );
   };
 
@@ -283,7 +283,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
     setSimFrozen(engineRef.current, false);
     setRunning(true);
     sync();
-    logAction(`Exposure → ${pct}%`);
+    logAction(`Exposure ${pct}%`);
   };
 
   const startPressure = () => {
@@ -448,7 +448,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
     setFocusedReq(null);
     setTraced(false);
     setSawWaiters(false);
-    logAction(`Replay from seed ${replaySeed}. Queue and clock restored.`);
+    logAction(`Replay from seed ${replaySeed} restored the queue and clock.`);
     sync();
   };
 
@@ -678,7 +678,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                 title:
                   !decision && mode === "guided"
                     ? "Finish the guided path first."
-                    : "Challenge starts mid-incident. The prompt does not name the fix. A pass comes from the numbers.",
+                    : "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers.",
               },
             ]}
           />

@@ -6,9 +6,9 @@ import type { SreLabKey } from "@/lib/sre/catalog";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Guided lessons",
+  title: "Lessons",
   description:
-    "Eight short browser lessons, each on one reliability idea: instrumenting a slow request, error budgets, paging rules, retries, capacity, and canary releases.",
+    "Eight short browser lessons, each on one reliability technique: finding a slow call, error budgets, paging rules, retries, capacity, and canary releases.",
   alternates: { canonical: `${site.url}/labs/lessons` },
 };
 

@@ -16,7 +16,7 @@ export const projects: Project[] = [
     name: "Interview Coach",
     slug: "interview-coach",
     description:
-      "Practice a technical or behavioral interview. Follow-up questions and notes are there for the next round.",
+      "Practice a technical or behavioral interview. It asks follow-up questions based on your answers and saves notes for your next session.",
     url: "https://interview.baodium.com/",
     page: { src: "/projects/interview-coach-page.jpg", height: 5001 },
     tags: ["AI", "Interviewing"],
@@ -28,7 +28,7 @@ export const projects: Project[] = [
     name: "UpTo",
     slug: "upto",
     description:
-      "Write a status once. The same words go to Instagram, LinkedIn, X, and the other profiles.",
+      "Write one update and post it to Instagram, LinkedIn, X and other networks.",
     url: "https://upto.baodium.com/",
     page: { src: "/projects/upto-page.jpg", height: 3952, origin: 0.28 },
     tags: ["Status"],

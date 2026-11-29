@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { projects } from "@/data/projects";
 import { at } from "@/lib/strict";
+import { projectsCopy } from "../../../content/copy/projects";
 
 const featured =
   projects.find((project) => project.featured) ?? at(projects, 0, "projects");
 const rest = projects.filter((project) => project.slug !== featured.slug);
 
 export function SideProjectsView() {
+  const labsRow = projectsCopy.labsRow;
   return (
     <div className="min-h-[100dvh] bg-[#f6f8f7] px-6 pb-28 pt-28 text-[#18201c] md:px-10 md:pt-32">
       <div className="mx-auto max-w-5xl">
-        <p className="text-base font-medium text-[#8d3d2c]">Projects</p>
+        <p className="text-base font-medium text-[#8d3d2c]">{projectsCopy.kicker}</p>
         <h1 className="mt-5 max-w-[16em] font-[family-name:var(--font-geist)] text-[clamp(2.6rem,5vw,4.15rem)] font-medium leading-[1.15] tracking-[-0.02em]">
-          Interview Coach, UpTo, and the labs
+          {projectsCopy.h1}
         </h1>
         <ul className="mt-20 border-t border-[#e6ddd2]">
           <li>
@@ -33,7 +35,6 @@ export function SideProjectsView() {
               </span>
               <span className="inline-flex items-center gap-2 text-base font-semibold text-[#8d3d2c] transition-transform duration-200 group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
                 Open {featured.name}
-                <span aria-hidden="true">→</span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </span>
             </a>
@@ -57,7 +58,6 @@ export function SideProjectsView() {
                 </span>
                 <span className="inline-flex items-center gap-2 text-base font-semibold text-[#8d3d2c] transition-transform duration-200 group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
                   Open {project.name}
-                  <span aria-hidden="true">→</span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </span>
               </a>
@@ -65,21 +65,20 @@ export function SideProjectsView() {
           ))}
           <li>
             <Link
-              href="/labs"
+              href={labsRow.href}
               className="group grid gap-6 border-b border-[#e6ddd2] py-12 transition-colors duration-200 hover:bg-[#fffdf9] md:grid-cols-[minmax(0,1.4fr)_auto] md:items-end"
             >
               <span>
-                <span className="text-base font-medium text-[#8d3d2c]">In the browser</span>
+                <span className="text-base font-medium text-[#8d3d2c]">{labsRow.status}</span>
                 <span className="mt-4 block font-[family-name:var(--font-geist)] text-[clamp(1.85rem,2.4vw,2.35rem)] font-medium leading-[1.2] tracking-[-0.02em]">
-                  Labs
+                  {labsRow.title}
                 </span>
                 <span className="mt-4 block max-w-xl text-lg leading-relaxed text-[#5c514a]">
-                  Guided SRE walkthroughs, 36 coding exercises, and a real five-service observability lab with evidence checkpoints.
+                  {labsRow.body}
                 </span>
               </span>
               <span className="inline-flex items-center gap-2 text-base font-semibold text-[#8d3d2c] transition-transform duration-200 group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
-                Open Labs
-                <span aria-hidden="true">→</span>
+                {labsRow.action}
               </span>
             </Link>
           </li>

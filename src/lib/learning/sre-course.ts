@@ -16,7 +16,7 @@ export type SreLessonCraft = {
   next?: LessonLink;
 };
 
-const COURSE = "Guided lessons";
+const COURSE = "Lessons";
 const TOTAL = 8;
 
 export const SRE_COURSE: SreLessonCraft[] = [
@@ -24,7 +24,7 @@ export const SRE_COURSE: SreLessonCraft[] = [
     id: "instrument",
     index: 1,
     minutes: 10,
-    title: "Which call made playback slow",
+    title: "Find the slow call in a playback trace",
     outcomes: [
       "Tell a metric, a span, and a log apart on one play start.",
       "Turn on the missing record, then name the hop holding the extra time.",
@@ -76,7 +76,7 @@ export const SRE_COURSE: SreLessonCraft[] = [
     id: "slo",
     index: 2,
     minutes: 12,
-    title: "Whether these sends meet 99.5 percent",
+    title: "Set a 99.5% SLO for message sends",
     outcomes: [
       "Write the messaging promise as a fraction of sends that both succeed and return in time.",
       "Count a slow success as a miss when the target includes a latency line.",
@@ -128,7 +128,7 @@ export const SRE_COURSE: SreLessonCraft[] = [
     id: "api",
     index: 3,
     minutes: 12,
-    title: "Whether these API calls meet 99.5 percent",
+    title: "Count slow 200s against an API SLO",
     outcomes: [
       "Write the API promise as a fraction of calls that both succeed and return in time.",
       "Count a slow success as a miss when the contract includes a latency line.",
@@ -180,7 +180,7 @@ export const SRE_COURSE: SreLessonCraft[] = [
     id: "alert",
     index: 4,
     minutes: 15,
-    title: "Whether this failure should page someone",
+    title: "Decide which search failures page on-call",
     outcomes: [
       "Separate a busy host from search queries failing for people.",
       "Explain why a burn-rate page waits for both the short window and the long window.",
@@ -232,7 +232,7 @@ export const SRE_COURSE: SreLessonCraft[] = [
     id: "analytics",
     index: 5,
     minutes: 15,
-    title: "Whether this ingest miss should page someone",
+    title: "Alert on ingest failures and missing telemetry",
     outcomes: [
       "Separate a busy warehouse host from ingest batches failing for pipelines.",
       "Explain why a burn-rate page waits for both the short window and the long window.",
@@ -284,7 +284,7 @@ export const SRE_COURSE: SreLessonCraft[] = [
     id: "cascade",
     index: 6,
     minutes: 20,
-    title: "A slow card provider fills its slots",
+    title: "Stop retries from exhausting a payment provider's concurrency limit",
     outcomes: [
       "Follow one charge across the gateway, checkout, payment, and the card provider.",
       "Explain how a full set of slots plus a retry turns a slow provider into failed charges.",
@@ -336,7 +336,7 @@ export const SRE_COURSE: SreLessonCraft[] = [
     id: "capacity",
     index: 7,
     minutes: 15,
-    title: "Origin misses fill the edge queue",
+    title: "Size edge workers for a cache-miss surge",
     outcomes: [
       "Read queue depth and latency as two views of the same shortage of edge workers.",
       "Compare a fixed replica count with a utilization rule on the same origin surge.",
@@ -388,7 +388,7 @@ export const SRE_COURSE: SreLessonCraft[] = [
     id: "deployment",
     index: 8,
     minutes: 12,
-    title: "A bad sign-in release has some of the traffic",
+    title: "Roll back a canary release that breaks sign-in",
     outcomes: [
       "Read customer failures as a function of how much traffic the bad release is allowed to see.",
       "Stop or shrink that share when the impact is no longer acceptable.",

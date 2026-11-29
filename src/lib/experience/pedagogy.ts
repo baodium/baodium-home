@@ -232,7 +232,7 @@ export function selectPedagogyLesson(
         eyebrow: "",
         title: "Same page, one extra lookup",
         seeing: "Toggle the storefront. Recommendations appear only on the proposed path.",
-        why: "The product change looks small in the UI. The cost lives in an extra synchronous DB hold on the request path.",
+        why: "The change adds one synchronous database query to every personalized product-page request.",
         next: "Toggle the preview, then continue.",
         tone: "calm",
       };

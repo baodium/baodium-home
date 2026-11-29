@@ -136,7 +136,7 @@ function ShortLabSession({ lab }: { lab: NonNullable<ReturnType<typeof getShortL
               {
                 id: "challenge",
                 label: "Challenge",
-                title: "Challenge starts mid-incident. The prompt does not name the fix. A pass comes from the numbers.",
+                title: "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers.",
               },
             ]}
           />

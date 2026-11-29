@@ -22,15 +22,15 @@ export function GuidedLessons({ related }: { related: Partial<Record<SreLabKey, 
       <nav className="guided-crumbs" aria-label="Breadcrumb">
         <Link href="/labs">Labs</Link>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Guided lessons</span>
+        <span aria-current="page">Lessons</span>
       </nav>
       <section className="hub-hero guided-hero">
-        <p className="labs-kicker">Guided lessons</p>
-        <h1>Learn one reliability idea at a time on a small simulated service.</h1>
+        <p className="labs-kicker">Lessons</p>
+        <h1>Learn one reliability technique at a time on a small simulated service.</h1>
         <p className="hub-intro">
-          Each lesson takes ten to twenty minutes and works through one idea, such as an error budget, a paging rule, or a canary release, on a single request path in your
-          browser. Guided mode walks you through it, Practice leaves the steps to you, and Challenge starts with the problem already under way. Each lesson also points to the
-          product incident where the same idea decides the outcome.
+          Each lesson takes ten to twenty minutes and works through one technique, such as an error budget, a paging rule, or a canary release, on a single request path in your
+          browser. Guided shows every step, Practice hides the steps, and Challenge starts with the incident already in progress. Each lesson links to the product incident that
+          uses the same technique.
         </p>
       </section>
 
@@ -39,7 +39,7 @@ export function GuidedLessons({ related }: { related: Partial<Record<SreLabKey, 
           <p>
             {passed === 0 ? "No lessons passed on this device yet." : `${passed} of ${SRE_LESSONS.length} lessons passed on this device.`}
           </p>
-          <progress value={passed} max={SRE_LESSONS.length} aria-label="Guided lessons passed" />
+          <progress value={passed} max={SRE_LESSONS.length} aria-label="Lessons passed" />
         </div>
         <Link href={`/sre-labs/${next.id}`} className="guided-start">
           {passed === 0 ? "Start with lesson 1" : passed === SRE_LESSONS.length ? "Revisit lesson 1" : `Continue with lesson ${SRE_LESSONS.indexOf(next) + 1}`}
@@ -84,18 +84,18 @@ export function GuidedLessons({ related }: { related: Partial<Record<SreLabKey, 
         <ul className="hub-more">
           <li>
             <Link href="/sre-labs/observability">
-              <h3>The payments stack course</h3>
+              <h3>Local lab</h3>
               <p>
-                Eight exercises on an Express checkout service and a FastAPI payment service, with Prometheus, Grafana, OpenTelemetry, and Jaeger running in Docker or Codespaces.
+                Express and FastAPI with Prometheus, Grafana, OpenTelemetry and Jaeger, run with Docker or Codespaces.
               </p>
               <span>
-                Set up the stack <ArrowRight size={15} aria-hidden="true" />
+                Set up the local lab <ArrowRight size={15} aria-hidden="true" />
               </span>
             </Link>
           </li>
           <li>
             <Link href="/labs">
-              <h3>Product labs</h3>
+              <h3>Incidents</h3>
               <p>Larder, Northlight, and Porch, each with incidents open in a working product with its own logs, traces, charts, code, and releases.</p>
               <span>
                 Open the products <ArrowRight size={15} aria-hidden="true" />
@@ -104,19 +104,19 @@ export function GuidedLessons({ related }: { related: Partial<Record<SreLabKey, 
           </li>
           <li>
             <Link href="/sre-labs/coding">
-              <h3>Coding exercises</h3>
+              <h3>Exercises</h3>
               <p>Functions for fleet health, retries, rate limits, and safe delivery, written in Go, TypeScript, or Python and checked in the browser.</p>
               <span>
-                Open coding practice <ArrowRight size={15} aria-hidden="true" />
+                Open the exercises <ArrowRight size={15} aria-hidden="true" />
               </span>
             </Link>
           </li>
           <li>
-            <Link href="/play">
-              <h3>Shorter drills</h3>
-              <p>Five experiments from the book on admission limits, connection pools, caching, tail latency, and deadlines between services.</p>
+            <Link href="/system-design/experience">
+              <h3>Book labs</h3>
+              <p>Interactive versions of book-chapter incidents, including admission limits, connection pools, caching, tail latency, and deadlines between services.</p>
               <span>
-                Open the drills <ArrowRight size={15} aria-hidden="true" />
+                Open the book labs <ArrowRight size={15} aria-hidden="true" />
               </span>
             </Link>
           </li>

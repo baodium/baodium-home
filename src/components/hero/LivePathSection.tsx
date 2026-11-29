@@ -51,14 +51,14 @@ const PHASES: Phase[] = [
     pool: 38,
     waitMs: 210,
     p99: 890,
-    note: "The pool fills. Callers wait on acquire.",
+    note: "The pool fills and callers wait on acquire.",
   },
   {
     active: 4,
     pool: 40,
     waitMs: 640,
     p99: 2100,
-    note: "The database holds connections. Tail latency climbs.",
+    note: "The database holds connections while tail latency climbs.",
   },
   {
     active: 3,

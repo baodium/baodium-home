@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ExperienceShell } from "@/components/experience/ExperienceShell";
 
 export const metadata: Metadata = {
-  title: "Chapter experiences",
+  title: "Chapter labs",
   description:
     "Guided production scenarios from Practical System Design: feature flags, connection pools, and decisions with consequences.",
   alternates: { canonical: "/labs/book" },
