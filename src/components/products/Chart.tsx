@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { shortClock, type Marker } from "@/lib/products/telemetry";
 import type { ChartSpec } from "@/lib/products/types";
+import { at } from "@/lib/strict";
 
 const W = 560;
 const H = 132;
@@ -50,7 +51,8 @@ export function Chart({ spec: raw, markers, now }: { spec: ChartSpec; markers: M
   const reference = spec.series[0]?.points ?? [];
   const hovered = hover === null ? null : reference.reduce<number | null>((best, point, index) => {
     if (best === null) return index;
-    return Math.abs(x(point.t + 7_500) - hover) < Math.abs(x(reference[best].t + 7_500) - hover) ? index : best;
+    const bestPoint = at(reference, best, "reference");
+    return Math.abs(x(point.t + 7_500) - hover) < Math.abs(x(bestPoint.t + 7_500) - hover) ? index : best;
   }, null);
   const visibleMarkers: (Marker & { row: number })[] = [];
   for (const marker of [...markers].filter((item) => item.t >= from && item.t <= now).sort((a, b) => a.t - b.t)) {
@@ -125,17 +127,23 @@ export function Chart({ spec: raw, markers, now }: { spec: ChartSpec; markers: M
             <title>{`${shortClock(marker.t)} ${marker.label}`}</title>
           </g>
         ))}
-        {paths.map((d, index) => (
-          <path key={spec.series[index].label} d={d} className="pl-line" data-tone={spec.series[index].tone} />
-        ))}
-        {hovered !== null ? (
-          <g className="pl-cursor">
-            <line x1={x(reference[hovered].t + 7_500)} x2={x(reference[hovered].t + 7_500)} y1={PAD.top} y2={H - PAD.bottom} />
-            <text x={x(reference[hovered].t + 7_500)} y={PAD.top - 5} textAnchor="middle">
-              {shortClock(reference[hovered].t)}
-            </text>
-          </g>
-        ) : null}
+        {paths.map((d, index) => {
+          const series = at(spec.series, index, "spec.series");
+          return <path key={series.label} d={d} className="pl-line" data-tone={series.tone} />;
+        })}
+        {hovered !== null
+          ? (() => {
+              const point = at(reference, hovered, "reference");
+              return (
+                <g className="pl-cursor">
+                  <line x1={x(point.t + 7_500)} x2={x(point.t + 7_500)} y1={PAD.top} y2={H - PAD.bottom} />
+                  <text x={x(point.t + 7_500)} y={PAD.top - 5} textAnchor="middle">
+                    {shortClock(point.t)}
+                  </text>
+                </g>
+              );
+            })()
+          : null}
       </svg>
     </figure>
   );

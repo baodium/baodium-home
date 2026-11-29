@@ -77,7 +77,7 @@ export function DrillProseHeader({
             aria-label="Drill context"
             initial={reduced ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -4 }}
+            {...(reduced ? {} : { exit: { opacity: 0, y: -4 } })}
             transition={{ duration: reduced ? 0 : 0.3, ease }}
             className="mt-5 overflow-hidden rounded-2xl border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)]"
           >
@@ -113,7 +113,7 @@ export function DrillProseHeader({
             key={key}
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -4 }}
+            {...(reduced ? {} : { exit: { opacity: 0, y: -4 } })}
             transition={{ duration: reduced ? 0 : 0.38, ease }}
             className="mt-6 max-w-3xl space-y-5"
           >
@@ -165,7 +165,7 @@ export function DrillProseHeader({
             key={key}
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -4 }}
+            {...(reduced ? {} : { exit: { opacity: 0, y: -4 } })}
             transition={{ duration: reduced ? 0 : 0.38, ease }}
             className="mt-8 max-w-3xl space-y-7"
           >

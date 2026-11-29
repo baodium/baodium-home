@@ -102,7 +102,7 @@ function Overview({ runtime, onSearch }: { runtime: LabRuntime; onSearch: (query
             <ul className="pl-events">
               {top.map(([key, count]) => (
                 <li key={key}>
-                  <button type="button" onClick={() => onSearch(key.split(": ")[1].split(" (")[0])}>
+                  <button type="button" onClick={() => { const code = key.split(": ")[1]?.split(" (")[0]; if (code) onSearch(code); }}>
                     {key}
                   </button>
                   <strong>{count}</strong>
@@ -148,6 +148,7 @@ function Logs({
   const rows: LogLine[] = [];
   for (let i = source.length - 1; i >= 0 && rows.length < 250; i--) {
     const line = source[i];
+    if (!line) continue;
     if (line.t > runtime.now) continue;
     if (service !== "all" && line.service !== service) continue;
     if (level === "error" && line.level !== "error") continue;
@@ -236,6 +237,7 @@ function Traces({ runtime, selected, select }: { runtime: LabRuntime; selected: 
   const list: Trace[] = [];
   for (let i = traces.length - 1; i >= 0 && list.length < 120; i--) {
     const trace = traces[i];
+    if (!trace) continue;
     if (trace.t > runtime.now) continue;
     if (filter === "errors" && !trace.error) continue;
     if (filter === "slow" && trace.duration < slowAt) continue;

@@ -23,6 +23,7 @@ import { BrowserFrame } from "../BrowserFrame";
 import { drawScene } from "./scenes";
 import { Still } from "./Still";
 import "./northlight.css";
+import { at, defined } from "@/lib/strict";
 
 type View = { name: "home" } | { name: "watch"; title: Title; start?: number; prompt?: number };
 type Spot = { positionS: number; savedAt: number };
@@ -115,7 +116,8 @@ export function NorthlightApp({ runtime }: { runtime: NorthlightRuntime }) {
       return;
     }
     const [fresh] = resume.readMine(device, [title.id]);
-    const [spot] = continueList(fresh ? [fresh] : [], memory[device][title.id] ? { [title.id]: memory[device][title.id] } : {});
+    const saved = memory[device]?.[title.id];
+    const [spot] = continueList(fresh ? [fresh] : [], saved ? { [title.id]: saved } : {});
     if (spot) setView({ name: "watch", title, prompt: spot.positionS });
     else play(title, 0);
   };
@@ -193,7 +195,12 @@ export function NorthlightApp({ runtime }: { runtime: NorthlightRuntime }) {
     >
       <div className="nl-app" data-device={resume ? device : undefined}>
         {view.name === "home" ? (
-          <Home featured={featured} onPlay={open} continueWatching={resume ? continueList(reads, memory[device]) : undefined} notice={notice} />
+          <Home
+            featured={featured}
+            onPlay={open}
+            {...(resume ? { continueWatching: continueList(reads, memory[device]) } : {})}
+            {...(notice ? { notice } : {})}
+          />
         ) : (
           <Watch
             playerKey={playerKey}
@@ -201,12 +208,12 @@ export function NorthlightApp({ runtime }: { runtime: NorthlightRuntime }) {
             title={view.title}
             network={network}
             metro={metro}
-            start={view.start}
-            prompt={view.prompt}
+            {...(view.start === undefined ? {} : { start: view.start })}
+            {...(view.prompt === undefined ? {} : { prompt: view.prompt })}
             onStart={(start) => play(view.title, start)}
-            onPosition={resume ? onPosition : undefined}
-            notice={notice}
-            progressStat={resume ? progressStat : undefined}
+            {...(resume ? { onPosition } : {})}
+            {...(notice ? { notice } : {})}
+            {...(resume ? { progressStat } : {})}
             onBack={home}
             onReload={reload}
             onPick={open}
@@ -737,7 +744,8 @@ export function CacheRulesConfig({ runtime }: { runtime: NorthlightRuntime }) {
   const update = (index: number, patch: Partial<CacheRule>) => setDraft(draft.map((rule, i) => (i === index ? { ...rule, ...patch } : rule)));
   const move = (index: number, by: number) => {
     const next = [...draft];
-    const [rule] = next.splice(index, 1);
+    const rule = next.splice(index, 1)[0];
+    if (rule === undefined) return;
     next.splice(index + by, 0, rule);
     setDraft(next);
   };
@@ -839,10 +847,10 @@ export function CacheRulesConfig({ runtime }: { runtime: NorthlightRuntime }) {
           <button type="button" className="pl-ghost" onClick={() => setUrl(runtime.lastFilmUrl ?? SAMPLE_FILM_URL)}>
             {runtime.lastFilmUrl ? "Last film segment you played" : "A film segment"}
           </button>
-          <button type="button" className="pl-ghost" onClick={() => setUrl(SAMPLE_LIVE_URLS[0])}>
+          <button type="button" className="pl-ghost" onClick={() => setUrl(at(SAMPLE_LIVE_URLS, 0, "SAMPLE_LIVE_URLS"))}>
             Live, viewer A
           </button>
-          <button type="button" className="pl-ghost" onClick={() => setUrl(SAMPLE_LIVE_URLS[1])}>
+          <button type="button" className="pl-ghost" onClick={() => setUrl(at(SAMPLE_LIVE_URLS, 1, "SAMPLE_LIVE_URLS"))}>
             Live, viewer B
           </button>
         </div>
