@@ -25,6 +25,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/** Array.isArray on unknown yields any[]; this predicate keeps unknown[]. */
+export function isUnknownArray(value: unknown): value is unknown[] {
+  return Array.isArray(value);
+}
+
 /** Stringify values that are safe for `String()` without `[object Object]`. */
 export function stringish(value: unknown): string {
   if (typeof value === "string") return value;

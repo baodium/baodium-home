@@ -15,7 +15,7 @@ function parseWorkerResults(
   if (!Array.isArray(results) || results.length !== cases.length) return null;
   const typed: TestResult[] = [];
   for (let index = 0; index < results.length; index++) {
-    const row = results[index];
+    const row: unknown = results[index];
     const expected = cases[index];
     if (
       !isRecord(row) ||
