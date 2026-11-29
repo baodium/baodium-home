@@ -54,7 +54,7 @@ export function AboutPageView() {
       <section
         ref={heroRef}
         aria-labelledby="about-page-heading"
-        className="relative isolate min-h-[88svh] overflow-hidden bg-night pb-16 pt-28 text-cream md:min-h-[92svh] md:pb-24 md:pt-32"
+        className="relative isolate min-h-[88svh] overflow-hidden bg-night pb-16 pt-12 text-cream md:min-h-[92svh] md:pb-24 md:pt-16"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <motion.div
@@ -114,16 +114,16 @@ export function AboutPageView() {
               initial={reduce ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : 0.32, ease }}
-              className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-cream/88"
+              className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[length:var(--text-xs)] uppercase tracking-[0.18em] text-cream"
             >
               {(["Engineer", "Philanthropist", "Author"] as const).map((role, index) => (
                 <li key={role} className="flex items-center gap-4">
                   {index > 0 ? (
-                    <span aria-hidden="true" className="text-cream/25">
+                    <span aria-hidden="true" className="text-cream/40">
                       /
                     </span>
                   ) : null}
-                  <span className={index === 0 ? "text-amber/90" : undefined}>{role}</span>
+                  <span className={index === 0 ? "text-amber" : undefined}>{role}</span>
                 </li>
               ))}
             </motion.ul>

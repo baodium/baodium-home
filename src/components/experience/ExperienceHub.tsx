@@ -12,6 +12,7 @@ import {
   type DirectoryMark,
 } from "@/lib/learning/directory-progress";
 import { ChapterPlate } from "@/components/learning/ChapterPlate";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { CHAPTERS, directoryStatus, labActionLabel, type ChapterRecord } from "@/lib/learning/registry";
 import { usePrefersReducedMotion } from "@/lib/motion-prefs";
 
@@ -38,21 +39,16 @@ export function ExperienceHub() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <header className="max-w-2xl">
-        <p className="exp-kicker">Practical System Design</p>
-        <h1 className="lab-title mt-3 max-w-[18em] text-balance text-[clamp(2.15rem,4vw,3.15rem)] leading-[1.16] tracking-[-0.02em] text-[color:var(--exp-fg)]">
-          Book labs that follow the manuscript’s incidents.
-        </h1>
-        <p className="mt-5 max-w-[40rem] text-[1.125rem] leading-[1.7] text-[color:var(--exp-muted)]">
-          Of the book’s {CHAPTERS.length} chapters, {full} open as full incidents on a shared clock
-          and {short} as shorter book labs built around one failure. The other {book} link to the
-          chapter itself, or to an incident or lesson that practices the same technique.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-[color:var(--exp-faint)]">
-          Progress is saved in this browser. No sign-in.
-          {finished > 0 ? ` Finished on this device: ${finished}.` : ""}
-        </p>
-      </header>
+      <PageHeader
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Labs", href: "/labs" },
+          { label: "Book labs" },
+        ]}
+        eyebrow="Practical System Design"
+        title="Book labs that follow the manuscript’s incidents."
+        description={`Of the book’s ${CHAPTERS.length} chapters, ${full} open as full incidents on a shared clock and ${short} as shorter book labs built around one failure. The other ${book} link to the chapter itself, or to an incident or lesson that practices the same technique. Progress stays in this browser with no sign-in.${finished > 0 ? ` Finished on this device: ${finished}.` : ""}`}
+      />
 
       {featured ? (
         <motion.div

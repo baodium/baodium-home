@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { ArrowRight } from "lucide-react";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { SRE_LESSONS, type SreLabKey } from "@/lib/sre/catalog";
 import { loadSreProgress, sreServerSnapshot, subscribeSreProgress } from "@/lib/sre/progress";
 import "@/components/labs/labs-hub.css";
@@ -19,19 +20,17 @@ export function GuidedLessons({ related }: { related: Partial<Record<SreLabKey, 
 
   return (
     <div className="guided">
-      <nav className="guided-crumbs" aria-label="Breadcrumb">
-        <Link href="/labs">Labs</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Lessons</span>
-      </nav>
       <section className="hub-hero guided-hero">
-        <p className="labs-kicker">Lessons</p>
-        <h1>Learn one reliability technique at a time on a small simulated service.</h1>
-        <p className="hub-intro">
-          Each lesson takes ten to twenty minutes and works through one technique, such as an error budget, a paging rule, or a canary release, on a single request path in your
-          browser. Guided shows every step, Practice hides the steps, and Challenge starts with the incident already in progress. Each lesson links to the product incident that
-          uses the same technique.
-        </p>
+        <PageHeader
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Labs", href: "/labs" },
+            { label: "Lessons" },
+          ]}
+          eyebrow="Lessons"
+          title="Learn one reliability technique at a time on a small simulated service."
+          description="Each lesson takes ten to twenty minutes and works through one technique, such as an error budget, a paging rule, or a canary release, on a single request path in your browser. Guided shows every step, Practice hides the steps, and Challenge starts with the incident already in progress. Each lesson links to the product incident that uses the same technique."
+        />
       </section>
 
       <div className="guided-progress">

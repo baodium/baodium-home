@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Maximize2, Minimize2 } from "lucide-react";
-import { SitePill } from "@/components/Navigation";
+import { Header } from "@/components/site/Header";
+import { PageHeader } from "@/components/ui/PageHeader";
 import type { LabRuntime } from "@/lib/products/runtime";
 import { clock } from "@/lib/products/telemetry";
 import { PRODUCTS, findIncident } from "@/lib/products/registry";
@@ -92,22 +93,20 @@ export function ProductLab({ product, incident }: { product: ProductId; incident
 
   return (
     <div className="pl-root">
-      <SitePill />
-      <main id="main" className="pl-main">
+      <Header />
+      <main id="main" className="pl-main site-main">
         <header className="pl-head">
-          <nav className="pl-crumbs" aria-label="Breadcrumb">
-            <Link href="/labs">Labs</Link>
-            <span aria-hidden="true">/</span>
-            <span>{def.name}</span>
-          </nav>
           <div className="pl-head-grid">
-            <div>
-              <p className="pl-kicker">
-                {def.name}, {def.kind.toLowerCase()} · {current.kind}
-              </p>
-              <h1>{current.title}</h1>
-              <p className="pl-lead">{current.lead}</p>
-            </div>
+            <PageHeader
+              breadcrumbs={[
+                { label: "Labs", href: "/labs" },
+                { label: def.name },
+              ]}
+              eyebrow={`${def.name}, ${def.kind.toLowerCase()} · ${current.kind}`}
+              title={current.title}
+              description={current.lead}
+              className="mb-0"
+            />
             <nav className="pl-incidents" aria-label={`${def.name} incidents`}>
               <p>Incidents in {def.name}</p>
               <ol>

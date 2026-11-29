@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { LabsShell } from "@/components/labs/LabsShell";
 import { ProductShowcase } from "@/components/labs/ProductShowcase";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { labsCopy, labsFormatCards } from "../../../content/copy/labs";
 import "@/components/labs/labs-hub.css";
 
@@ -18,9 +19,12 @@ export default function LabsPage() {
   return (
     <LabsShell>
       <section className="hub-hero">
-        <p className="labs-kicker">{labsCopy.kicker}</p>
-        <h1>{labsCopy.h1}</h1>
-        <p className="hub-intro">{labsCopy.paragraph}</p>
+        <PageHeader
+          breadcrumbs={[{ label: "Home", href: "/" }, { label: "Labs" }]}
+          eyebrow={labsCopy.kicker}
+          title={labsCopy.h1}
+          description={labsCopy.paragraph}
+        />
       </section>
 
       <section className="hub-section" aria-labelledby="products-title">

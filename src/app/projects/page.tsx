@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/Footer";
-import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/site/Footer";
+import { Header } from "@/components/site/Header";
 import { SideProjectsView } from "@/components/projects/SideProjectsView";
 import { site } from "@/data/site";
 
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <Navigation />
-      <main id="main" className="relative">
+      <Header />
+      <main id="main" className="site-main relative">
         <SideProjectsView />
       </main>
       <Footer />

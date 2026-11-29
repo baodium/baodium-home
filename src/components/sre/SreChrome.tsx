@@ -6,10 +6,10 @@ import "./catalog.css";
 import "./laboratory.css";
 import "./operations.css";
 import "./refinements.css";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment, type ReactNode } from "react";
-import { SitePill } from "@/components/Navigation";
+import type { ReactNode } from "react";
+import { Header } from "@/components/site/Header";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { SRE_LESSONS } from "@/lib/sre/catalog";
 import { OBSERVABILITY_COURSE } from "@/lib/sre/observability-course";
 
@@ -31,24 +31,13 @@ export function SreChrome({ children }: { children: ReactNode }) {
   const crumbs = crumbsFor(usePathname());
 
   return (
-    <div className="sre-root learn-root exp-root relative min-h-[100dvh] pt-[5.5rem]">
-      <SitePill />
+    <div className="sre-root learn-root exp-root relative min-h-[100dvh]">
+      <Header />
       <main
         id="main"
-        className="relative z-[1] mx-auto w-full max-w-[96rem] px-4 pb-20 pt-2 sm:px-6 lg:px-8"
+        className="site-main relative z-[1] mx-auto w-full max-w-[96rem] px-4 pb-20 pt-2 sm:px-6 lg:px-8"
       >
-        <nav className="sre-crumbs" aria-label="Breadcrumb">
-          {crumbs.map((crumb, index) => (
-            <Fragment key={crumb.label}>
-              {index > 0 ? <span aria-hidden="true">/</span> : null}
-              {crumb.href ? (
-                <Link href={crumb.href}>{crumb.label}</Link>
-              ) : (
-                <span aria-current="page">{crumb.label}</span>
-              )}
-            </Fragment>
-          ))}
-        </nav>
+        <Breadcrumb items={crumbs} className="mb-4" />
         {children}
       </main>
     </div>
