@@ -37,7 +37,7 @@ test("guided lessons list all eight lessons and link each to a product incident"
   await page
     .locator(".guided-related a[href='/sre-labs/northlight/cache-key']")
     .click();
-  await expect(page).toHaveURL(/\/sre-labs\/northlight\/cache-key$/);
+  await expect(page).toHaveURL(/\/labs\/incidents\/northlight\/cache-key$/);
   await page.goto("/sre-labs/instrument");
   await expect(
     page.getByRole("navigation", { name: "Breadcrumb" }),
@@ -211,7 +211,7 @@ test("beginner instruments a trace, assesses it, then completes an SLO experimen
   await page
     .getByRole("link", { name: /Lesson 2, the error budget/ })
     .click();
-  await expect(page).toHaveURL(/sre-labs\/slo$/);
+  await expect(page).toHaveURL(/labs\/lessons\/slo$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("99.5");
   await page.getByRole("button", { name: "Practice", exact: true }).click();
   await expect(
