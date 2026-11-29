@@ -36,7 +36,10 @@ export function PythonEditor({
     <CodeMirror
       value={value}
       onChange={onChange}
-      extensions={extensions[language]}
+      extensions={[
+        ...extensions[language],
+        EditorView.contentAttributes.of({ "aria-label": label }),
+      ]}
       theme="dark"
       minHeight="360px"
       maxHeight="640px"

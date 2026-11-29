@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Footer } from "@/components/Footer";
+import { Footer } from "@/components/site/Footer";
 import { LearningShell } from "@/components/learning/LearningShell";
 import { CacheRouletteGame } from "@/components/play/CacheRouletteGame";
 import { CascadeGame } from "@/components/play/CascadeGame";
 import { TailLatencyGame } from "@/components/play/TailLatencyGame";
 import { TrafficSurgeGame } from "@/components/play/TrafficSurgeGame";
 import { SloWatchGame } from "@/components/SloWatchGame";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { getPlayGame, playGames } from "@/data/play-games";
 import { site } from "@/data/site";
 
@@ -62,7 +63,18 @@ export default async function PlayGamePage({ params }: Props) {
         chapterProseHref={game.chapterHref}
       >
         <div className="mx-auto w-full max-w-[88rem] px-4 py-8 sm:px-6 md:py-10">
-          <div className="drill-stage overflow-hidden rounded-[1.5rem] p-4 md:rounded-[1.75rem] md:p-6">
+          <PageHeader
+            breadcrumbs={[
+              { label: "Home", href: "/" },
+              { label: "Labs", href: "/labs" },
+              { label: "Book labs", href: "/play" },
+              { label: game.title },
+            ]}
+            title={game.title}
+            description={game.matters}
+            className="mb-6"
+          />
+          <div className="drill-stage overflow-hidden rounded-[var(--radius-lg)] p-4 md:p-6">
             <GameBySlug slug={slug} />
           </div>
         </div>

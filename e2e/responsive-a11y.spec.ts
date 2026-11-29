@@ -50,18 +50,23 @@ test.describe("responsive + a11y smoke", () => {
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/");
-    await page.getByRole("button", { name: /Open menu/i }).click();
+    await page.getByRole("button", { name: /^Menu$/i }).click();
     await expect(page.getByRole("navigation", { name: "Mobile" })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Labs", exact: true })).toHaveAttribute("href", "/labs");
     await page.keyboard.press("Escape");
     await expect(page.getByRole("navigation", { name: "Mobile" })).toHaveCount(0);
 
-    await page.getByRole("button", { name: /Open menu/i }).click();
+    await page.getByRole("button", { name: /^Menu$/i }).click();
     await page
       .getByRole("navigation", { name: "Mobile" })
       .getByRole("link", { name: "Projects" })
       .click();
     await expect(page).toHaveURL(/\/projects/);
+  });
+
+  test("no floating Open menu control", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("button", { name: /Open menu/i })).toHaveCount(0);
   });
 
   test("book drawer is inert when closed on mobile", async ({ page }) => {

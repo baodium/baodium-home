@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { projects } from "@/data/projects";
 import { at } from "@/lib/strict";
 import { projectsCopy } from "../../../content/copy/projects";
@@ -10,12 +11,13 @@ const rest = projects.filter((project) => project.slug !== featured.slug);
 export function SideProjectsView() {
   const labsRow = projectsCopy.labsRow;
   return (
-    <div className="min-h-[100dvh] bg-[#f6f8f7] px-6 pb-28 pt-28 text-[#18201c] md:px-10 md:pt-32">
-      <div className="mx-auto max-w-5xl">
-        <p className="text-base font-medium text-[#8d3d2c]">{projectsCopy.kicker}</p>
-        <h1 className="mt-5 max-w-[16em] font-[family-name:var(--font-geist)] text-[clamp(2.6rem,5vw,4.15rem)] font-medium leading-[1.15] tracking-[-0.02em]">
-          {projectsCopy.h1}
-        </h1>
+    <div className="min-h-[100dvh] bg-bg px-[var(--gutter-mobile)] pb-28 text-text md:px-[var(--gutter)]">
+      <div className="mx-auto max-w-5xl pt-8">
+        <PageHeader
+          breadcrumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]}
+          eyebrow={projectsCopy.kicker}
+          title={projectsCopy.h1}
+        />
         <ul className="mt-20 border-t border-[#e6ddd2]">
           <li>
             <a

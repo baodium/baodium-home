@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/Footer";
-import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/site/Footer";
+import { Header } from "@/components/site/Header";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { newsStories, type NewsStory } from "@/data/news";
 import { site } from "@/data/site";
 import { at } from "@/lib/strict";
@@ -22,20 +23,21 @@ export default function NewsPage() {
   const rest = newsStories.slice(2);
   return (
     <>
-      <Navigation />
-      <main id="main" className="min-h-[100dvh] bg-[#f6f8f7] px-6 pb-28 pt-28 text-[#18201c] md:px-10 md:pt-32">
-        <div className="mx-auto max-w-5xl">
-          <p className="text-base font-medium text-[#8d3d2c]">News</p>
-          <h1 className="mt-5 max-w-[18em] font-[family-name:var(--font-lab-serif)] text-[clamp(2.6rem,5vw,4.15rem)] font-medium leading-[1.15] tracking-[-0.02em]">
-            Press and milestones
-          </h1>
+      <Header />
+      <main id="main" className="site-main min-h-[100dvh] bg-bg px-[var(--gutter-mobile)] pb-28 text-text md:px-[var(--gutter)]">
+        <div className="mx-auto max-w-5xl pt-8">
+          <PageHeader
+            breadcrumbs={[{ label: "Home", href: "/" }, { label: "News" }]}
+            eyebrow="News"
+            title="Press and milestones"
+          />
 
           <Featured story={lead} banner />
           <Featured story={scholarship} reverse />
 
-          <ul className="mt-8 border-t border-[#e6ddd2]">
+          <ul className="mt-8 border-t border-border">
             {rest.map((story) => (
-              <li key={story.id} className="border-b border-[#e6ddd2] py-12 md:py-16">
+              <li key={story.id} className="border-b border-border py-12 md:py-16">
                 <StoryCard story={story} />
               </li>
             ))}
@@ -57,17 +59,17 @@ function Featured({
   banner?: boolean;
 }) {
   return (
-    <article className="mt-20 border-t border-[#e6ddd2] py-14 md:py-20">
+    <article className="mt-20 border-t border-border py-14 md:py-20">
       <div className={banner ? "grid gap-8" : `grid items-center gap-8 md:grid-cols-2 md:gap-12 ${reverse ? "md:[&>a]:order-2" : ""}`}>
         <StoryFigure story={story} banner={banner} />
         <div className={banner ? "max-w-2xl" : ""}>
           <StoryMeta story={story} />
-          <h2 className="mt-4 font-[family-name:var(--font-lab-serif)] text-[clamp(2rem,3vw,2.7rem)] font-medium leading-[1.2] tracking-[-0.02em]">
-            <a href={story.href} target="_blank" rel="noopener noreferrer" className="hover:text-[#8d3d2c]">
+          <h2 className="mt-4 font-[family-name:var(--font-lab-serif)] text-[length:var(--text-2xl)] font-medium leading-[var(--leading-2xl)] tracking-[-0.02em] md:text-[length:var(--text-3xl)] md:leading-[var(--leading-3xl)]">
+            <a href={story.href} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
               {story.title}
             </a>
           </h2>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#3d322c]">{story.blurb}</p>
+          <p className="mt-4 max-w-xl text-[length:var(--text-lg)] leading-[var(--leading-lg)] text-text-2">{story.blurb}</p>
           <StoryLinks story={story} />
         </div>
       </div>
@@ -81,12 +83,12 @@ function StoryCard({ story }: { story: NewsStory }) {
       <StoryFigure story={story} />
       <div>
         <StoryMeta story={story} />
-        <h2 className="mt-4 max-w-3xl font-[family-name:var(--font-lab-serif)] text-[clamp(1.85rem,2.4vw,2.35rem)] font-medium leading-[1.2] tracking-[-0.02em]">
-          <a href={story.href} target="_blank" rel="noopener noreferrer" className="transition-colors group-hover:text-[#8d3d2c]">
+        <h2 className="mt-4 max-w-3xl font-[family-name:var(--font-lab-serif)] text-[length:var(--text-2xl)] font-medium leading-[var(--leading-2xl)] tracking-[-0.02em]">
+          <a href={story.href} target="_blank" rel="noopener noreferrer" className="transition-colors group-hover:text-accent">
             {story.title}
           </a>
         </h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#5c514a]">{story.blurb}</p>
+        <p className="mt-4 max-w-2xl text-[length:var(--text-lg)] leading-[var(--leading-lg)] text-text-2">{story.blurb}</p>
         <StoryLinks story={story} />
       </div>
     </article>
@@ -95,26 +97,24 @@ function StoryCard({ story }: { story: NewsStory }) {
 
 function StoryMeta({ story }: { story: NewsStory }) {
   return (
-    <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-base">
-      <span className="font-medium text-[#8d3d2c]">{story.kind}</span>
-      <time dateTime={story.date} className="text-[#5c514a]">
+    <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[length:var(--text-base)] leading-[var(--leading-base)]">
+      <span className="font-medium text-accent">{story.kind}</span>
+      <time dateTime={story.date} className="text-text-2">
         {story.dateLabel}
       </time>
-      <span className="text-[#5c514a]">{story.source}</span>
+      <span className="text-text-2">{story.source}</span>
     </p>
   );
 }
 
 function StoryFigure({ story, banner = false }: { story: NewsStory; banner?: boolean }) {
-  const frame = banner
-    ? ""
-    : "aspect-[4/3]";
+  const frame = banner ? "" : "aspect-[4/3]";
   if (!story.image) {
     return (
-      <div className={`flex ${frame} items-center bg-[#f4efe8] p-8`}>
-        <p className="font-[family-name:var(--font-lab-serif)] text-4xl font-medium tracking-[-0.03em] text-[#8d3d2c]">
+      <div className={`flex ${frame} items-center bg-surface-2 p-8`}>
+        <p className="font-[family-name:var(--font-lab-serif)] text-[length:var(--text-4xl)] font-medium leading-[var(--leading-4xl)] tracking-[-0.03em] text-accent">
           PhD
-          <span className="mt-2 block text-lg font-normal text-[#5c514a]">UA Little Rock, 2020</span>
+          <span className="mt-2 block text-[length:var(--text-lg)] font-normal leading-[var(--leading-lg)] text-text-2">UA Little Rock, 2020</span>
         </p>
       </div>
     );
@@ -124,7 +124,7 @@ function StoryFigure({ story, banner = false }: { story: NewsStory; banner?: boo
       href={story.href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group block bg-[#f4efe8] ${banner || story.fit === "contain" ? "" : `overflow-hidden ${frame}`}`}
+      className={`group block bg-surface-2 ${banner || story.fit === "contain" ? "" : `overflow-hidden ${frame}`}`}
     >
       <img
         src={story.image}
@@ -146,17 +146,17 @@ function StoryLinks({ story }: { story: NewsStory }) {
         href={story.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 text-base font-semibold text-[#8d3d2c] transition-transform duration-200 hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:hover:translate-x-0"
+        className="inline-flex items-center gap-2 text-[length:var(--text-base)] font-semibold leading-[var(--leading-base)] text-accent transition-transform duration-200 hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:hover:translate-x-0"
       >
         {story.linkLabel}
         <span aria-hidden="true">→</span>
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
       {story.also?.length ? (
-        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-base text-[#5c514a]">
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[length:var(--text-base)] leading-[var(--leading-base)] text-text-2">
           {story.also.map((link) => (
             <li key={link.href}>
-              <a href={link.href} target="_blank" rel="noopener noreferrer" className="underline decoration-[#e6ddd2] underline-offset-4 hover:text-[#241c18]">
+              <a href={link.href} target="_blank" rel="noopener noreferrer" className="underline decoration-border underline-offset-4 hover:text-text">
                 {link.label}
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
@@ -164,7 +164,7 @@ function StoryLinks({ story }: { story: NewsStory }) {
           ))}
         </ul>
       ) : null}
-      <p className="mt-3 text-sm leading-relaxed text-[#6f625a]">{story.credit}</p>
+      <p className="mt-3 text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-text-3">{story.credit}</p>
     </div>
   );
 }

@@ -28,7 +28,7 @@ const newsreader = Newsreader({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#241c18",
+  themeColor: "#FBFBFA",
 };
 
 export const metadata: Metadata = {
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         } as CSSProperties
       }
     >
-      <body className="min-h-full bg-cream font-sans text-cream">
+      <body className="min-h-full bg-bg font-sans text-text">
         <a className="skip-link" href="#main">
           Skip to content
         </a>

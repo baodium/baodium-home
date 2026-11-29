@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { Footer } from "@/components/Footer";
-import { SitePill } from "@/components/Navigation";
+import { Footer } from "@/components/site/Footer";
+import { Header } from "@/components/site/Header";
+
 export function PlayChrome({
   children,
 }: {
@@ -9,11 +10,8 @@ export function PlayChrome({
 }) {
   return (
     <>
-      <SitePill />
-      <main
-        id="main"
-        className="bg-[#f6f8f7] pb-16 pt-28 text-ink md:pb-24"
-      >
+      <Header />
+      <main id="main" className="site-main bg-bg pb-16 text-text md:pb-24">
         {children}
       </main>
       <Footer />

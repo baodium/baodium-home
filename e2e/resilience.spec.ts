@@ -20,14 +20,12 @@ test("reader and labs remain usable when browser storage is blocked", async ({ p
 test("mobile menu scrolls on short screens and returns focus on Escape", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 480 });
   await page.goto("/");
-  const toggle = page.getByRole("button", { name: "Open menu" });
+  const toggle = page.getByRole("button", { name: "Menu" });
   await toggle.click();
   const menu = page.getByRole("navigation", { name: "Mobile" });
   const last = menu.getByRole("link").last();
   await last.focus();
   await expect(last).toBeInViewport();
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: "Close menu" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(toggle).toBeFocused();
   await expect(menu).toHaveCount(0);

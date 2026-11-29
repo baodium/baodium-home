@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import type { BookChapterMeta } from "@/lib/book/types";
-import { SitePill } from "@/components/Navigation";
+import { Header } from "@/components/site/Header";
 import { ReaderProvider, useReader } from "@/components/book/reader/ReaderProvider";
 import { BookSidebar } from "@/components/book/reader/BookSidebar";
 import { BookToolbar } from "@/components/book/reader/BookToolbar";
@@ -67,8 +67,8 @@ function ShellBody({
   }, [setChromeVisible]);
 
   return (
-    <div className="flex h-[100dvh] flex-col bg-[#f6f1ea] pt-[5.5rem]">
-      <SitePill />
+    <div className="flex h-[100dvh] flex-col bg-paper site-main">
+      <Header />
       <BookSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
       <div className="book-reader relative min-h-0 flex-1 text-[var(--reader-fg)]">
       <div aria-hidden="true" className="book-reader-atmosphere" />
