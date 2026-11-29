@@ -36,7 +36,6 @@ import {
   type CascadeService,
   type CascadeView,
 } from "@/lib/experience/cascade";
-import { at } from "@/lib/strict";
 
 type Mode = "guided" | "practice" | "challenge";
 type Tab = "metrics" | "traces" | "logs" | "timeline";
@@ -786,7 +785,8 @@ function CascadeSession({
                             : null;
                   if (next == null) return;
                   event.preventDefault();
-                  const nextTab = at(TABS, next, "TABS");
+                  const nextTab = TABS[next];
+                  if (!nextTab) return;
                   setTab(nextTab.id);
                   document
                     .getElementById(`telemetry-tab-${nextTab.id}`)

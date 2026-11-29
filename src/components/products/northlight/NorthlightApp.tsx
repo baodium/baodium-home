@@ -23,7 +23,7 @@ import { BrowserFrame } from "../BrowserFrame";
 import { drawScene } from "./scenes";
 import { Still } from "./Still";
 import "./northlight.css";
-import { at, defined } from "@/lib/strict";
+import { at } from "@/lib/strict";
 
 type View = { name: "home" } | { name: "watch"; title: Title; start?: number; prompt?: number };
 type Spot = { positionS: number; savedAt: number };
