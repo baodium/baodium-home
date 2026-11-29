@@ -1,4 +1,5 @@
 import { readStored, writeStored } from "@/lib/storage";
+import { isRecord } from "@/lib/strict";
 import type { PracticeLanguage } from "./languages";
 const KEY = "baodium-coding-progress-v1";
 const EVENT = "baodium-coding-progress";
@@ -23,28 +24,26 @@ export function loadCodingProgress(): CodingProgress {
   cachedRaw = raw;
   cached = {};
   try {
-    const value = JSON.parse(raw ?? "{}");
-    if (!value || typeof value !== "object" || Array.isArray(value))
-      return cached;
+    const value: unknown = JSON.parse(raw ?? "{}");
+    if (!isRecord(value)) return cached;
     for (const [id, row] of Object.entries(value)) {
-      if (!row || typeof row !== "object" || id === "__proto__") continue;
-      const item = row as Record<string, unknown>;
+      if (!isRecord(row) || id === "__proto__") continue;
       if (
-        (item.status !== "passed" && item.status !== "attempted") ||
-        typeof item.updatedAt !== "number" ||
-        !Number.isFinite(item.updatedAt) ||
-        typeof item.passed !== "number" ||
-        typeof item.total !== "number" ||
-        item.total < 1 ||
-        item.passed < 0 ||
-        item.passed > item.total
+        (row.status !== "passed" && row.status !== "attempted") ||
+        typeof row.updatedAt !== "number" ||
+        !Number.isFinite(row.updatedAt) ||
+        typeof row.passed !== "number" ||
+        typeof row.total !== "number" ||
+        row.total < 1 ||
+        row.passed < 0 ||
+        row.passed > row.total
       )
         continue;
       cached[id] = {
-        status: item.status,
-        updatedAt: item.updatedAt,
-        passed: item.passed,
-        total: item.total,
+        status: row.status,
+        updatedAt: row.updatedAt,
+        passed: row.passed,
+        total: row.total,
       };
     }
   } catch {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CourseLesson } from "@/lib/sre/observability-course";
+import { isRecord } from "@/lib/strict";
 import { readStored, writeStored } from "@/lib/storage";
 import { CourseCommand } from "./CourseCommand";
 
@@ -29,9 +30,17 @@ export function CourseWalkthrough({ lesson }: { lesson: CourseLesson }) {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try {
-        const saved = JSON.parse(readStored(key) ?? "null");
-        if (saved && typeof saved.notes === "string") setNotes(saved.notes.slice(0, 12000));
-        if (saved && Number.isInteger(saved.step) && saved.step >= 0 && saved.step <= lesson.steps.length) setStep(saved.step);
+        const saved: unknown = JSON.parse(readStored(key) ?? "null");
+        if (isRecord(saved) && typeof saved.notes === "string") setNotes(saved.notes.slice(0, 12000));
+        if (
+          isRecord(saved) &&
+          typeof saved.step === "number" &&
+          Number.isInteger(saved.step) &&
+          saved.step >= 0 &&
+          saved.step <= lesson.steps.length
+        ) {
+          setStep(saved.step);
+        }
       } catch { /* A damaged optional draft must not prevent learning. */ }
       setLoaded(true);
     }, 0);

@@ -116,7 +116,7 @@ export function HeroScene({ hasVideo }: { hasVideo: boolean }) {
 
       {/* Near plane: the signature trace, drawn into the roles. */}
       <div className="pointer-events-none absolute inset-0 z-[4] hidden lg:block">
-        <SignatureTrace sectionRef={ref} photoRef={photoRef} wordRefs={wordRefs} active={active} drawDelay={reduce ? 0 : TRACE_DELAY} instant={!!reduce} />
+        <SignatureTrace sectionRef={ref} photoRef={photoRef} wordRefs={wordRefs} active={active} drawDelay={reduce ? 0 : TRACE_DELAY} instant={reduce} />
       </div>
 
       <div className="relative z-[3] shrink-0 px-5 pb-6 sm:px-8 lg:absolute lg:inset-0 lg:flex lg:items-center lg:px-0 lg:pb-0">

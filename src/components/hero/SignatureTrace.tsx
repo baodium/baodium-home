@@ -86,7 +86,7 @@ export function SignatureTrace({
 
     measure();
     const settle = window.setTimeout(measure, 2300);
-    document.fonts?.ready.then(measure);
+    void document.fonts?.ready.then(measure);
     const observer = new ResizeObserver(measure);
     if (sectionRef.current) observer.observe(sectionRef.current);
     desktop.addEventListener("change", measure);

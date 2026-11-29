@@ -654,7 +654,13 @@ export class LarderRuntime extends LabRuntime {
       charge: (request) => {
         attempts += 1;
         if (attempts > 6) throw new Error("chargeCheckout sent more than six requests for one checkout");
-        const key = String(request?.idempotencyKey ?? "");
+        const key =
+          typeof request?.idempotencyKey === "string"
+            ? request.idempotencyKey
+            : typeof request?.idempotencyKey === "number" ||
+                typeof request?.idempotencyKey === "boolean"
+              ? String(request.idempotencyKey)
+              : "";
         const timeoutMs = Math.max(1, Number(request?.timeoutMs) || 2000);
         const requested = Number(request?.amountCents);
         const start = at;
@@ -700,10 +706,20 @@ export class LarderRuntime extends LabRuntime {
       tel.log(t + at, "error", "storefront", "charge threw", { checkout_id: checkoutId, error: error instanceof Error ? error.message : String(error) }, flags);
       return finish(at, false, "charge_error", amount);
     }
-    const status = reply && typeof reply === "object" ? (reply as { status?: unknown }).status : undefined;
+    const replyRecord =
+      reply && typeof reply === "object" ? (reply as Record<string, unknown>) : null;
+    const status = replyRecord?.status;
     if (status === "timeout") return finish(at, false, "payment_timeout", amount);
     if (status === "declined") return finish(at, false, "card_declined", amount);
-    const chargeId = status === "succeeded" ? String((reply as { chargeId?: unknown }).chargeId ?? "") : "";
+    const rawChargeId = replyRecord?.chargeId;
+    const chargeId =
+      status === "succeeded"
+        ? typeof rawChargeId === "string"
+          ? rawChargeId
+          : typeof rawChargeId === "number" || typeof rawChargeId === "boolean"
+            ? String(rawChargeId)
+            : ""
+        : "";
     if (!chargeId || !this.charges.some((charge) => charge.id === chargeId)) {
       tel.log(t + at, "error", "storefront", "charge returned no charge id", { checkout_id: checkoutId, returned: JSON.stringify(reply ?? null).slice(0, 80) }, flags);
       return finish(at, false, "charge_error", amount);

@@ -4,7 +4,7 @@
   --product-critical: #a63d2c;
 }
 .product-eyebrow {
-  font: 600 0.95rem/1.4 var(--font-lab-sans), "Source Sans 3", sans-serif;
+  font: 600 0.95rem/1.4 var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: 0.01em;
   text-transform: none;
   color: var(--exp-accent-text, #1b6b62);

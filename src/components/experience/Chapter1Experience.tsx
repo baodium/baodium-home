@@ -55,8 +55,6 @@ import { Segmented } from "@/components/ui/Segmented";
 import { selectPedagogyLesson } from "@/lib/experience/pedagogy";
 import { narrateChapter1 } from "@/lib/experience/narrator";
 import { LearningWorkbench } from "@/components/learning/LearningWorkbench";
-import { CH1_GUIDED_STAGE_COUNT } from "@/lib/learning/registry";
-
 const STEP_ORDER = chapter1Scenario.steps.map((s) => s.id);
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -123,7 +121,6 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
 
   const stepDef = scenario.steps.find((s) => s.id === stepId)!;
   const stepIndex = STEP_ORDER.indexOf(stepId);
-  const guidedCount = STEP_ORDER.length;
 
   const sync = useCallback(() => {
     const s = snapshot(engineRef.current);

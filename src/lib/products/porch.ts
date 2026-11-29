@@ -267,7 +267,7 @@ export class PorchRuntime extends LabRuntime {
   imported = 0;
   readonly feedPosts = new Map<string, LivePost>();
   private queues: Job[][] = Array.from({ length: PARTITIONS }, () => []);
-  private rates: number[] = new Array(PARTITIONS).fill(0);
+  private rates: number[] = Array.from({ length: PARTITIONS }, () => 0);
   private importStart = 0;
   private nextImportAt = 0;
   private nextPost?: number;

@@ -20,6 +20,21 @@ export function defined<T>(value: T | undefined | null, label = "value"): T {
   return value;
 }
 
+/** Narrow unknown JSON / message payloads to a plain object. */
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Stringify values that are safe for `String()` without `[object Object]`. */
+export function stringish(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") {
+    return String(value);
+  }
+  if (value == null) return "";
+  return "";
+}
+
 /** Index into a readonly array with a defined result or throw. */
 export function at<T>(items: readonly T[], index: number, label = "index"): T {
   return defined(items[index], `${label}[${index}]`);

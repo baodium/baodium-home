@@ -1,3 +1,4 @@
+import { isRecord, stringish } from "@/lib/strict";
 import type { CodingCase } from "./coding";
 export type TestResult = {
   id: string;
@@ -6,6 +7,35 @@ export type TestResult = {
   detail: string;
 };
 export type RunResult = { results: TestResult[]; output: string };
+
+function parseWorkerResults(
+  results: unknown,
+  cases: CodingCase[],
+): TestResult[] | null {
+  if (!Array.isArray(results) || results.length !== cases.length) return null;
+  const typed: TestResult[] = [];
+  for (let index = 0; index < results.length; index++) {
+    const row = results[index];
+    const expected = cases[index];
+    if (
+      !isRecord(row) ||
+      expected === undefined ||
+      row.id !== expected.id ||
+      typeof row.passed !== "boolean" ||
+      typeof row.detail !== "string"
+    ) {
+      return null;
+    }
+    typed.push({
+      id: expected.id,
+      title: typeof row.title === "string" ? row.title : expected.title,
+      passed: row.passed,
+      detail: row.detail,
+    });
+  }
+  return typed;
+}
+
 export function runPython(
   input: { source: string; entrypoint: string; cases: CodingCase[] },
   onReady: () => void,
@@ -46,8 +76,10 @@ export function runPython(
       fail(
         "Python could not start. Check your connection to the runtime CDN and retry.",
       );
-    worker.onmessage = ({ data }) => {
+    worker.onmessage = (event: MessageEvent<unknown>) => {
       if (settled) return;
+      const data = event.data;
+      if (!isRecord(data)) return;
       if (data.type === "ready") {
         clearTimeout(timer);
         onReady();
@@ -58,21 +90,10 @@ export function runPython(
             ),
           3000,
         );
-      } else if (data.type === "error") fail(String(data.error));
+      } else if (data.type === "error") fail(stringish(data.error) || "Unknown error");
       else if (data.type === "result") {
-        if (
-          !Array.isArray(data.results) ||
-          data.results.length !== input.cases.length ||
-          data.results.some((row: TestResult, index: number) => {
-            const expected = input.cases[index];
-            return (
-              expected === undefined ||
-              row.id !== expected.id ||
-              typeof row.passed !== "boolean" ||
-              typeof row.detail !== "string"
-            );
-          })
-        ) {
+        const results = parseWorkerResults(data.results, input.cases);
+        if (!results) {
           fail(
             "The runner returned an invalid result. Retry with a regular function implementation.",
           );
@@ -82,8 +103,8 @@ export function runPython(
         clearTimeout(timer);
         worker?.terminate();
         resolve({
-          results: data.results,
-          output: String(data.output ?? "").slice(0, 4000),
+          results,
+          output: stringish(data.output).slice(0, 4000),
         });
       }
     };

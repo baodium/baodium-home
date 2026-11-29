@@ -56,7 +56,7 @@
   --color-signal: #6b9e9a;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif: var(--font-instrument), "Times New Roman", serif;
+  --font-serif: var(--font-lab-serif), Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -521,10 +521,10 @@ html[data-reader-measure="wide"] .book-reader {
 
 .book-reader {
   /* Fallbacks before client theme attribute hydrates — light/white page default */
-  --font-sans: var(--font-lab-sans), "Source Sans 3", sans-serif;
-  --font-mono: var(--font-lab-mono), "IBM Plex Mono", ui-monospace, monospace;
-  --font-serif: var(--font-book), "Palatino Linotype", Palatino, "Iowan Old Style", Georgia, serif;
-  font-family: var(--font-book), "Palatino Linotype", Palatino, "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-lab-serif), Georgia, "Times New Roman", serif;
+  font-family: var(--font-lab-serif), Georgia, "Times New Roman", serif;
   font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
   --reader-bg: #c9c8c3;
   --reader-chrome: #c2c1bc;
@@ -714,7 +714,7 @@ html[data-reader-theme="dark"] .book-reader-atmosphere {
 }
 
 .book-prose {
-  font-family: var(--font-book), "Palatino Linotype", Palatino, "Iowan Old Style", Georgia, serif;
+  font-family: var(--font-lab-serif), Georgia, "Times New Roman", serif;
   line-height: 1.78;
   color: var(--reader-fg);
 }
@@ -841,12 +841,12 @@ html[data-reader-theme="dark"] .book-interactive-concept {
 .book-prose h2,
 .book-prose h3,
 .book-prose h4 {
-  font-family: var(--font-book), "Palatino Linotype", Palatino, "Iowan Old Style", Georgia, serif;
+  font-family: var(--font-lab-serif), Georgia, "Times New Roman", serif;
   font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
 }
 
 .book-reader-hud {
-  font-family: var(--font-lab-sans), "Source Sans 3", sans-serif;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   padding-top: 0.85rem;
   padding-bottom: 0.85rem;
 }
@@ -1485,10 +1485,10 @@ html[data-reader-theme="dark"] .book-interactive-concept {
 /* ——— Shared learning tokens (editorial + engineering console) ——— */
 .learn-root,
 .labs-root {
-  --font-sans: var(--font-lab-sans), "Source Sans 3", sans-serif;
-  --font-mono: var(--font-lab-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-serif: var(--font-lab-serif), "Newsreader", Georgia, serif;
-  font-family: var(--font-lab-sans), "Source Sans 3", sans-serif;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
@@ -2238,7 +2238,7 @@ html[data-reader-theme="dark"] .book-interactive-concept {
 }
 
 .exp-kicker {
-  font-family: var(--font-lab-sans), "Source Sans 3", sans-serif;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -2876,7 +2876,7 @@ html[data-reader-theme="dark"] .book-interactive-concept {
 }
 
 .run-code-head h2 {
-  font-family: var(--font-serif), "Times New Roman", serif;
+  font-family: var(--font-lab-serif), Georgia, "Times New Roman", serif;
   font-size: 1.15rem;
   color: #f4f7fa;
 }
@@ -2996,7 +2996,7 @@ select.run-token {
   flex-wrap: wrap;
   gap: 0.45rem 1rem;
   margin-bottom: 1.5rem;
-  font-family: var(--font-lab-sans), "Source Sans 3", sans-serif;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   font-size: 0.95rem;
   color: var(--exp-faint);
 }

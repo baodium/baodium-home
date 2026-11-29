@@ -1,5 +1,6 @@
 import { readStored, writeStored } from "@/lib/storage";
 import { SRE_LESSONS, type SreLabKey, type SreMode } from "@/lib/sre/catalog";
+import { isRecord } from "@/lib/strict";
 
 const KEY = "baodium-sre-progress-v1";
 const EVENT = "baodium-sre-progress";
@@ -24,25 +25,27 @@ export function loadSreProgress(): SreProgress {
   cachedRaw = raw;
   cache = {};
   try {
-    const parsed = JSON.parse(raw ?? "{}");
+    const parsed: unknown = JSON.parse(raw ?? "{}");
+    if (!isRecord(parsed)) return cache;
     for (const { id } of SRE_LESSONS) {
-      const item = parsed?.[id];
-      if (!item || typeof item !== "object") continue;
+      const item = parsed[id];
+      if (!isRecord(item)) continue;
+      const completedModes = Array.isArray(item.completedModes)
+        ? item.completedModes.filter(
+            (mode: unknown): mode is SreMode =>
+              mode === "guided" ||
+              mode === "practice" ||
+              mode === "challenge",
+          )
+        : [];
       cache[id] = {
         opened: item.opened === true,
-        completedModes: Array.isArray(item.completedModes)
-          ? item.completedModes.filter(
-              (mode: unknown): mode is SreMode =>
-                mode === "guided" ||
-                mode === "practice" ||
-                mode === "challenge",
-            )
-          : [],
+        completedModes,
         updatedAt:
           typeof item.updatedAt === "number" && Number.isFinite(item.updatedAt)
             ? item.updatedAt
             : 0,
-        evidence: typeof item.evidence === "string" ? item.evidence : undefined,
+        ...(typeof item.evidence === "string" ? { evidence: item.evidence } : {}),
       };
     }
   } catch {

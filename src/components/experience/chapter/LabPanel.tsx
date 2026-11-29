@@ -62,17 +62,28 @@ function useStoredString(key: string) {
   return useSyncExternalStore(subscribeStore, getSnapshot, serverSnapshot);
 }
 
-function readJson<T>(key: string): T | null {
+function readJson(key: string): unknown {
   const raw = readStored(key);
   if (!raw) return null;
   try {
-    return JSON.parse(raw) as T;
+    return JSON.parse(raw) as unknown;
   } catch {
     return null;
   }
 }
 
-function writeJson(key: string, value: unknown | null) {
+function isSession(value: unknown): value is Session {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const row = value as Record<string, unknown>;
+  return (
+    typeof row.id === "string" &&
+    typeof row.url === "string" &&
+    typeof row.expires_at === "number" &&
+    typeof row.startedAt === "number"
+  );
+}
+
+function writeJson(key: string, value: unknown) {
   try {
     if (value == null) window.localStorage.removeItem(key);
     else window.localStorage.setItem(key, JSON.stringify(value));
@@ -171,7 +182,8 @@ export function LabPanel({
     let cancel = false;
     const base = runnerBase(runnerUrl);
     const boot = async () => {
-      const stored = readJson<Session>(SESSION_KEY);
+      const storedRaw = readJson(SESSION_KEY);
+      const stored = isSession(storedRaw) ? storedRaw : null;
       const fresh = Boolean(stored && stored.expires_at * 1000 > Date.now() && stored.id && stored.url);
       if (fresh && stored) {
         try {
@@ -325,7 +337,7 @@ export function LabPanel({
       const current = parseProgress(readStored(PROGRESS_KEY));
       const completed = new Set(current.completed);
       if (Array.isArray(data.completed)) {
-        for (const id of data.completed) completed.add(Number(id));
+        for (const id of data.completed) completed.add(id);
       }
       if (data.type === "task-complete" && data.task != null) completed.add(Number(data.task));
       const lastTask =

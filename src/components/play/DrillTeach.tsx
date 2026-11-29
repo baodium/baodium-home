@@ -237,36 +237,3 @@ export function DrillTakeaway({ children }: { children: ReactNode }) {
     <p className="mt-2 text-sm leading-relaxed text-[color:var(--drill-muted)]">{children}</p>
   );
 }
-
-/** @deprecated Prefer DrillProse. Kept for any stray imports during migrate. */
-export type DrillLesson = {
-  simulate: string;
-  why: string;
-  technologies: string[];
-  simulation: string;
-  interpret: string;
-};
-
-/** @deprecated Prefer DrillProseHeader */
-export function DrillTeach({
-  lesson,
-  compact = false,
-}: {
-  lesson: DrillLesson;
-  compact?: boolean;
-}) {
-  return (
-    <DrillProseHeader
-      compact={compact}
-      prose={{
-        title: "Drill",
-        challenge: lesson.simulate,
-        situation: <p>{lesson.why}</p>,
-        objective: lesson.interpret,
-        explore: lesson.technologies,
-        gettingStarted: lesson.simulation,
-        takeaway: lesson.why,
-      }}
-    />
-  );
-}

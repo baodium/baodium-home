@@ -1,14 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
-import {
-  Geist,
-  Geist_Mono,
-  IBM_Plex_Mono,
-  Instrument_Serif,
-  Newsreader,
-  Source_Sans_3,
-  Source_Serif_4,
-} from "next/font/google";
+import type { CSSProperties, ReactNode } from "react";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { site } from "@/data/site";
@@ -27,45 +19,12 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-const bookSerif = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-book",
-  display: "swap",
-});
-
-const labSans = Source_Sans_3({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-lab-sans",
-  display: "swap",
-  preload: false,
-});
-
-const labSerif = Newsreader({
+const newsreader = Newsreader({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-lab-serif",
   display: "swap",
-  preload: false,
-});
-
-const labMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-lab-mono",
-  display: "swap",
-  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -92,11 +51,13 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     locale: "en_US",
+    images: [{ url: "/opengraph-image" }],
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
+    images: ["/twitter-image"],
   },
 };
 
@@ -104,15 +65,23 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${geistMono.variable} ${instrument.variable} ${bookSerif.variable} ${labSans.variable} ${labSerif.variable} ${labMono.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} ${newsreader.variable} h-full antialiased`}
+      style={
+        {
+          // Remap legacy CSS variables so existing classnames keep working
+          // with only Geist, Geist Mono, and Newsreader loaded.
+          "--font-lab-sans": "var(--font-geist)",
+          "--font-lab-mono": "var(--font-geist-mono)",
+          "--font-book": "var(--font-lab-serif)",
+          "--font-instrument": "var(--font-lab-serif)",
+        } as CSSProperties
+      }
     >
       <body className="min-h-full bg-cream font-sans text-cream">
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Providers>
-          {children}
-        </Providers>
+        <Providers>{children}</Providers>
         <Analytics />
       </body>
     </html>
