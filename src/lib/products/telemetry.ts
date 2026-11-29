@@ -1,3 +1,5 @@
+import { at, defined } from "../strict";
+
 export type Level = "info" | "warn" | "error";
 export type Attrs = Record<string, string | number | boolean>;
 
@@ -87,7 +89,7 @@ export class Telemetry {
     }
     let cell = bucket.get(key);
     if (!cell) {
-      cell = { sum: 0, count: 0, values: withValues ? [] : undefined };
+      cell = withValues ? { sum: 0, count: 0, values: [] } : { sum: 0, count: 0 };
       bucket.set(key, cell);
     }
     return cell;
@@ -100,16 +102,16 @@ export class Telemetry {
   }
 
   count(t: number, key: string, n = 1) {
-    const cell = this.cell(t, key, false);
+    const cell = defined(this.cell(t, key, false), "metric cell");
     cell.sum += n;
     cell.count += 1;
   }
 
   observe(t: number, key: string, value: number) {
-    const cell = this.cell(t, key, true);
+    const cell = defined(this.cell(t, key, true), "metric cell");
     cell.sum += value;
     cell.count += 1;
-    cell.values!.push(value);
+    defined(cell.values, "metric values").push(value);
   }
 
   private cellsIn(key: string, from: number, to: number) {
@@ -154,19 +156,22 @@ export class Telemetry {
   ratio(numerator: string, denominator: string, from: number, to: number, scale = 100): Point[] {
     const top = this.series(numerator, from, to, "sum");
     const bottom = this.series(denominator, from, to, "sum");
-    return top.map((point, index) => ({
-      t: point.t,
-      v: bottom[index].v ? ((point.v ?? 0) / bottom[index].v!) * scale : null,
-    }));
+    return top.map((point, index) => {
+      const denom = at(bottom, index, "ratio denominator").v;
+      return {
+        t: point.t,
+        v: denom ? ((point.v ?? 0) / denom) * scale : null,
+      };
+    });
   }
 }
 
 export type Point = { t: number; v: number | null };
 
-export function quantile(values: number[], q: number) {
+export function quantile(values: number[], q: number): number | null {
   if (!values.length) return null;
   const sorted = [...values].sort((a, b) => a - b);
-  return sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
+  return at(sorted, Math.min(sorted.length - 1, Math.floor(q * sorted.length)), "quantile");
 }
 
 export function clock(t: number) {

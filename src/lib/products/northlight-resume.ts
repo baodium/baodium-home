@@ -1,3 +1,4 @@
+import { at as atIndex, compactDefined, defined } from "../strict";
 import { compileModule } from "./code";
 import { NorthlightRuntime, TITLES, type PlaybackSession, type Title } from "./northlight";
 import { PROGRESS_TESTS, PROGRESS_V732, PROGRESS_V740, northlightFiles } from "./northlight-code";
@@ -143,23 +144,23 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
     return Math.floor(t - this.lsnBase);
   }
 
-  protected codeService() {
+  protected override codeService() {
     return "api";
   }
 
-  protected install(mod: unknown) {
+  protected override install(mod: unknown) {
     this.reader = mod as Reader;
     this.changeAt = this.now;
   }
 
-  protected onReleaseChange(release: Release) {
+  protected override onReleaseChange(release: Release) {
     if (release.service === "api" && release.source) this.reader = compileModule<Reader>(release.source, ["readProgress"]);
     if (release.service === "read-pool") this.applyPool(this.poolByRelease.get(release.id) ?? []);
     if (release.service === "pg-config") this.applyDelays(this.delayByRelease.get(release.id) ?? {});
     this.changeAt = this.now;
   }
 
-  reportMine(session: PlaybackSession & { version: string; startedAt: number; live?: boolean }) {
+  override reportMine(session: PlaybackSession & { version: string; startedAt: number; live?: boolean }) {
     void session;
   }
 
@@ -176,8 +177,10 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
 
   private applyDelays(delays: Record<string, number | null>) {
     for (const instance of this.instances) {
-      if (!(instance.id in delays) || instance.standbyDelayS === delays[instance.id]) continue;
-      instance.standbyDelayS = delays[instance.id];
+      if (!(instance.id in delays)) continue;
+      const next = delays[instance.id];
+      if (next === undefined || instance.standbyDelayS === next) continue;
+      instance.standbyDelayS = next;
       this.telemetry.log(this.now, "info", instance.id, `parameter "max_standby_streaming_delay" changed to "${delayText(instance.standbyDelayS)}"`, { reload: "SIGHUP" }, { mine: true });
     }
     this.configAt = this.now;
@@ -189,7 +192,7 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
 
   assign(viewerId: string) {
     const pool = this.pool();
-    return pool.length ? pool[fnv(viewerId) % pool.length] : this.instances[0];
+    return pool.length ? atIndex(pool, fnv(viewerId) % pool.length) : atIndex(this.instances, 0);
   }
 
   lagSeconds(instance: DbInstance, t = this.now) {
@@ -197,7 +200,7 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
   }
 
   primaryCpu() {
-    return this.instances[0].cpu;
+    return atIndex(this.instances, 0).cpu;
   }
 
   setReadPool(id: string, on: boolean) {
@@ -253,7 +256,7 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
       this.queries = this.queries.filter((query) => query !== exportQuery);
       this.telemetry.log(to, "info", "analytics", "export finished", { job: "watch-events-60d", db: exportQuery.instance, rows: "184,203,551" });
     }
-    const replica2 = this.instances[2];
+    const replica2 = atIndex(this.instances, 2);
     if (exportQuery && this.queries.includes(exportQuery) && replica2.standbyDelayS !== null && to >= this.blockAt) {
       const cancelAt = Math.max(this.blockAt + replica2.standbyDelayS * 1000, this.configAt + 1500);
       if (to >= cancelAt) {
@@ -277,8 +280,8 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
     const band = rng();
     const logUniform = (lo: number, hi: number) => Math.exp(Math.log(lo) + rng() * (Math.log(hi) - Math.log(lo)));
     const age = band < 0.3 ? logUniform(10, 600) : band < 0.45 ? logUniform(600, 3600) : logUniform(3600, 5 * 86400);
-    const titleId = FILMS[Math.floor(rng() * FILMS.length)];
-    const length = LENGTHS[titleId];
+    const titleId = atIndex(FILMS, Math.floor(rng() * FILMS.length));
+    const length = defined(LENGTHS[titleId], `film length ${titleId}`);
     const lastSave = Math.round(t - age * 1000);
     const resumed = rng() < 0.5;
     const saves = Math.max(1, Math.round(lognormal(rng, 150, 0.8)));
@@ -314,7 +317,7 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
       },
     });
     const db = {
-      primary: () => node(this.instances[0]),
+      primary: () => node(atIndex(this.instances, 0)),
       replica: (viewerId: unknown) => node(this.assign(String(viewerId))),
     };
     let row: ProgressRow | null = null;
@@ -359,7 +362,7 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
     };
     if (error) this.telemetry.log(t, "error", "api", "progress read failed", { viewer: viewer.id, title: titleId, error }, { traceId });
     else this.telemetry.log(t, "info", "api", "progress read", attrs, { traceId });
-    this.traceRead(t, traceId, viewer, [{ titleId, touched, error }], false);
+    this.traceRead(t, traceId, viewer, [compactDefined({ titleId, touched, error })], false);
   }
 
   private traceRead(t: number, traceId: string, viewer: Viewer, reads: TracedRead[], mine: boolean) {
@@ -376,8 +379,8 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
       }
       if (read.error) error = read.error;
     }
-    spans[0].duration = cursor + 0.5;
-    this.telemetry.trace({ id: traceId, t, name: "GET /v1/continue-watching", duration: spans[0].duration, error, spans, attrs: { viewer: viewer.id, titles: reads.length }, mine });
+    atIndex(spans, 0).duration = cursor + 0.5;
+    this.telemetry.trace(compactDefined({ id: traceId, t, name: "GET /v1/continue-watching", duration: atIndex(spans, 0).duration, error, spans, attrs: { viewer: viewer.id, titles: reads.length }, mine }));
   }
 
   private saveMs() {
@@ -392,7 +395,7 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
     this.telemetry.count(t, "save.all");
     this.telemetry.observe(t, "save.ms", Math.min(ms, SAVE_TIMEOUT_MS));
     const viewer = `v_${hex(this.rng, 6)}`;
-    const titleId = FILMS[Math.floor(this.rng() * FILMS.length)];
+    const titleId = atIndex(FILMS, Math.floor(this.rng() * FILMS.length));
     if (failed) {
       this.telemetry.count(t, "save.fail");
       this.saveFails.push(t);
@@ -400,7 +403,7 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
       return;
     }
     if (this.rng() < 1 / 12) {
-      this.telemetry.log(t, "info", "api", "progress saved", { viewer, title: titleId, position_s: Math.round(this.rng() * LENGTHS[titleId]), device: DEVICES[Math.floor(this.rng() * 3)].id, db: "pg-main", lsn: this.lsn(t), ms: Math.round(ms) });
+      this.telemetry.log(t, "info", "api", "progress saved", { viewer, title: titleId, position_s: Math.round(this.rng() * defined(LENGTHS[titleId], `film length ${titleId}`)), device: atIndex(DEVICES, Math.floor(this.rng() * 3)).id, db: "pg-main", lsn: this.lsn(t), ms: Math.round(ms) });
     }
   }
 
@@ -420,7 +423,7 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
       this.telemetry.observe(t, `cpu.${instance.id}`, Math.min(100, Math.max(0, instance.cpu)));
       if (instance.role === "replica") this.telemetry.observe(t, `lag.${instance.id}`, lag);
     }
-    this.cpuLog.push({ t, cpu: this.instances[0].cpu });
+    this.cpuLog.push({ t, cpu: atIndex(this.instances, 0).cpu });
     this.cpuLog = this.cpuLog.filter((entry) => entry.t > t - 60_000);
     this.saveFails = this.saveFails.filter((at) => at > t - 60_000);
     const second = Math.floor(t / 1000);
@@ -439,7 +442,7 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
     this.queries = this.queries.filter((query) => query.export || query.endsAt > t);
   }
 
-  simulate(from: number, to: number) {
+  override simulate(from: number, to: number) {
     if (this.queries.some((query) => query.export) && to >= this.exportAt && !this.exportLogged) {
       this.exportLogged = true;
       this.telemetry.log(this.exportAt, "info", "analytics", "export started", { job: "watch-events-60d", table: "watch_events", db: "pg-read-2", pid: EXPORT_PID, estimated: "40 min", owner: "data-team" });
@@ -488,13 +491,13 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
     this.telemetry.observe(t, "save.ms", Math.min(ms, SAVE_TIMEOUT_MS));
     const spans: Span[] = [
       { id: root, service: "api", name: "PUT /v1/progress", start: 0, duration: Math.min(ms, SAVE_TIMEOUT_MS) + 3 },
-      { id: hex(this.rng, 8), parentId: root, service: "pg-main", name: "INSERT progress", start: 0.5, duration: Math.min(ms, SAVE_TIMEOUT_MS), error: failed ? "statement timeout" : undefined },
+      compactDefined({ id: hex(this.rng, 8), parentId: root, service: "pg-main", name: "INSERT progress", start: 0.5, duration: Math.min(ms, SAVE_TIMEOUT_MS), error: failed ? "statement timeout" : undefined }),
     ];
     if (failed) {
       this.telemetry.count(t, "save.fail");
       this.saveFails.push(t);
       this.telemetry.log(t, "warn", "api", "progress save timed out", { viewer: LEARNER_ID, title: titleId, position_s: position, device, db: "pg-main", timeout_ms: SAVE_TIMEOUT_MS }, { mine: true, traceId });
-      this.telemetry.trace({ id: traceId, t, name: "PUT /v1/progress", duration: spans[0].duration, error: "timeout after 1000 ms", spans, attrs: { viewer: LEARNER_ID, title: titleId, device }, mine: true });
+      this.telemetry.trace({ id: traceId, t, name: "PUT /v1/progress", duration: atIndex(spans, 0).duration, error: "timeout after 1000 ms", spans, attrs: { viewer: LEARNER_ID, title: titleId, device }, mine: true });
       return false;
     }
     const row: ProgressRow = { positionS: position, savedAt: t, lsn: this.lsn(t), device };
@@ -502,7 +505,7 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
     this.lastMineLsn = row.lsn;
     spans.push({ id: hex(this.rng, 8), parentId: root, service: "accounts", name: "accounts.setLastProgressLsn", start: ms + 1, duration: 1.4, attrs: { lsn: row.lsn } });
     this.telemetry.log(t, "info", "api", "progress saved", { viewer: LEARNER_ID, title: titleId, position_s: position, device, db: "pg-main", lsn: row.lsn, ms: Math.round(ms) }, { mine: true, traceId });
-    this.telemetry.trace({ id: traceId, t, name: "PUT /v1/progress", duration: spans[0].duration, spans, attrs: { viewer: LEARNER_ID, title: titleId, device, lsn: row.lsn }, mine: true });
+    this.telemetry.trace({ id: traceId, t, name: "PUT /v1/progress", duration: atIndex(spans, 0).duration, spans, attrs: { viewer: LEARNER_ID, title: titleId, device, lsn: row.lsn }, mine: true });
     return true;
   }
 
@@ -520,8 +523,8 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
       const stale = !error && latest !== undefined && (row === null || row.lsn < latest.lsn);
       this.recordRead(t, stale, Boolean(error));
       const instance = touched.map((item) => item.id).join(", ") || "none";
-      results.push({ titleId, row, instance, error });
-      traced.push({ titleId, touched, error });
+      results.push(compactDefined({ titleId, row, instance, error }));
+      traced.push(compactDefined({ titleId, touched, error }));
       const last = touched[touched.length - 1];
       if (error) this.telemetry.log(t, "error", "api", "progress read failed", { viewer: LEARNER_ID, title: titleId, device, error }, { mine: true, traceId });
       else
@@ -543,24 +546,24 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
     if (this.changeAt === undefined || this.now <= this.changeAt) return;
     let newest: { titleId: string; row: ProgressRow } | undefined;
     for (const [titleId, rows] of this.mineRows) {
-      const row = rows[rows.length - 1];
+      const row = atIndex(rows, rows.length - 1);
       if (row.savedAt >= this.labStart && (!newest || row.savedAt > newest.row.savedAt)) newest = { titleId, row };
     }
     if (!newest || newest.row.device === device) return;
     const read = results.find((item) => item.titleId === newest.titleId);
     if (!read) return;
-    const name = DEVICES.find((item) => item.id === device)!.label;
+    const name = defined(DEVICES.find((item) => item.id === device)).label;
     const from = DEVICES.find((item) => item.id === newest.row.device)?.label ?? "another device";
     const at = playTime;
     if (read.row && Math.abs(read.row.positionS - newest.row.positionS) < 1) {
       this.mineOk = { titleId: newest.titleId, device, positionS: newest.row.positionS };
-      this.mineMiss = undefined;
+      delete this.mineMiss;
     } else if (!this.mineOk) {
       this.mineMiss = `${name} read ${read.row ? at(read.row.positionS) : "no position"}; you stopped at ${at(newest.row.positionS)} on ${from}`;
     }
   }
 
-  charts(): ChartSpec[] {
+  override charts(): ChartSpec[] {
     const tel = this.telemetry;
     const from = this.now - 20 * 60_000;
     const to = this.now;
@@ -609,8 +612,10 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
     ];
   }
 
-  checks(): CheckState[] {
-    const [stale, primary, mine] = this.incident.checks;
+  override checks(): CheckState[] {
+    const stale = atIndex(this.incident.checks, 0);
+    const primary = atIndex(this.incident.checks, 1);
+    const mine = atIndex(this.incident.checks, 2);
     const window = this.cpuLog.filter((entry) => entry.t > this.now - CLEAN_WINDOW_S * 1000);
     const peak = window.reduce((max, entry) => Math.max(max, entry.cpu), 0);
     const fails = this.saveFails.filter((at) => at > this.now - CLEAN_WINDOW_S * 1000).length;
@@ -620,17 +625,19 @@ export class NorthlightResumeRuntime extends NorthlightRuntime {
     return [
       cleanCheck(stale.id, stale.label, this.now, this.lastStaleAt),
       {
-        ...primary,
+        id: primary.id,
+        label: primary.label,
         done: cpuOk,
         detail: cpuOk
           ? `pg-main peaked at ${Math.round(peak)}% CPU, every save succeeded`
           : `pg-main peaked at ${Math.min(100, Math.round(peak))}% CPU, ${fails} ${fails === 1 ? "save" : "saves"} timed out in the last ${CLEAN_WINDOW_S} seconds`,
       },
       {
-        ...mine,
+        id: mine.id,
+        label: mine.label,
         done: Boolean(this.mineOk),
         detail: this.mineOk
-          ? `${titleName(this.mineOk.titleId)} resumed at ${minute(this.mineOk.positionS)} on ${DEVICES.find((item) => item.id === this.mineOk!.device)!.label}`
+          ? `${titleName(this.mineOk.titleId)} resumed at ${minute(this.mineOk.positionS)} on ${defined(DEVICES.find((item) => item.id === this.mineOk!.device)).label}`
           : this.mineMiss ?? (this.changeAt === undefined ? "Waiting for your change" : "Stop a film on one device, then open Northlight on another"),
       },
     ];
