@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Whether these API calls meet 99.5 percent",
   description:
     "Practice an API platform SLO: count only gateway calls that succeed under 300 ms, and watch late successes spend the budget.",
-  alternates: { canonical: `${site.url}/sre-labs/api` },
+  alternates: { canonical: `${site.url}/labs/lessons/api` },
 };
 
 export default function ApiPage() {

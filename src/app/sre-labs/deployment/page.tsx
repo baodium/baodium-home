@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "A bad sign-in release has some of the traffic",
   description:
     "Control release exposure, observe customer failures and recover a seeded canary deployment experiment.",
-  alternates: { canonical: "/sre-labs/deployment" },
+  alternates: { canonical: "/labs/lessons/deployment" },
 };
 export default function DeploymentPage() {
   return (

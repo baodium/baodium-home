@@ -8,7 +8,7 @@ import type { EngineSnapshot } from "@/lib/experience/types";
 
 export function LittlesLawCallout({
   snap,
-  reducedMotion,
+  reducedMotion = false,
 }: {
   snap: EngineSnapshot;
   reducedMotion?: boolean;

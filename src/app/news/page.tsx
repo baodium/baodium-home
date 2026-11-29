@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
 import { newsStories, type NewsStory } from "@/data/news";
 import { site } from "@/data/site";
+import { at } from "@/lib/strict";
 
 export const metadata: Metadata = {
   title: "News",
@@ -18,7 +19,9 @@ export const metadata: Metadata = {
 };
 
 export default function NewsPage() {
-  const [lead, scholarship, ...rest] = newsStories;
+  const lead = at(newsStories, 0, "newsStories");
+  const scholarship = at(newsStories, 1, "newsStories");
+  const rest = newsStories.slice(2);
   return (
     <>
       <Navigation />

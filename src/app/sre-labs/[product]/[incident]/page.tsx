@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: `${item.title} · ${def.name}`,
     description: item.summary,
-    alternates: { canonical: `/sre-labs/${def.id}/${item.id}` },
+    alternates: { canonical: `/labs/incidents/${def.id}/${item.id}` },
   };
 }
 

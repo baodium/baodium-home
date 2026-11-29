@@ -5,11 +5,12 @@ const envBase = process.env.PLAYWRIGHT_BASE_URL?.trim();
 const baseURL = envBase || `http://127.0.0.1:${port}`;
 
 export default defineConfig({
-  testDir: "./e2e",
+  testDir: ".",
+  testMatch: ["e2e/**/*.spec.ts", "tests/e2e/**/*.spec.ts"],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 2 : undefined,
+  ...(process.env.CI ? { workers: 2 } : {}),
   reporter: [["list"]],
   timeout: 60_000,
   expect: { timeout: 10_000 },
@@ -18,12 +19,14 @@ export default defineConfig({
     trace: "on-first-retry",
     ...devices["Desktop Chrome"],
   },
-  webServer: envBase
-    ? undefined
+  ...(envBase
+    ? {}
     : {
-        command: `npm run start -- -p ${port}`,
-        url: baseURL,
-        reuseExistingServer: !process.env.CI,
-        timeout: 120_000,
-      },
+        webServer: {
+          command: `npm run start -- -p ${port}`,
+          url: baseURL,
+          reuseExistingServer: !process.env.CI,
+          timeout: 120_000,
+        },
+      }),
 });

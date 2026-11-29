@@ -78,8 +78,9 @@ function ShellBody({
           <div className="relative z-50 shrink-0">
             <BookToolbar
               onOpenSearch={() => setSearchOpen(true)}
-              chapterTitle={active?.title}
-              chapterSlug={active?.slug}
+              {...(active
+                ? { chapterTitle: active.title, chapterSlug: active.slug }
+                : {})}
             />
             {active ? (
               <BookProgress

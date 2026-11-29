@@ -68,7 +68,7 @@ export function ProductPreview({
                   className="exp-recs-rail px-4 py-3"
                   initial={reduced ? false : { opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
-                  exit={reduced ? undefined : { opacity: 0, height: 0 }}
+                  {...(reduced ? {} : { exit: { opacity: 0, height: 0 } })}
                   transition={{ duration: reduced ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <p className="exp-kicker">Recommended for you</p>
@@ -85,7 +85,7 @@ export function ProductPreview({
                   className="border-t border-[color:color-mix(in_srgb,#1a2330_12%,#fff)] px-4 py-3 text-sm leading-relaxed text-[color:var(--exp-muted)]"
                   initial={reduced ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  exit={reduced ? undefined : { opacity: 0 }}
+                  {...(reduced ? {} : { exit: { opacity: 0 } })}
                   transition={{ duration: reduced ? 0 : 0.25 }}
                 >
                   {view.note}

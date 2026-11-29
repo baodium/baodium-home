@@ -49,7 +49,11 @@ export function HeroScene({ hasVideo }: { hasVideo: boolean }) {
     });
     const nearest = distances.indexOf(Math.min(...distances));
     // A little hysteresis so the line doesn't flicker when the pointer sits between two words.
-    setActive((value) => (value < 0 || distances[nearest] + 10 < distances[value] ? nearest : value));
+    setActive((value) => {
+      const nearestDist = distances[nearest] ?? Infinity;
+      const currentDist = distances[value] ?? Infinity;
+      return value < 0 || nearestDist + 10 < currentDist ? nearest : value;
+    });
   };
 
 

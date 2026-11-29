@@ -61,7 +61,12 @@ export function ExperienceHub() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduced ? 0 : 0.5, ease }}
         >
-          <ChapterCard chapter={featured} mark={marks[featured.slug]} reading={Boolean(reading[featured.slug])} featured />
+          <ChapterCard
+            chapter={featured}
+            {...(marks[featured.slug] ? { mark: marks[featured.slug] } : {})}
+            reading={Boolean(reading[featured.slug])}
+            featured
+          />
         </motion.div>
       ) : null}
 
@@ -74,7 +79,11 @@ export function ExperienceHub() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduced ? 0 : 0.4, delay: reduced ? 0 : Math.min(index, 8) * 0.03, ease }}
           >
-            <ChapterCard chapter={chapter} mark={marks[chapter.slug]} reading={Boolean(reading[chapter.slug])} />
+            <ChapterCard
+              chapter={chapter}
+              {...(marks[chapter.slug] ? { mark: marks[chapter.slug] } : {})}
+              reading={Boolean(reading[chapter.slug])}
+            />
           </motion.li>
         ))}
       </ol>

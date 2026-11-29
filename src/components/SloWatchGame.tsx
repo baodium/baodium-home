@@ -515,7 +515,7 @@ export function SloWatchGame({
           tip="Admitted work waiting for a free pool slot."
           value={snap.pending}
           max={80}
-          format={(n) => `${n.toFixed(0)}`}
+          format={(n) => n.toFixed(0)}
           warnAt={0.35}
           dangerAt={0.7}
         />

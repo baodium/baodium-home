@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { projects } from "@/data/projects";
+import { at } from "@/lib/strict";
 
-const featured = projects.find((project) => project.featured) ?? projects[0];
+const featured =
+  projects.find((project) => project.featured) ?? at(projects, 0, "projects");
 const rest = projects.filter((project) => project.slug !== featured.slug);
 
 export function SideProjectsView() {

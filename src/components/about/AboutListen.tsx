@@ -37,7 +37,7 @@ export function AboutListen() {
                     delay: reduce ? 0 : index * 0.07,
                     ease,
                   }}
-                  whileHover={reduce ? undefined : { x: 6 }}
+                  {...(reduce ? {} : { whileHover: { x: 6 } })}
                   className="group flex min-h-[4.25rem] items-center gap-4 rounded-2xl border border-ink/8 bg-white/80 px-4 py-3 transition-colors hover:border-cinnabar/25 hover:bg-white"
                 >
                   <span
@@ -50,13 +50,13 @@ export function AboutListen() {
                           key={i}
                           className="w-[3px] rounded-full bg-cream"
                           style={{ height: `${h * 14}px` }}
-                          animate={
-                            reduce
-                              ? undefined
-                              : {
+                          {...(reduce
+                            ? {}
+                            : {
+                                animate: {
                                   scaleY: [0.55, 1, 0.65, 0.9, 0.55],
-                                }
-                          }
+                                },
+                              })}
                           transition={{
                             duration: 1.1 + i * 0.12,
                             repeat: Infinity,

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `Chapter ${lab.number} lab · ${lab.title}`,
     description: lab.objective,
-    alternates: { canonical: `/system-design/experience/${lab.slug}` },
+    alternates: { canonical: `/labs/book/${lab.slug}` },
   };
 }
 

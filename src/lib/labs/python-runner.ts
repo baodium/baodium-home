@@ -63,12 +63,15 @@ export function runPython(
         if (
           !Array.isArray(data.results) ||
           data.results.length !== input.cases.length ||
-          data.results.some(
-            (row: TestResult, index: number) =>
-              row.id !== input.cases[index].id ||
+          data.results.some((row: TestResult, index: number) => {
+            const expected = input.cases[index];
+            return (
+              expected === undefined ||
+              row.id !== expected.id ||
               typeof row.passed !== "boolean" ||
-              typeof row.detail !== "string",
-          )
+              typeof row.detail !== "string"
+            );
+          })
         ) {
           fail(
             "The runner returned an invalid result. Retry with a regular function implementation.",

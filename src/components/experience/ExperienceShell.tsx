@@ -15,7 +15,7 @@ export function ExperienceShell({
     <LearningShell
       surface="lab"
       kicker={kicker}
-      title={title}
+      {...(title === undefined ? {} : { title })}
       bookHref="/system-design"
     >
       {children}

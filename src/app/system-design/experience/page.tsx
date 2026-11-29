@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Chapter experiences",
   description:
     "Each chapter of Practical System Design that has a lab also has a production scenario: a guided walkthrough, then open practice.",
-  alternates: { canonical: "/system-design/experience" },
+  alternates: { canonical: "/labs/book" },
 };
 
 export default function ExperienceHubPage() {

@@ -8,6 +8,7 @@ import { CourseSyllabus } from "@/components/sre/CourseSyllabus";
 import { COURSE_TEACHING } from "@/lib/sre/course-teaching";
 import { CourseWalkthrough } from "@/components/sre/CourseWalkthrough";
 import { CourseCommand } from "@/components/sre/CourseCommand";
+import { at, defined } from "@/lib/strict";
 export function generateStaticParams() {
   return OBSERVABILITY_COURSE.map(({ slug }) => ({ lesson: slug }));
 }
@@ -18,10 +19,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lesson } = await params;
   const item = OBSERVABILITY_COURSE.find((row) => row.slug === lesson);
+  const canonical =
+    lesson === "setup"
+      ? "/labs/local"
+      : `/sre-labs/observability/${lesson}`;
   return {
     title: item ? `${item.title} · Observability course` : "Lab not found",
     description: item?.outcome,
-    alternates: { canonical: `/sre-labs/observability/${lesson}` },
+    alternates: { canonical },
   };
 }
 export default async function LessonPage({
@@ -32,8 +37,8 @@ export default async function LessonPage({
   const { lesson } = await params;
   const index = OBSERVABILITY_COURSE.findIndex((row) => row.slug === lesson);
   if (index < 0) notFound();
-  const item = OBSERVABILITY_COURSE[index];
-  const teaching = COURSE_TEACHING[item.slug];
+  const item = at(OBSERVABILITY_COURSE, index, "OBSERVABILITY_COURSE");
+  const teaching = defined(COURSE_TEACHING[item.slug], `COURSE_TEACHING[${item.slug}]`);
   const next = OBSERVABILITY_COURSE[index + 1];
   const previous = OBSERVABILITY_COURSE[index - 1];
   return (

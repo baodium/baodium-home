@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Guided lessons",
   description:
     "Eight short browser lessons, each on one reliability idea: instrumenting a slow request, error budgets, paging rules, retries, capacity, and canary releases.",
-  alternates: { canonical: `${site.url}/sre-labs` },
+  alternates: { canonical: `${site.url}/labs/lessons` },
 };
 
 const RELATED: Record<SreLabKey, [string, string]> = {

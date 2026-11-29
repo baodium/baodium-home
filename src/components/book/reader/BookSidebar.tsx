@@ -167,12 +167,16 @@ export function BookSidebar({ chapters }: { chapters: BookChapterMeta[] }) {
               return (
                 <li key={chapter.slug}>
                   <Link
-                    ref={active ? activeRef : undefined}
+                    {...(active ? { ref: activeRef } : {})}
                     href={href}
                     prefetch
                     title={locked ? `${chapter.title}. Full edition` : chapter.title}
-                    aria-label={locked ? `${chapter.title}, full edition` : undefined}
-                    transitionTypes={active ? undefined : flipTransitionTypes(direction)}
+                    {...(locked
+                      ? { "aria-label": `${chapter.title}, full edition` }
+                      : {})}
+                    {...(active
+                      ? {}
+                      : { transitionTypes: flipTransitionTypes(direction) })}
                     data-active={active ? "true" : "false"}
                     className={`book-toc-link flex items-baseline gap-3 rounded-lg py-2.5 leading-snug transition-colors hover:bg-[color-mix(in_srgb,var(--reader-fg)_5%,transparent)] ${
                       collapsed ? "justify-center px-1" : "px-3"

@@ -67,14 +67,14 @@ export function OpsMetricsPanel({
         />
         <Gauge
           name="acquire.wait.p50"
-          value={`${acqP50.toFixed(0)}`}
+          value={acqP50.toFixed(0)}
           hint="ms"
           tip="Median time spent waiting for a connection before the hold starts."
           good="Near 0 ms when the pool has headroom."
         />
         <Gauge
           name="acquire.wait.p99"
-          value={`${acqP99.toFixed(0)}`}
+          value={acqP99.toFixed(0)}
           hint="ms"
           tip="Worst-case acquire wait. This stretches p99 latency first under contention."
           good="Well below connectionTimeout; climbing toward it is the error cliff."

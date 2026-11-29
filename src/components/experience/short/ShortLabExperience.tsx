@@ -190,7 +190,7 @@ function ShortLabSession({ lab }: { lab: NonNullable<ReturnType<typeof getShortL
               yUnit={lab.chart.yUnit}
               series={lab.chart.series}
               points={snap.series}
-              guide={lab.chart.guide}
+              {...(lab.chart.guide ? { guide: lab.chart.guide } : {})}
             />
             {mode === "challenge" ? (
               <div

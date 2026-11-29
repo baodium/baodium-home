@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Whether this ingest miss should page someone",
   description:
     "Compare a busy warehouse host with sustained ingest failures, and decide which signal deserves a page.",
-  alternates: { canonical: `${site.url}/sre-labs/analytics` },
+  alternates: { canonical: `${site.url}/labs/lessons/analytics` },
 };
 
 export default function AnalyticsPage() {

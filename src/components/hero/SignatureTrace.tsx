@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type RefObject } from "react";
 import { motion } from "motion/react";
+import { at } from "@/lib/strict";
 
 const IMG_W = 2752;
 const IMG_H = 1536;
@@ -20,7 +21,7 @@ type Geo = {
 };
 
 function buildPath(geo: Geo, index: number) {
-  const target = geo.words[index] ?? geo.words[0];
+  const target = geo.words[index] ?? at(geo.words, 0, "geo.words");
   const xe = target.x + 18;
   const spine = Math.max(
     Math.max(...geo.words.map((word) => word.x)) + 64,
@@ -98,7 +99,8 @@ export function SignatureTrace({
 
   if (!geo) return null;
   const d = buildPath(geo, Math.max(active, 0));
-  const end = geo.words[Math.max(active, 0)] ?? geo.words[0];
+  const end =
+    geo.words[Math.max(active, 0)] ?? at(geo.words, 0, "geo.words");
 
   return (
     <svg

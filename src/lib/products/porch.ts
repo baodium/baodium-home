@@ -424,22 +424,32 @@ export class PorchRuntime extends LabRuntime {
     const total = t - job.at;
     const queued = Math.max(0, total - writeMs - 47);
     const consumer = partition >= 0 ? `fanout-${partition}` : "fanout";
-    tel.trace(compactDefined({
+    const spans: Span[] = [
+      { id: root, service: "api", name: "POST /posts", start: 0, duration: total },
+      { id: hex(this.rng, 8), parentId: root, service: "api", name: "save post", start: 0, duration: 38 },
+      { id: hex(this.rng, 8), parentId: root, service: "fanout", name: "enqueue fanout job", start: 38, duration: 9, attrs: { partition: partition >= 0 ? partition : "unknown" } },
+      {
+        id: hex(this.rng, 8),
+        parentId: root,
+        service: "fanout",
+        name: "wait in partition queue",
+        start: 47,
+        duration: queued,
+        attrs: { partition: partition >= 0 ? partition : "unknown" },
+        ...(wait > 60 ? { error: "waited behind other jobs" } : {}),
+      },
+      { id: hex(this.rng, 8), parentId: root, service: consumer, name: `write ${job.followers.toLocaleString()} feeds`, start: 47 + queued, duration: writeMs, attrs: { feeds: job.followers } },
+    ];
+    tel.trace({
       id: traceId,
       t: job.at,
       name: "POST /posts",
       duration: total,
-      error: wait > 60 ? "delivered late" : undefined,
-      spans: [
-        { id: root, service: "api", name: "POST /posts", start: 0, duration: total },
-        { id: hex(this.rng, 8), parentId: root, service: "api", name: "save post", start: 0, duration: 38 },
-        { id: hex(this.rng, 8), parentId: root, service: "fanout", name: "enqueue fanout job", start: 38, duration: 9, attrs: { partition: partition >= 0 ? partition : "unknown" } },
-        compactDefined({ id: hex(this.rng, 8), parentId: root, service: "fanout", name: "wait in partition queue", start: 47, duration: queued, error: wait > 60 ? "waited behind other jobs" : undefined, attrs: { partition: partition >= 0 ? partition : "unknown" } }),
-        { id: hex(this.rng, 8), parentId: root, service: consumer, name: `write ${job.followers.toLocaleString()} feeds`, start: 47 + queued, duration: writeMs, attrs: { feeds: job.followers } },
-      ],
+      spans,
       attrs: { post_id: job.post, author: job.author, followers: job.followers },
-      mine: post?.mine,
-    }));
+      ...(wait > 60 ? { error: "delivered late" } : {}),
+      ...(post?.mine !== undefined ? { mine: post.mine } : {}),
+    });
   }
 
   private fanoutStep(from: number, to: number, quiet: boolean) {

@@ -728,7 +728,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                   className="exp-panel border-[color-mix(in_srgb,var(--exp-accent)_28%,transparent)]"
                   initial={reduced ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={reduced ? undefined : { opacity: 0, y: -6 }}
+                  {...(reduced ? {} : { exit: { opacity: 0, y: -6 } })}
                   transition={{ duration: reduced ? 0 : 0.35, ease }}
                 >
                   <h2 className="lesson-rail-title">

@@ -54,10 +54,9 @@ export function buildReaderMailto({
   if (kind === "enjoy") {
     return amazonReviewUrl();
   }
-  return buildCorrectionMailto({
-    chapterTitle,
-    chapterSlug,
-    sectionTitle,
-    url,
-  });
+  return buildCorrectionMailto(
+    sectionTitle === undefined
+      ? { chapterTitle, chapterSlug, url }
+      : { chapterTitle, chapterSlug, sectionTitle, url },
+  );
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { usePrefersReducedMotion } from "@/lib/motion-prefs";
+import { at } from "@/lib/strict";
 
 const NODES = [
   { id: "client", label: "Client" },
@@ -86,7 +87,7 @@ export function LivePathSection() {
     return () => window.clearInterval(id);
   }, [reduce]);
 
-  const phase = PHASES[reduce ? 3 : step] ?? PHASES[0];
+  const phase = at(PHASES, reduce ? 3 : step % PHASES.length, "PHASES");
 
   return (
     <section

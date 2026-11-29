@@ -14,7 +14,7 @@ export type MitigationPatch = {
 export function MitigationControls({
   snap,
   onChange,
-  reducedMotion,
+  reducedMotion = false,
 }: {
   snap: EngineSnapshot;
   onChange: (patch: MitigationPatch) => void;
