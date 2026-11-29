@@ -50,7 +50,7 @@ import {
   pedagogyOf,
   type SreTelemetryLab,
 } from "@/lib/sre/pedagogy";
-import { at } from "@/lib/strict";
+import { defined } from "@/lib/strict";
 
 export type SreLabId = SreTelemetryLab;
 type Mode = "guided" | "practice" | "challenge";
@@ -1395,7 +1395,7 @@ function alertGuided(input: GuidedInput) {
       body: (
         <p>
           This rule pages when CPU stays over 80%. Run the spike.{" "}
-          {at(story.plural, 0, "story.plural").toUpperCase() + story.plural.slice(1)} are still
+          {defined(story.plural[0]).toUpperCase() + story.plural.slice(1)} are still
           succeeding. The page fires because the host is busy, not because a{" "}
           {story.client.toLowerCase()} is stuck.
         </p>

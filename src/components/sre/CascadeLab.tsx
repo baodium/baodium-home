@@ -786,10 +786,10 @@ function CascadeSession({
                             : null;
                   if (next == null) return;
                   event.preventDefault();
-                  const tab = at(TABS, next, "TABS");
-                  setTab(tab.id);
+                  const nextTab = at(TABS, next, "TABS");
+                  setTab(nextTab.id);
                   document
-                    .getElementById(`telemetry-tab-${tab.id}`)
+                    .getElementById(`telemetry-tab-${nextTab.id}`)
                     ?.focus();
                 }}
                 onClick={() => setTab(item.id)}
