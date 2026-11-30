@@ -1,4 +1,4 @@
-Lumen 1.9.2 download channel
+Lumen 1.9.3 download channel
 ===============================
 
 Install:
@@ -8,8 +8,8 @@ Update (keeps AI key):
   cd ~/lumen-portable && ./lumen update
 
 Direct downloads:
-  https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.2/Install-Lumen.command
-  https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.2/lumen-portable.tar.gz
-  https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.2/Lumen.dmg
-  https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.2/Lumen-mac.zip
+  https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.3/Install-Lumen.command
+  https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.3/lumen-portable.tar.gz
+  https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.3/Lumen.dmg
+  https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.3/Lumen-mac.zip
 
