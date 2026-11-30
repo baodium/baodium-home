@@ -1,5 +1,6 @@
 import Image from "next/image";
 import NextLink from "next/link";
+import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Tag } from "@/components/ui/Tag";
 import { Link } from "@/components/ui/Link";
@@ -29,8 +30,8 @@ export function SideProjectsView() {
   const labsRow = projectsCopy.labsRow;
 
   return (
-    <div className="min-h-[100dvh] bg-bg px-[var(--gutter-mobile)] pb-[var(--space-24)] text-text md:px-[var(--gutter)]">
-      <div className="mx-auto max-w-[var(--content-max)] pt-[var(--space-8)]">
+    <div className="min-h-[100dvh] bg-bg pb-[var(--space-24)] text-text">
+      <Container className="pt-[var(--space-8)]">
         <PageHeader
           breadcrumbs={[{ label: "Home", href: "/" }, { label: projectsCopy.h1 }]}
           title={projectsCopy.h1}
@@ -111,7 +112,7 @@ export function SideProjectsView() {
             </div>
           </li>
         </ul>
-      </div>
+      </Container>
     </div>
   );
 }

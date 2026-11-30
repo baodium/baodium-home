@@ -76,7 +76,7 @@ export function GameResultPanel({
               key={m.label}
               className="flex items-baseline justify-between gap-3 rounded-lg border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)] px-3 py-2"
             >
-              <span className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)]">
+              <span className="font-mono text-[0.72rem] text-[color:var(--drill-faint)]">
                 {m.label}
               </span>
               <span

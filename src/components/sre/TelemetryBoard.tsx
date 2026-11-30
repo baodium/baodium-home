@@ -337,7 +337,7 @@ function AlertCard({
     <div className="exp-panel">
       <h3 className="font-serif text-lg text-[color:var(--exp-fg)]">{title}</h3>
       <p
-        className={`mt-2 font-mono text-[0.75rem] uppercase tracking-[0.12em] ${tone}`}
+        className={`mt-2 font-mono text-[0.75rem] ${tone}`}
       >
         {alert.status === "paging"
           ? "Paging"

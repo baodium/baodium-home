@@ -75,7 +75,7 @@ export function BookFeedback({
   return (
     <>
       <div className="mt-12 border-t border-[color-mix(in_srgb,var(--reader-fg)_8%,transparent)] pt-7">
-        <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-[var(--reader-muted)]">
+        <p className="font-mono text-[0.6rem] text-[var(--reader-muted)]">
           After this chapter
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">

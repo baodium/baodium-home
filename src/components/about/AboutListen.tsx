@@ -72,7 +72,7 @@ export function AboutListen() {
                       {link.label}
                     </span>
                     {"note" in link && link.note ? (
-                      <span className="mt-0.5 block font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted">
+                      <span className="mt-0.5 block font-mono text-[0.62rem] text-muted">
                         {link.note}
                       </span>
                     ) : null}
@@ -101,7 +101,7 @@ export function AboutListen() {
                 >
                   <span>{link.label}</span>
                   {"note" in link && link.note ? (
-                    <span className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted/70">
+                    <span className="font-mono text-[0.62rem] text-muted/70">
                       {link.note}
                     </span>
                   ) : null}

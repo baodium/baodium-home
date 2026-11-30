@@ -393,7 +393,7 @@ function Ledger({ read }: { read: IdempotencyReadout }) {
       </p>
       <table className="mt-4 w-full min-w-[36rem] text-left text-sm">
         <caption className="sr-only">Recent checkouts from this run</caption>
-        <thead className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[color:var(--exp-faint)]">
+        <thead className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
           <tr>
             <th className="py-2 pr-3 font-normal">Checkout</th>
             <th className="py-2 pr-3 font-normal">Operation</th>

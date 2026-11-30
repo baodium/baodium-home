@@ -163,7 +163,7 @@ function HubBand({
 
 function HubMeta({ game }: { game: PlayGame }) {
   return (
-    <p className="flex flex-col gap-1 text-[0.68rem] uppercase tracking-[0.16em] text-muted">
+    <p className="flex flex-col gap-1 text-[0.68rem] text-muted">
       <span className="text-[color:var(--drill-kicker,#1b6b62)]">{game.system}</span>
       <span>{game.chapterLabel.replace(/^Ch\.(\d+) · /, "Chapter $1: ")}</span>
     </p>

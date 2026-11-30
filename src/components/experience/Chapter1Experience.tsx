@@ -872,7 +872,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                             key={label}
                             className="flex items-baseline justify-between gap-2 rounded-lg border border-[color:var(--exp-line)] bg-[color:var(--exp-panel)] px-3 py-2"
                           >
-                            <span className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-[color:var(--exp-faint)]">
+                            <span className="font-mono text-[0.68rem] text-[color:var(--exp-faint)]">
                               {label}
                             </span>
                             <span className="tabular-nums text-[color:var(--exp-fg)]">{value}</span>
@@ -926,7 +926,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                   </p>
                   <div className="mt-4 space-y-3">
                     <div>
-                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+                      <p className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
                         Your objective
                       </p>
                       <p className="mt-1 text-sm text-[color:var(--exp-fg)]">
@@ -934,7 +934,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                       </p>
                     </div>
                     <div>
-                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+                      <p className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
                         Getting started
                       </p>
                       <p className="mt-1 text-sm text-[color:var(--exp-muted)]">
@@ -942,7 +942,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                       </p>
                     </div>
                     <div className="rounded-xl border border-[color:var(--exp-line)] bg-[color:var(--exp-panel)] px-3 py-2.5">
-                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+                      <p className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
                         Live metrics
                       </p>
                       <ul className="mt-2 grid gap-2 sm:grid-cols-2">

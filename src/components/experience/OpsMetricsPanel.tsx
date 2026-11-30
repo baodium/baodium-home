@@ -28,7 +28,7 @@ export function OpsMetricsPanel({
     <div className="exp-panel">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-serif text-lg text-[color:var(--exp-fg)]">Ops metrics</h3>
-        <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+        <p className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
           Simulated · pool.* shaped
         </p>
       </div>
@@ -125,7 +125,7 @@ export function OpsMetricsPanel({
           }`}
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[color:var(--exp-faint)]">
+            <p className="font-mono text-[0.6rem] text-[color:var(--exp-faint)]">
               End-to-end p99
             </p>
             <p
@@ -229,7 +229,7 @@ function PathCard({
 }) {
   return (
     <div className="rounded-xl border border-[color:var(--exp-line)] px-3 py-2.5">
-      <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+      <p className="font-mono text-[0.6rem] text-[color:var(--exp-faint)]">
         {label}
         <span className="ml-2 normal-case tracking-normal text-[color:var(--exp-faint)]">
           n={count}
@@ -237,13 +237,13 @@ function PathCard({
       </p>
       <div className="mt-2 flex gap-4">
         <div>
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[color:var(--exp-faint)]">p50</p>
+          <p className="font-mono text-[0.68rem] text-[color:var(--exp-faint)]">p50</p>
           <p className="font-mono text-sm tabular-nums text-[color:var(--exp-fg)]">
             {count ? `${p50.toFixed(0)} ms` : "none"}
           </p>
         </div>
         <div>
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[color:var(--exp-faint)]">p99</p>
+          <p className="font-mono text-[0.68rem] text-[color:var(--exp-faint)]">p99</p>
           <p
             className={`font-mono text-sm tabular-nums ${
               accent ? "text-[color:var(--exp-accent-text)]" : "text-[color:var(--exp-fg)]"

@@ -70,7 +70,7 @@ export function FeatureFlagPanel({
       </div>
 
       <label className="mt-5 block">
-        <span className="exp-kicker !tracking-[0.16em]">
+        <span className="exp-kicker !">
           Exposure {c.exposurePct}%
         </span>
         <input
@@ -87,7 +87,7 @@ export function FeatureFlagPanel({
 
       <div className="mt-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="exp-kicker !tracking-[0.16em]">Stable assignment preview</p>
+          <p className="exp-kicker !">Stable assignment preview</p>
           <p className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
             {inCount}/{PREVIEW_USERS.length} in cohort
           </p>
@@ -117,7 +117,7 @@ export function FeatureFlagPanel({
 
       {snap.flagLog.length > 0 ? (
         <div className="mt-4 max-h-32 overflow-y-auto border-t border-[color:var(--exp-line)] pt-3">
-          <p className="exp-kicker !tracking-[0.16em]">Change log</p>
+          <p className="exp-kicker !">Change log</p>
           <ul className="mt-2 space-y-1.5 text-xs leading-snug text-[color:var(--exp-muted)]">
             {[...snap.flagLog].reverse().slice(0, 8).map((e, i) => (
               <li key={`${e.t}-${i}`}>

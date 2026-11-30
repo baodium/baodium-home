@@ -1,3 +1,4 @@
+import { Container } from "@/components/ui/Container";
 import { Link } from "@/components/ui/Link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { aboutCopy } from "../../../content/copy/about";
@@ -8,8 +9,8 @@ export function AboutPageView() {
   const cosmosPress = news.find((item) => item.id === "cosmos-book");
 
   return (
-    <div className="bg-bg px-[var(--gutter-mobile)] pb-[var(--space-24)] text-text md:px-[var(--gutter)]">
-      <div className="mx-auto max-w-[var(--content-max)] pt-[var(--space-8)]">
+    <div className="bg-bg pb-[var(--space-24)] text-text">
+      <Container className="pt-[var(--space-8)]">
         <PageHeader
           breadcrumbs={[{ label: "Home", href: "/" }, { label: aboutCopy.kicker }]}
           title={aboutCopy.h1}
@@ -78,7 +79,7 @@ export function AboutPageView() {
             </Link>
           </p>
         </section>
-      </div>
+      </Container>
     </div>
   );
 }

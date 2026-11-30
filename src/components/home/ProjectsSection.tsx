@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Container } from "@/components/ui/Container";
 import { Link } from "@/components/ui/Link";
 import { Tag } from "@/components/ui/Tag";
 import { homeCopy } from "../../../content/copy/home";
@@ -26,10 +27,8 @@ export function ProjectsSection() {
   );
 
   return (
-    <section
-      aria-labelledby="home-projects-heading"
-      className="mx-auto max-w-[var(--content-max)] px-[var(--gutter-mobile)] py-[var(--space-24)] md:px-[var(--gutter)]"
-    >
+    <section aria-labelledby="home-projects-heading" className="py-[var(--space-24)]">
+      <Container>
       <h2
         id="home-projects-heading"
         className="text-[length:var(--text-2xl)] font-semibold leading-[var(--leading-2xl)] text-text"
@@ -76,6 +75,7 @@ export function ProjectsSection() {
           );
         })}
       </ul>
+      </Container>
     </section>
   );
 }

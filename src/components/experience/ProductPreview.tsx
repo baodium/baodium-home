@@ -34,7 +34,7 @@ export function ProductPreview({
       <div className="exp-storefront mt-4">
         {view.pending ? (
           <div className="px-4 py-4">
-            <p className="font-mono text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[color:var(--exp-faint)]">
+            <p className="font-mono text-[0.72rem] font-semibold text-[color:var(--exp-faint)]">
               get_product_page has not returned
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[color:var(--exp-muted)]">{view.note}</p>
@@ -42,7 +42,7 @@ export function ProductPreview({
         ) : (
           <>
             <div className="border-b border-[color:var(--exp-line)] px-4 py-3">
-              <p className="font-mono text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[color:var(--exp-faint)]">
+              <p className="font-mono text-[0.72rem] font-semibold text-[color:var(--exp-faint)]">
                 {view.recs === "idle" ? "No response yet" : "Returned by build_response"}
               </p>
               {view.hasProduct ? (

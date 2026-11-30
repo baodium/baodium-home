@@ -25,7 +25,7 @@ export function AlsoStrip() {
                 >
                   <span className="font-serif italic">{link.label}</span>
                   {"note" in link && link.note ? (
-                    <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted">
+                    <span className="font-mono text-[0.62rem] text-muted">
                       {link.note}
                     </span>
                   ) : null}
@@ -53,7 +53,7 @@ export function AlsoStrip() {
                 >
                   <span>{link.label}</span>
                   {"note" in link && link.note ? (
-                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-muted">
+                    <span className="font-mono text-[0.68rem] text-muted">
                       {link.note}
                     </span>
                   ) : null}

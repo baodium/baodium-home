@@ -47,7 +47,7 @@ export function Book3D({
             className="absolute inset-y-0 left-0 flex origin-left items-center justify-center overflow-hidden bg-gradient-to-r from-[#d9d3c8] via-white to-[#e2dcd1]"
             style={{ width: D, transform: "rotateY(90deg)" }}
           >
-            <span className="-scale-x-100 whitespace-nowrap text-[10px] font-black tracking-[0.12em] text-black [writing-mode:vertical-rl]">
+            <span className="-scale-x-100 whitespace-nowrap text-[10px] font-black text-black [writing-mode:vertical-rl]">
               PRACTICAL <span className="text-[#ad4f36]">SYSTEM</span> DESIGN
               <span className="ml-4 font-semibold text-black/60">ADEWALE OBADIMU</span>
             </span>

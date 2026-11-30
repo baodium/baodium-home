@@ -45,7 +45,7 @@ export function ConnectionPoolGrid({
     <div className={`exp-panel ${wall ? "exp-panel-pressure" : ""}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-serif text-lg text-[color:var(--exp-fg)]">Connection pool</h3>
-        <p className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-[color:var(--exp-muted)]">
+        <p className="font-mono text-[0.65rem] text-[color:var(--exp-muted)]">
           <span className="tabular-nums text-[color:var(--exp-fg)]">
             {read.busy}/{read.poolSize}
           </span>{" "}
@@ -146,7 +146,7 @@ export function ConnectionPoolGrid({
         </svg>
 
         <div className="min-w-0 flex-1">
-          <p className="exp-kicker !tracking-[0.16em]">Waiters</p>
+          <p className="exp-kicker !">Waiters</p>
           {waiters.length === 0 ? (
             <p className="mt-2 text-sm text-[color:var(--exp-muted)]">Queue empty.</p>
           ) : (

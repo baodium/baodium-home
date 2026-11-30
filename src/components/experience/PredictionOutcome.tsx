@@ -30,7 +30,7 @@ export function PredictionOutcome({
           : "border-[color-mix(in_srgb,var(--exp-accent)_35%,transparent)] bg-[color-mix(in_srgb,var(--exp-accent)_8%,transparent)]"
       }`}
     >
-      <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[color:var(--exp-faint)]">
+      <p className="font-mono text-[0.6rem] text-[color:var(--exp-faint)]">
         Measured vs your prediction
       </p>
       <p className="mt-1.5 text-[color:var(--exp-fg)]">
