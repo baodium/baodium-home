@@ -10,9 +10,9 @@ const free = chapters.filter((c) => c.edition === "free");
 const full = chapters.filter((c) => c.edition === "full");
 
 const primaryBtn =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 text-[length:var(--text-base)] font-medium leading-[var(--leading-base)] text-on-accent transition-colors hover:bg-accent-hover focus-visible:shadow-[var(--focus)]";
+  "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] bg-accent px-5 text-[length:var(--text-base)] font-medium leading-[var(--leading-base)] text-on-accent transition-colors hover:bg-accent-hover focus-visible:shadow-[var(--focus)]";
 const secondaryBtn =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 text-[length:var(--text-base)] font-medium leading-[var(--leading-base)] text-text transition-colors hover:border-border-strong hover:bg-surface-2 focus-visible:shadow-[var(--focus)]";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-md)] border border-border bg-surface px-5 text-[length:var(--text-base)] font-medium leading-[var(--leading-base)] text-text transition-colors hover:border-border-strong hover:bg-surface-2 focus-visible:shadow-[var(--focus)]";
 
 function ChapterRow({
   chapter,
@@ -55,16 +55,21 @@ export function BookSection() {
       className="py-[var(--space-16)] md:py-[var(--space-24)]"
     >
       <Container>
-        <div className="grid gap-[var(--space-12)] lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-[var(--space-16)]">
-          <div className="mx-auto w-full max-w-[240px] lg:mx-0">
+        <div className="grid gap-[var(--space-12)] lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:gap-[var(--space-16)] lg:items-start">
+          <figure className="mx-auto w-full max-w-[28rem] lg:mx-0">
             <Image
-              src={book.coverAsset}
-              alt={`Cover of ${book.title} by ${book.author}`}
-              width={994}
-              height={1500}
-              className="h-auto w-full"
+              src={homeCopy.bookHeroGifSrc}
+              alt={homeCopy.bookHeroGifAlt}
+              width={homeCopy.bookHeroGifWidth}
+              height={homeCopy.bookHeroGifHeight}
+              unoptimized
+              className="h-auto w-full rounded-[var(--radius-lg)] border border-border"
+              sizes="(max-width: 1024px) 100vw, 28rem"
             />
-          </div>
+            <figcaption className="mt-[var(--space-3)] text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-text-2">
+              {homeCopy.bookHeroGifCaption}
+            </figcaption>
+          </figure>
           <div>
             <h2
               id="home-book-heading"

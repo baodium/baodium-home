@@ -11,8 +11,10 @@ async function shot(page: import("@playwright/test").Page, name: string) {
   await page.screenshot({ path: path.join(ART, name), fullPage: false });
 }
 
-test.describe("home hero (F1)", () => {
-  test("title, portrait, no animation, axe contrast", async ({ page }) => {
+test.describe("home hero", () => {
+  test("title, book cover, no portrait scroll band, axe contrast", async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     await expect(page).toHaveTitle(homeCopy.metadataTitle);
@@ -20,8 +22,13 @@ test.describe("home hero (F1)", () => {
       page.getByRole("heading", { level: 1, name: homeCopy.h1 }),
     ).toBeVisible();
     await expect(
-      page.getByRole("img", { name: homeCopy.portraitAlt, exact: true }),
+      page
+        .locator("section[aria-labelledby='home-hero-heading']")
+        .getByRole("img", { name: /Cover of Practical System Design/i }),
     ).toBeVisible();
+    await expect(
+      page.getByRole("img", { name: "Adewale Obadimu", exact: true }),
+    ).toHaveCount(0);
     await expect(
       page
         .locator("section[aria-labelledby='home-hero-heading']")
@@ -33,7 +40,9 @@ test.describe("home hero (F1)", () => {
         .getByRole("link", { name: homeCopy.secondaryCta, exact: true }),
     ).toBeVisible();
     await expect(page.locator("main canvas")).toHaveCount(0);
-    await expect(page.locator('img[alt*="Cover of Practical System Design"]')).toHaveCount(1);
+    await expect(
+      page.getByRole("img", { name: homeCopy.bookHeroGifAlt }),
+    ).toBeVisible();
 
     const results = await new AxeBuilder({ page })
       .include("section[aria-labelledby='home-hero-heading']")

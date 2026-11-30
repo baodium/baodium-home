@@ -11,20 +11,6 @@ export const homeCopy = {
   secondaryCta: "Try an incident",
   secondaryHref: "/labs/incidents/larder/checkout-errors",
 
-  portraitSrc: "/images/adewale-obadimu-portrait.jpg",
-  portraitAlt: "Adewale Obadimu",
-  portraitWidth: 1238,
-  portraitHeight: 1536,
-
-  credentialPhd: "PhD, UA Little Rock",
-  credentialPhdHref: "https://research.ualr.edu/etd/955/",
-  credentialCosmos: "COSMOS research award",
-  credentialCosmosHref:
-    "https://cosmos.ualr.edu/cosmographer-corner-from-cosmos-to-production-systems-dr-adewale-obadimus-journey/",
-  credentialScholarship: "Funds an annual scholarship at OAU",
-  credentialScholarshipHref:
-    "https://www.linkedin.com/feed/update/urn:li:activity:7500649518338756609",
-
   metadataTitle: "Adewale Obadimu · Site reliability engineer and author",
   metadataDescription:
     "Site reliability engineer and author of Practical System Design. Read the first seven chapters free and debug the book's incidents in browser labs.",
@@ -38,6 +24,13 @@ export const homeCopy = {
   bookAmazon: "Buy on Amazon",
   chapterFree: "Free",
   chapterFull: "Full edition",
+
+  bookHeroGifSrc: "/book/book-hero.gif",
+  bookHeroGifAlt:
+    "Adewale Obadimu introducing Practical System Design, beside a path from clients through a load balancer, API, cache, and database.",
+  bookHeroGifCaption: "Practical System Design, introduced by Adewale Obadimu.",
+  bookHeroGifWidth: 549,
+  bookHeroGifHeight: 305,
 
   labsHeading: "Labs",
   labsParagraph:
