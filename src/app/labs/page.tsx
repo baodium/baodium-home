@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Labs",
   description:
     "Practice production engineering on three working products: a pantry shop, a film streaming service, and a neighborhood network, each with logs, traces, code, and releases.",
-  alternates: { canonical: "https://labs.baodium.com/" },
+  alternates: { canonical: "https://baodium.com/labs" },
 };
 
 const MORE = [

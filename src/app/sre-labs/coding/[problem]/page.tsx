@@ -20,7 +20,7 @@ export async function generateMetadata({
     title: item ? `${item.title} · SRE coding` : "Exercise not found",
     description: item?.prompt,
     alternates: {
-      canonical: `https://labs.baodium.com/sre-labs/coding/${problem}`,
+      canonical: `https://baodium.com/sre-labs/coding/${problem}`,
     },
   };
 }

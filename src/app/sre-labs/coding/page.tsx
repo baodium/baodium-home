@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "SRE coding roadmap",
   description:
     "SRE functions in Go, TypeScript, or Python. The same checks run in the browser, and a stage moves only when the full suite passes.",
-  alternates: { canonical: "https://labs.baodium.com/sre-labs/coding" },
+  alternates: { canonical: "https://baodium.com/sre-labs/coding" },
 };
 export default function CodingPage() {
   return (
