@@ -16,7 +16,7 @@ test("the Labs hub leads with the three products", async ({ page }) => {
   for (const name of ["Larder", "Northlight", "Porch"]) {
     await expect(products.getByRole("heading", { level: 3, name })).toBeVisible();
   }
-  await products.getByRole("link", { name: "Open Porch" }).click();
+  await products.getByRole("heading", { level: 3, name: "Porch" }).click();
   await expect(page).toHaveURL(/\/labs\/incidents\/porch\/signin$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Some neighbors are sent back to sign-in");
 });

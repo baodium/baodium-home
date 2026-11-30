@@ -1,12 +1,16 @@
-import { site } from "@/data/site";
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { LabsShell } from "@/components/labs/LabsShell";
-import { ProductShowcase } from "@/components/labs/ProductShowcase";
+import { site } from "@/data/site";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
+import { LabsHeaderMedia } from "@/components/labs/labs-header-media";
+import { IncidentsCatalog } from "@/components/labs/incidents-catalog";
+import { ProductStrip } from "@/components/labs/product-strip";
+import { OtherFormats } from "@/components/labs/other-formats";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { labsCopy, labsFormatCards } from "../../../content/copy/labs";
-import "@/components/labs/labs-hub.css";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { labsCopy } from "../../../content/copy/labs";
+import { incidents } from "../../../content/registry";
 
 export const metadata: Metadata = {
   title: "Labs",
@@ -15,43 +19,41 @@ export const metadata: Metadata = {
 };
 
 export default function LabsPage() {
-  const more = labsFormatCards();
   return (
-    <LabsShell>
-      <section className="hub-hero">
-        <PageHeader
-          breadcrumbs={[{ label: "Home", href: "/" }, { label: "Labs" }]}
-          eyebrow={labsCopy.kicker}
-          title={labsCopy.h1}
-          description={labsCopy.paragraph}
-        />
-      </section>
+    <>
+      <Header />
+      <main
+        id="main"
+        className="site-main bg-bg text-text px-[var(--gutter-mobile)] pb-[var(--space-24)] md:px-[var(--gutter)]"
+      >
+        <div className="mx-auto max-w-[var(--content-max)] pt-[var(--space-8)]">
+          <PageHeader
+            breadcrumbs={[{ label: "Home", href: "/" }, { label: "Labs" }]}
+            eyebrow={labsCopy.kicker}
+            title={labsCopy.h1}
+            description={labsCopy.paragraph}
+            media={<LabsHeaderMedia />}
+          />
 
-      <section className="hub-section" aria-labelledby="products-title">
-        <h2 id="products-title" className="hub-section-title">
-          {labsCopy.productsTitle}
-        </h2>
-        <ProductShowcase />
-      </section>
+          <Suspense
+            fallback={
+              <div
+                className="mt-[var(--space-12)] flex flex-col gap-[var(--space-3)]"
+                aria-hidden="true"
+              >
+                <Skeleton className="h-8 w-48" />
+                <Skeleton className="h-64 w-full" />
+              </div>
+            }
+          >
+            <IncidentsCatalog incidents={incidents} />
+          </Suspense>
 
-      <section className="hub-section" aria-labelledby="more-title">
-        <h2 id="more-title" className="hub-section-title">
-          {labsCopy.moreTitle}
-        </h2>
-        <ul className="hub-more">
-          {more.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href}>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-                <span>
-                  {item.action} <ArrowRight size={14} aria-hidden="true" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </LabsShell>
+          <ProductStrip />
+          <OtherFormats />
+        </div>
+      </main>
+      <Footer />
+    </>
   );
 }
