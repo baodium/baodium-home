@@ -3,7 +3,6 @@
 import { useMemo } from "react";
 import { motion } from "motion/react";
 import { usePrefersReducedMotion } from "@/lib/motion-prefs";
-import { at } from "@/lib/strict";
 
 type Tone = "warm" | "tide" | "slate" | "moss";
 
@@ -71,16 +70,16 @@ export function AmbientField({
                 ? { opacity: 0.35 }
                 : { opacity: [0.15, 0.55, 0.2, 0.45, 0.15] }
             }
-            {...(reduce
-              ? {}
-              : {
-                  transition: {
+            transition={
+              reduce
+                ? undefined
+                : {
                     duration: 5.5 + (i % 5) * 0.7,
                     repeat: Infinity,
-                    ease: "easeInOut" as const,
+                    ease: "easeInOut",
                     delay: (i % 7) * 0.35,
-                  },
-                })}
+                  }
+            }
           />
         ))}
 
@@ -88,40 +87,45 @@ export function AmbientField({
           <motion.g
             key={`n-${i}`}
             initial={false}
-            {...(reduce
-              ? {}
-              : {
-                  animate: {
+            animate={
+              reduce
+                ? undefined
+                : {
                     x: [0, (i % 2 === 0 ? 1.2 : -1) * 1.4, 0.4, 0],
                     y: [0, (i % 3 === 0 ? -1 : 1) * 1.1, 0.6, 0],
-                  },
-                  transition: {
+                  }
+            }
+            transition={
+              reduce
+                ? undefined
+                : {
                     duration: node.dur,
                     repeat: Infinity,
-                    ease: "easeInOut" as const,
+                    ease: "easeInOut",
                     delay: node.delay,
-                  },
-                })}
+                  }
+            }
           >
             <motion.circle
               cx={node.x}
               cy={node.y}
               r={node.r}
               fill={colors.node}
-              {...(reduce
-                ? {}
-                : {
-                    animate: {
-                      opacity: [0.35, 1, 0.45, 0.9, 0.35],
-                      r: [node.r, node.r * 1.35, node.r],
-                    },
-                    transition: {
+              animate={
+                reduce
+                  ? undefined
+                  : { opacity: [0.35, 1, 0.45, 0.9, 0.35], r: [node.r, node.r * 1.35, node.r] }
+              }
+              transition={
+                reduce
+                  ? undefined
+                  : {
                       duration: 2.8 + (i % 4) * 0.55,
                       repeat: Infinity,
-                      ease: "easeInOut" as const,
+                      ease: "easeInOut",
                       delay: node.delay,
-                    },
-                  })}
+                    }
+              }
             />
           </motion.g>
         ))}
@@ -136,8 +140,8 @@ function seedNodes(count: number): Node[] {
     const t = (i + 1) / (count + 1);
     const spiral = i * 2.399963;
     out.push({
-      x: 8 + (((Math.cos(spiral) * 0.5 + 0.5) * 84 + t * 12) % 84),
-      y: 10 + (((Math.sin(spiral * 1.3) * 0.5 + 0.5) * 80 + (i % 5) * 7) % 80),
+      x: 8 + ((Math.cos(spiral) * 0.5 + 0.5) * 84 + t * 12) % 84,
+      y: 10 + ((Math.sin(spiral * 1.3) * 0.5 + 0.5) * 80 + (i % 5) * 7) % 80,
       r: 0.28 + (i % 4) * 0.08,
       delay: (i % 9) * 0.28,
       dur: 9 + (i % 6) * 1.4,
@@ -150,11 +154,9 @@ function linkNearby(nodes: Node[]): Array<[Node, Node]> {
   const links: Array<[Node, Node]> = [];
   for (let i = 0; i < nodes.length; i++) {
     for (let j = i + 1; j < nodes.length; j++) {
-      const a = at(nodes, i, "nodes");
-      const b = at(nodes, j, "nodes");
-      const dx = a.x - b.x;
-      const dy = a.y - b.y;
-      if (dx * dx + dy * dy < 280) links.push([a, b]);
+      const dx = nodes[i].x - nodes[j].x;
+      const dy = nodes[i].y - nodes[j].y;
+      if (dx * dx + dy * dy < 280) links.push([nodes[i], nodes[j]]);
     }
   }
   return links.slice(0, Math.min(links.length, 28));

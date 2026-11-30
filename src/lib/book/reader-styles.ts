@@ -1,5 +1,4 @@
 import { readStored, writeStored } from "@/lib/storage";
-import { compactDefined } from "@/lib/strict";
 export type ReaderTheme = "light" | "dark" | "paper";
 export type ReaderFontScale = "sm" | "md" | "lg";
 
@@ -14,15 +13,15 @@ export type ReaderPrefs = {
   /** 0–1 progress within lastSlug, for resume UI */
   progressBySlug?: Record<string, number>;
   feedbackDismissedAt?: number;
-  /** Coach mark for swipe /  from  to  chapter flips */
+  /** Coach mark for swipe / ←→ chapter flips */
   flipHintDismissedAt?: number;
   /** Desktop contents rail collapsed to chapter numbers. */
   tocCollapsed?: boolean;
 };
 
-/** Paper is the default reading surface (§4.5). Light/dark remain available in settings. */
+/** Light = white page (default). Paper stays optional cream. */
 export const defaultReaderPrefs: ReaderPrefs = {
-  theme: "paper",
+  theme: "light",
   fontScale: "md",
   measure: "comfortable",
   tocCollapsed: false,
@@ -43,31 +42,20 @@ export function loadReaderPrefs(): ReaderPrefs {
     const raw = readStored(READER_STORAGE_KEY);
     if (!raw) return defaultReaderPrefs;
     const parsed = JSON.parse(raw) as Partial<ReaderPrefs> & { theme?: string };
-    const aliased =
-      typeof parsed.theme === "string" ? THEME_ALIASES[parsed.theme] : undefined;
-    const theme = aliased ?? defaultReaderPrefs.theme;
-    const fontScale: ReaderFontScale =
-      parsed.fontScale === "sm" || parsed.fontScale === "md" || parsed.fontScale === "lg"
-        ? parsed.fontScale
-        : "md";
-    const measure =
-      parsed.measure === "narrow" ||
-      parsed.measure === "comfortable" ||
-      parsed.measure === "wide"
-        ? parsed.measure
-        : "comfortable";
-    return compactDefined({
+    const theme = typeof parsed.theme === "string" && Object.hasOwn(THEME_ALIASES, parsed.theme)
+      ? THEME_ALIASES[parsed.theme] : defaultReaderPrefs.theme;
+    return {
       ...defaultReaderPrefs,
       theme,
-      fontScale,
-      measure,
+      fontScale: ["sm", "md", "lg"].includes(parsed.fontScale ?? "") ? parsed.fontScale! : "md",
+      measure: ["narrow", "comfortable", "wide"].includes(parsed.measure ?? "") ? parsed.measure! : "comfortable",
       lastSlug: typeof parsed.lastSlug === "string" ? parsed.lastSlug : undefined,
       scrollTops: numericMap(parsed.scrollTops, Infinity),
       progressBySlug: numericMap(parsed.progressBySlug, 1),
       tocCollapsed: parsed.tocCollapsed === true,
       feedbackDismissedAt: finiteNumber(parsed.feedbackDismissedAt),
       flipHintDismissedAt: finiteNumber(parsed.flipHintDismissedAt),
-    });
+    };
   } catch {
     return defaultReaderPrefs;
   }

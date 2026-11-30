@@ -7,7 +7,6 @@ import {
   type Edge,
   type EdgeProps,
 } from "@xyflow/react";
-import { compactDefined } from "@/lib/strict";
 
 export type RequestFlow = "idle" | "live" | "strain" | "open" | "stopped";
 
@@ -169,26 +168,24 @@ export function requestEdge(spec: {
   id: string;
   source: string;
   target: string;
-  sourceHandle?: string | undefined;
-  targetHandle?: string | undefined;
+  sourceHandle?: string;
+  targetHandle?: string;
   label: string;
   flow: RequestFlow;
-  reduced?: boolean | undefined;
+  reduced?: boolean;
 }): RequestFlowEdge {
   return {
     id: spec.id,
     source: spec.source,
     target: spec.target,
+    sourceHandle: spec.sourceHandle,
+    targetHandle: spec.targetHandle,
     type: "request",
     animated: false,
-    ...compactDefined({
-      sourceHandle: spec.sourceHandle,
-      targetHandle: spec.targetHandle,
-    }),
-    data: compactDefined({
+    data: {
       label: spec.label,
       flow: spec.flow,
       reduced: spec.reduced,
-    }),
+    },
   };
 }

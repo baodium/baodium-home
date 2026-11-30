@@ -64,7 +64,7 @@ const STAGES: Record<string, Stage> = {
     concepts: [
       {
         name: "In flight",
-        body: "Work in flight has already left. A retry or a timeout policy has to say what happens to that work rather than only to the next caller.",
+        body: "Work in flight has already left. A retry or a timeout policy has to say what happens to that work, not only to the next caller.",
       },
       {
         name: "Limit",
@@ -111,7 +111,7 @@ function formatSteps(format: string) {
     "Read the signature and the two examples, and write down one input they do not show.",
     "State the return value in one sentence before you leave the empty starter.",
     "Choose Go, TypeScript, or Python. The checks are the same in each language, and progress is kept per language on this device.",
-    "Run the examples, then when those pass run the full suite. The exercise counts only when every check passes.",
+    "Run the examples. When those pass, run the full suite. The exercise counts only when every check passes.",
     "Open the reference after you pass, or when you are stuck, and write down one difference.",
   ];
 }

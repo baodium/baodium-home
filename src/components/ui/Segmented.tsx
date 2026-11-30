@@ -1,6 +1,5 @@
 "use client";
 
-import { Lock } from "lucide-react";
 import { motion } from "motion/react";
 import { usePrefersReducedMotion } from "@/lib/motion-prefs";
 import "@/components/learning/lesson-craft.css";
@@ -15,7 +14,6 @@ export type SegmentOption<T extends string> = {
 /**
  * Sliding-pill control. One spring, no wash.
  * layoutId must be unique on the page so pills do not cross controls.
- * Locked modes keep the mode name as the label and put instructions in the tooltip (F7).
  */
 export function Segmented<T extends string>({
   value,
@@ -44,31 +42,23 @@ export function Segmented<T extends string>({
     >
       {options.map((option) => {
         const active = value === option.id;
-        const locked = Boolean(option.disabled);
         return (
           <button
             key={option.id}
             type="button"
-            aria-disabled={locked ? "true" : undefined}
-            aria-label={locked ? `${option.label}, locked` : option.label}
+            disabled={option.disabled}
+            aria-label={option.label}
             aria-pressed={active}
             aria-describedby={option.title ? `${layoutId}-${option.id}-tip` : undefined}
-            title={option.title}
             onClick={() => {
-              if (locked) return;
+              if (option.disabled) return;
               onChange(option.id);
             }}
-            onKeyDown={(event) => {
-              if (!locked) return;
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-              }
-            }}
-            className={`seg-btn${locked ? " is-locked" : ""}`}
+            className="seg-btn"
           >
             {active ? (
               <motion.span
-                {...(reduce ? {} : { layoutId })}
+                layoutId={reduce ? undefined : layoutId}
                 className="seg-pill"
                 initial={false}
                 transition={
@@ -78,16 +68,7 @@ export function Segmented<T extends string>({
                 }
               />
             ) : null}
-            <span className={`seg-label ${active ? "is-active" : ""}`}>
-              {locked ? (
-                <Lock
-                  size={14}
-                  aria-hidden="true"
-                  className="seg-lock"
-                />
-              ) : null}
-              {option.label}
-            </span>
+            <span className={`seg-label ${active ? "is-active" : ""}`}>{option.label}</span>
             {option.title ? (
               <span className="hint-bubble" role="tooltip" id={`${layoutId}-${option.id}-tip`}>
                 {option.title}

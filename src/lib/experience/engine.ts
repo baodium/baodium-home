@@ -499,7 +499,7 @@ export function setControls(engine: Engine, patch: Partial<EngineControls>, log 
       kind: patch.featureEnabled ? "enable" : "disable",
       detail: patch.featureEnabled
         ? "Feature flag ON (deploy already live; exposure still controls who sees it)."
-        : "With the feature flag off, new requests skip recommendations after propagation. In-flight holds continue.",
+        : "Feature flag OFF. New requests skip recommendations after propagation. In-flight holds continue.",
     });
   }
   if (patch.featureDisabledForNew === true && !prev.featureDisabledForNew) {
@@ -543,8 +543,8 @@ export function setControls(engine: Engine, patch: Partial<EngineControls>, log 
       kind: "mitigation",
       detail:
         patch.acquireTimeoutSec === null
-          ? "Acquire timeout cleared, so waiters may block indefinitely."
-          : `Acquire timeout  to  ${(patch.acquireTimeoutSec * 1000).toFixed(0)}ms (maps to connectionTimeout).`,
+          ? "Acquire timeout cleared. Waiters may block indefinitely."
+          : `Acquire timeout → ${(patch.acquireTimeoutSec * 1000).toFixed(0)}ms (maps to connectionTimeout).`,
     });
   }
   if (patch.shedAtUtil !== undefined && patch.shedAtUtil !== prev.shedAtUtil) {
@@ -553,7 +553,7 @@ export function setControls(engine: Engine, patch: Partial<EngineControls>, log 
       kind: "mitigation",
       detail:
         patch.shedAtUtil === null
-          ? "Load shed cleared, so recommendations always attempt acquire when exposed."
+          ? "Load shed cleared. Recs always attempt acquire when exposed."
           : `Load shed at ≥${Math.round(patch.shedAtUtil * 100)}% pool util. skip recs lookup when saturated.`,
     });
   }
@@ -561,7 +561,7 @@ export function setControls(engine: Engine, patch: Partial<EngineControls>, log 
     engine.flagLog.push({
       t: engine.t,
       kind: "mitigation",
-      detail: `Cache hit rate  to  ${Math.round(patch.cacheHitRate * 100)}% (cache hits skip the pool, which shortens mean W).`,
+      detail: `Cache hit rate → ${Math.round(patch.cacheHitRate * 100)}% (cache hits skip the pool, which shortens mean W).`,
     });
   }
   if (engine.flagLog.length > 48) engine.flagLog.shift();

@@ -14,7 +14,7 @@ export type MitigationPatch = {
 export function MitigationControls({
   snap,
   onChange,
-  reducedMotion = false,
+  reducedMotion,
 }: {
   snap: EngineSnapshot;
   onChange: (patch: MitigationPatch) => void;
@@ -97,7 +97,7 @@ function MitigationRow({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="font-medium text-[color:var(--exp-fg)]">{title}</p>
         {active ? (
-          <span className="font-mono text-[0.6rem] text-[color:var(--exp-amber-text)]">
+          <span className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[color:var(--exp-amber-text)]">
             armed
           </span>
         ) : null}

@@ -119,8 +119,6 @@
 }
 .guided-related a {
   color: var(--lab-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
 }
 .guided-status {
   align-self: start;

@@ -483,7 +483,7 @@ function timeoutAttempt(state: CascadeState, rng: Rng, ev: Scheduled) {
       pump(state, rng, ev.t);
     } else {
       span.abandoned = true;
-      pushLog(state, ev.t, span, "timeout", "The caller timed out while provider work kept the slot.");
+      pushLog(state, ev.t, span, "timeout", "The caller timed out. Provider work kept the slot.");
     }
   } else {
     pushLog(state, ev.t, span, "timeout", "Provider attempt timed out.");
@@ -529,7 +529,7 @@ function clientDeadline(state: CascadeState, rng: Rng, ev: Scheduled) {
   journey.finishedAt = ev.t;
   const gateway = state.spans.find((span) => span.traceId === journey.traceId && span.service === "gateway");
   if (gateway) {
-    pushLog(state, ev.t, gateway, "timeout", "The client deadline passed and the gateway returned a timeout.");
+    pushLog(state, ev.t, gateway, "timeout", "The client deadline passed. The gateway returned a timeout.");
   }
   if (state.controls.cancelInFlight || state.controls.propagateDeadline) {
     cancelOpenProvider(state, rng, journey, ev.t);

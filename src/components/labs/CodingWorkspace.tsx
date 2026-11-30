@@ -3,13 +3,8 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import {
-  EXERCISE_MODE_LABEL,
-  codingFunctions,
-  type CodingFunction,
-  type CodingProblem,
-  type ExerciseMode,
-} from "@/lib/labs/coding";
+import type { CodingProblem } from "@/lib/labs/coding";
+import { codingSummaries } from "@/lib/labs/coding";
 import { codingLesson } from "@/lib/learning/coding-course";
 import {
   failureCoach,
@@ -29,7 +24,6 @@ import {
   codingServerSnapshot,
   languageServerSnapshot,
 } from "@/lib/labs/coding-progress";
-import { useRouter } from "next/navigation";
 import {
   languageEntrypoint,
   languageLabel,
@@ -47,25 +41,17 @@ const Editor = dynamic(
   () => import("./PythonEditor").then((module) => module.PythonEditor),
   {
     ssr: false,
-    loading: () => <p className="coding-loading">Loading editor</p>,
+    loading: () => <p className="coding-loading">Loading editor…</p>,
   },
 );
 export function CodingWorkspace({
   problem,
   next,
-  codingFunction,
-  mode = "write",
 }: {
   problem: CodingProblem;
   next?: { id: string; title: string };
-  codingFunction?: CodingFunction;
-  mode?: ExerciseMode;
 }) {
-  const router = useRouter();
   const reduce = useReducedMotion();
-  const fn =
-    codingFunction ??
-    codingFunctions().find((item) => item.entrypoint === problem.entrypoint);
   const [edited, setEdited] = useState<{
     language: PracticeLanguage;
     value: string;
@@ -172,15 +158,6 @@ export function CodingWorkspace({
     url.searchParams.set("lang", nextLanguage);
     window.history.replaceState(null, "", url);
   }
-  function chooseMode(nextMode: ExerciseMode) {
-    if (!fn || nextMode === mode || !fn.variants[nextMode]) return;
-    activeRun.current?.cancel();
-    const url = new URL(window.location.href);
-    url.pathname = `/labs/exercises/${fn.entrypoint}`;
-    url.searchParams.set("mode", nextMode);
-    url.searchParams.set("lang", language);
-    router.push(`${url.pathname}${url.search}`);
-  }
   async function run(all: boolean) {
     const token = ++generation.current;
     setPhase("loading");
@@ -220,7 +197,6 @@ export function CodingWorkspace({
         value.results.length,
         all,
         language,
-        problem.entrypoint,
       );
     } catch (cause) {
       if (token === generation.current)
@@ -264,14 +240,11 @@ export function CodingWorkspace({
         : "Python solution editor";
   const extension =
     language === "go" ? "go" : language === "typescript" ? "ts" : "py";
-  const stageProblems = codingFunctions().filter(
+  const stageProblems = codingSummaries().filter(
     (item) => item.category === problem.category,
   );
-  const stagePassed = stageProblems.filter((item) =>
-    Object.values(item.variants).some(
-      (variant) =>
-        progress[progressKey(variant.id, language)]?.status === "passed",
-    ),
+  const stagePassed = stageProblems.filter(
+    (item) => progress[progressKey(item.id, language)]?.status === "passed",
   ).length;
   const firstMiss = result?.results.find((test) => !test.passed);
   const story =
@@ -290,8 +263,8 @@ export function CodingWorkspace({
   return (
     <div className="coding-ide" data-layout={layout}>
       <div className="coding-ide-chrome" role="toolbar" aria-label="Workspace layout">
-        <Link href="/labs/exercises" className="coding-ide-back">
-           from  All exercises
+        <Link href="/sre-labs/coding" className="coding-ide-back">
+          ← All exercises
         </Link>
         <div>
           <button
@@ -426,29 +399,6 @@ export function CodingWorkspace({
         {problem.origin ? <p className="coding-note">{problem.origin}.</p> : null}
       </section>
       <section className="coding-console coding-code" aria-label="Code editor">
-        {fn && fn.modes.length > 0 ? (
-          <div className="coding-languages" role="group" aria-label="Exercise mode">
-            {(["write", "complete", "debug"] as const).map((item) => {
-              const available = Boolean(fn.variants[item]);
-              return (
-                <button
-                  key={item}
-                  type="button"
-                  aria-pressed={mode === item}
-                  disabled={!available}
-                  title={
-                    available
-                      ? EXERCISE_MODE_LABEL[item]
-                      : `${EXERCISE_MODE_LABEL[item]} is not available for this function`
-                  }
-                  onClick={() => chooseMode(item)}
-                >
-                  {EXERCISE_MODE_LABEL[item]}
-                </button>
-              );
-            })}
-          </div>
-        ) : null}
         <div
           className="coding-languages"
           role="group"
@@ -676,7 +626,7 @@ export function CodingWorkspace({
         </p>
         {next ? (
           <p className="lesson-next">
-            <Link href={`/labs/exercises/${next.id}?lang=${language}`}>
+            <Link href={`/sre-labs/coding/${next.id}?lang=${language}`}>
               Next: {craft.next.label}
             </Link>
           </p>

@@ -686,7 +686,7 @@
   color: var(--ld-muted);
   font-size: 12px;
 }
-@container product (max-width: 520px) {
+@container product (max-width: 620px) {
   .ld-cart-grid,
   .ld-checkout,
   .ld-product {

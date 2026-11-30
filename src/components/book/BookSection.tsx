@@ -98,7 +98,7 @@ export function BookSection() {
                 <span className="sr-only">{book.title}</span>
                 <motion.span
                   aria-hidden="true"
-                  className="block text-[clamp(3.1rem,7.2vw,7.25rem)] font-bold leading-[0.86] tracking-[-0.045em]"
+                  className="block text-[clamp(3.1rem,7.2vw,7.25rem)] font-bold uppercase leading-[0.86] tracking-[-0.045em]"
                   initial="hidden"
                   whileInView="shown"
                   viewport={{ once: true, margin: "0px 0px 18% 0px" }}

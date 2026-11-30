@@ -1,4 +1,4 @@
-/** Tail Latency. Chapter 2: acquire p95 moves, the query stays near 70 ms. No hedges. */
+/** Tail Latency. Chapter 2: acquire p95 changes under load; query time stays near 70 ms. No hedges. */
 
 export type TailControls = {
   /** Lookups per second offered to the 40-connection pool. */
@@ -130,7 +130,7 @@ export function tickTail(
     chapterHref: "/system-design/chapter-2",
     chapterLabel: "Ch.2 · Requests, latency, throughput",
     takeaway:
-      "The pass bar measures acquire time. The query stays near its baseline, and 400 lookups a second is the last stage the table marks as passing.",
+      "The pass bar measures acquire time. Query time stays near its baseline, and 400 lookups a second is the last stage the table marks as passing.",
     debrief: `Query ${QUERY_MS} ms. Acquire p95 ${p95.toFixed(0)} ms. Lookups ${rate.toFixed(0)}/s.`,
     before: "At 400 lookups a second, acquire p95 is about 8 ms. At 560 lookups a second it is about 80 ms.",
     after: won

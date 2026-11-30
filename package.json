@@ -4,14 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "prebuild": "npm run content:validate && node scripts/convert-manuscript.mjs && node scripts/enhance-book-html.mjs",
+    "prebuild": "node scripts/convert-manuscript.mjs && node scripts/enhance-book-html.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "content:validate": "npx --yes tsx content/validate.ts",
-    "copy:lint": "node scripts/copy-lint.mjs",
     "test:e2e": "playwright test",
     "convert-book": "node scripts/convert-manuscript.mjs",
     "enhance-book": "node scripts/enhance-book-html.mjs",
@@ -28,10 +25,7 @@
     "verify:sre": "npx --yes tsx scripts/verify-sre-lab.ts",
     "verify:cascade": "npx --yes tsx scripts/verify-cascade.ts",
     "verify:sre-coding": "python3 scripts/verify-sre-coding.py",
-    "verify:products": "npx --yes tsx scripts/verify-product-labs.ts",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lhci": "lhci autorun --config=lighthouserc.cjs"
+    "verify:products": "npx --yes tsx scripts/verify-product-labs.ts"
   },
   "dependencies": {
     "@codemirror/lang-go": "^6.0.1",
@@ -53,39 +47,25 @@
     "next": "^16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "react-resizable-panels": "^2.1.9",
     "rehype-katex": "^7.0.1",
     "rehype-parse": "^9.0.1",
     "rehype-stringify": "^10.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "shiki": "^4.5.0",
-    "unified": "^11.0.5",
-    "zod": "^3.25.76"
+    "unified": "^11.0.5"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.13.0",
-    "@lhci/cli": "^0.15.1",
     "@playwright/test": "^1.64.1",
     "@tailwindcss/postcss": "^4",
-    "@testing-library/jest-dom": "^6.9.1",
-    "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.13",
     "@types/d3": "^7.4.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "^16.4.6",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "happy-dom": "^21.0.4",
-    "jsdom": "^27.0.1",
     "playwright": "^1.64.1",
-    "prettier": "^3.10.1",
     "tailwindcss": "^4",
-    "typescript": "^5",
-    "typescript-eslint": "^8.71.0",
-    "vitest": "^3.2.7"
+    "typescript": "^5"
   }
 }

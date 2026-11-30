@@ -1,83 +1,169 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/site/Footer";
-import { Header } from "@/components/site/Header";
-import { Container } from "@/components/ui/Container";
-import { Link } from "@/components/ui/Link";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { newsCopy } from "../../../content/copy/news";
-import { news } from "../../../content/registry";
+import { Footer } from "@/components/Footer";
+import { Navigation } from "@/components/Navigation";
+import { newsStories, type NewsStory } from "@/data/news";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: newsCopy.h1,
-  description: newsCopy.metadataDescription,
+  title: "News",
+  description:
+    "Featured news.",
   alternates: { canonical: `${site.url}/news` },
   openGraph: {
-    title: `${newsCopy.h1} · Baodium`,
-    description: newsCopy.metadataDescription,
+    title: "News · Baodium",
+    description:
+      "Featured news.",
     url: `${site.url}/news`,
   },
 };
 
-function groupByYear(items: typeof news) {
-  const map = new Map<number, typeof news>();
-  for (const item of items) {
-    const list = map.get(item.year) ?? [];
-    list.push(item);
-    map.set(item.year, list);
-  }
-  return [...map.entries()].sort((a, b) => b[0] - a[0]);
-}
-
 export default function NewsPage() {
-  const byYear = groupByYear(news);
-
+  const [lead, scholarship, ...rest] = newsStories;
   return (
     <>
-      <Header />
-      <main
-        id="main"
-        className="site-main min-h-[100dvh] bg-bg pb-[var(--space-24)] text-text"
-      >
-        <Container className="pt-[var(--space-8)]">
-          <PageHeader
-            breadcrumbs={[{ label: "Home", href: "/" }, { label: newsCopy.h1 }]}
-            title={newsCopy.h1}
-          />
+      <Navigation />
+      <main id="main" className="min-h-[100dvh] bg-[#f6f8f7] px-6 pb-28 pt-28 text-[#18201c] md:px-10 md:pt-32">
+        <div className="mx-auto max-w-5xl">
+          <p className="text-base font-medium text-[#8d3d2c]">News</p>
+          <h1 className="mt-5 max-w-[18em] font-[family-name:var(--font-lab-serif)] text-[clamp(2.6rem,5vw,4.15rem)] font-medium leading-[1.15] tracking-[-0.02em]">
+            Featured news
+          </h1>
 
-          <div className="mt-[var(--space-16)] space-y-[var(--space-16)]">
-            {byYear.map(([year, items]) => (
-              <section key={year} aria-labelledby={`news-year-${year}`}>
-                <h2
-                  id={`news-year-${year}`}
-                  className="font-mono text-[length:var(--text-sm)] font-medium leading-[var(--leading-sm)] tabular-nums text-text-3"
-                >
-                  {year}
-                </h2>
-                <ul className="mt-[var(--space-6)] divide-y divide-border border-y border-border">
-                  {items.map((story) => (
-                    <li key={story.id} className="py-[var(--space-8)]">
-                      <p className="flex flex-wrap items-baseline gap-x-[var(--space-3)] gap-y-[var(--space-1)] text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-text-2">
-                        <time dateTime={story.date}>{story.dateLabel}</time>
-                        <span>{story.source}</span>
-                      </p>
-                      <h3 className="mt-[var(--space-3)] text-[length:var(--text-xl)] font-semibold leading-[var(--leading-xl)] text-text">
-                        <Link href={story.href} external className="no-underline hover:underline">
-                          {story.title}
-                        </Link>
-                      </h3>
-                      <p className="mt-[var(--space-3)] max-w-[40rem] text-[length:var(--text-base)] leading-[var(--leading-base)] text-text-2">
-                        {story.blurb}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+          <Featured story={lead} banner />
+          <Featured story={scholarship} reverse />
+
+          <ul className="mt-8 border-t border-[#e6ddd2]">
+            {rest.map((story) => (
+              <li key={story.id} className="border-b border-[#e6ddd2] py-12 md:py-16">
+                <StoryCard story={story} />
+              </li>
             ))}
-          </div>
-        </Container>
+          </ul>
+        </div>
       </main>
       <Footer />
     </>
+  );
+}
+
+function Featured({
+  story,
+  reverse = false,
+  banner = false,
+}: {
+  story: NewsStory;
+  reverse?: boolean;
+  banner?: boolean;
+}) {
+  return (
+    <article className="mt-20 border-t border-[#e6ddd2] py-14 md:py-20">
+      <div className={banner ? "grid gap-8" : `grid items-center gap-8 md:grid-cols-2 md:gap-12 ${reverse ? "md:[&>a]:order-2" : ""}`}>
+        <StoryFigure story={story} banner={banner} />
+        <div className={banner ? "max-w-2xl" : ""}>
+          <StoryMeta story={story} />
+          <h2 className="mt-4 font-[family-name:var(--font-lab-serif)] text-[clamp(2rem,3vw,2.7rem)] font-medium leading-[1.2] tracking-[-0.02em]">
+            <a href={story.href} target="_blank" rel="noopener noreferrer" className="hover:text-[#8d3d2c]">
+              {story.title}
+            </a>
+          </h2>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#3d322c]">{story.blurb}</p>
+          <StoryLinks story={story} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function StoryCard({ story }: { story: NewsStory }) {
+  return (
+    <article className="group grid items-start gap-8 md:grid-cols-[minmax(12rem,18rem)_minmax(0,1fr)] md:gap-14">
+      <StoryFigure story={story} />
+      <div>
+        <StoryMeta story={story} />
+        <h2 className="mt-4 max-w-3xl font-[family-name:var(--font-lab-serif)] text-[clamp(1.85rem,2.4vw,2.35rem)] font-medium leading-[1.2] tracking-[-0.02em]">
+          <a href={story.href} target="_blank" rel="noopener noreferrer" className="transition-colors group-hover:text-[#8d3d2c]">
+            {story.title}
+          </a>
+        </h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#5c514a]">{story.blurb}</p>
+        <StoryLinks story={story} />
+      </div>
+    </article>
+  );
+}
+
+function StoryMeta({ story }: { story: NewsStory }) {
+  return (
+    <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-base">
+      <span className="font-medium text-[#8d3d2c]">{story.kind}</span>
+      <time dateTime={story.date} className="text-[#5c514a]">
+        {story.dateLabel}
+      </time>
+      <span className="text-[#5c514a]">{story.source}</span>
+    </p>
+  );
+}
+
+function StoryFigure({ story, banner = false }: { story: NewsStory; banner?: boolean }) {
+  const frame = banner
+    ? ""
+    : "aspect-[4/3]";
+  if (!story.image) {
+    return (
+      <div className={`flex ${frame} items-center bg-[#f4efe8] p-8`}>
+        <p className="font-[family-name:var(--font-lab-serif)] text-4xl font-medium tracking-[-0.03em] text-[#8d3d2c]">
+          PhD
+          <span className="mt-2 block text-lg font-normal text-[#5c514a]">UA Little Rock, 2020</span>
+        </p>
+      </div>
+    );
+  }
+  return (
+    <a
+      href={story.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`group block bg-[#f4efe8] ${banner || story.fit === "contain" ? "" : `overflow-hidden ${frame}`}`}
+    >
+      <img
+        src={story.image}
+        alt={story.imageAlt}
+        className={`w-full ${
+          banner || story.fit === "contain"
+            ? "h-auto object-contain"
+            : "h-full object-cover object-top"
+        }`}
+      />
+    </a>
+  );
+}
+
+function StoryLinks({ story }: { story: NewsStory }) {
+  return (
+    <div className="mt-5">
+      <a
+        href={story.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 text-base font-semibold text-[#8d3d2c] transition-transform duration-200 hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:hover:translate-x-0"
+      >
+        {story.linkLabel}
+        <span aria-hidden="true">→</span>
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+      {story.also?.length ? (
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-base text-[#5c514a]">
+          {story.also.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} target="_blank" rel="noopener noreferrer" className="underline decoration-[#e6ddd2] underline-offset-4 hover:text-[#241c18]">
+                {link.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <p className="mt-3 text-sm leading-relaxed text-[#6f625a]">{story.credit}</p>
+    </div>
   );
 }

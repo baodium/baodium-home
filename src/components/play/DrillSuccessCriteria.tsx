@@ -19,7 +19,7 @@ export function DrillSuccessCriteria({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="drill-section-title">Resolution</h2>
-        <p className="font-mono text-[0.62rem] text-[color:var(--drill-faint)]">
+        <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[color:var(--drill-faint)]">
           Measured over {windowSec} s
         </p>
       </div>
@@ -53,7 +53,7 @@ export function DrillSuccessCriteria({
                     {item.value}
                   </span>
                   <span
-                    className={`font-mono text-[0.72rem] ${markColor}`}
+                    className={`font-mono text-[0.72rem] uppercase tracking-[0.08em] ${markColor}`}
                   >
                     {mark}
                   </span>

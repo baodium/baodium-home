@@ -44,7 +44,7 @@ export function DrillTransport({
           onClick={onStep}
           aria-label="Advance one simulation step"
         >
-          Step  to 
+          Step →
         </button>
         <button
           type="button"

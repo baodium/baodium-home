@@ -130,11 +130,11 @@ export function Chapter3Experience() {
             beats={[
               {
                 title: "The client stopped waiting",
-                body: "The provider may still settle the charge after the client timeout returns.",
+                body: "The provider may still settle the charge. The timeout is not the provider’s outcome.",
               },
               {
                 title: "The retry went out with a new operation id",
-                body: "That settlement is a second charge while the first timeout stays unresolved.",
+                body: "That settlement is a second charge. The first timeout stays unresolved.",
               },
               {
                 title: "The receipt belongs with the charge",
@@ -168,15 +168,15 @@ export function Chapter3Experience() {
                 disabled: !openModes && mode === "guided",
                 title: openModes
                   ? "In Practice, the controls stay open after you have seen the incident once."
-                  : "Finish Guided mode before Practice opens.",
+                  : "Choose the identity on the retry first.",
               },
               {
                 id: "challenge",
                 label: "Challenge",
                 disabled: !openModes && mode === "guided",
                 title: openModes
-                  ? "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers."
-                  : "Finish Practice before Challenge opens.",
+                  ? "Challenge starts mid-incident. The prompt does not name the fix. A pass comes from the numbers."
+                  : "Choose the identity on the retry first.",
               },
             ]}
           />
@@ -247,7 +247,7 @@ export function Chapter3Experience() {
             {mode === "guided" ? (
               <section className="exp-panel" aria-label={step.title}>
                 <p className="text-[1.05rem] font-semibold text-[color:var(--exp-fg)]">
-                  Step {stepIndex + 1} of {chapter3Steps.length}: {step.title}
+                  Step {stepIndex + 1} of {chapter3Steps.length}
                 </p>
                 <h2 className="lesson-rail-title">{step.title}</h2>
                 <p className="mt-2 text-[1.02rem] leading-relaxed text-[color:var(--exp-fg)]">{step.body}</p>
@@ -335,8 +335,8 @@ export function Chapter3Experience() {
                   {read.challengePassed
                     ? `Passed. Clean streak ${read.cleanStreak}.`
                     : read.challengeFailed
-                      ? `Time ran out with clean streak ${read.cleanStreak} of ${read.window}.`
-                      : `${(read.remainingMs / 1000).toFixed(1)} seconds left with clean streak ${read.cleanStreak} of ${read.window}.`}
+                      ? `Time ran out. Clean streak ${read.cleanStreak} of ${read.window}.`
+                      : `${(read.remainingMs / 1000).toFixed(1)} seconds left. Clean streak ${read.cleanStreak} of ${read.window}.`}
                 </p>
               </section>
             ) : (
@@ -362,13 +362,13 @@ export function Chapter3Experience() {
             body: "",
           },
           {
-            title: "Name the retry that created the second charge and what differed in its operation id.",
+            title: "Which retry created the second charge, and what was different about its operation id?",
             body: "",
           },
         ]}
       />
       <p className="lesson-next">
-        <Link href="/sre-labs/instrument">Find the slow call in a playback trace</Link>
+        <Link href="/sre-labs/instrument">Which call made playback slow</Link>
       </p>
     </div>
   );
@@ -393,7 +393,7 @@ function Ledger({ read }: { read: IdempotencyReadout }) {
       </p>
       <table className="mt-4 w-full min-w-[36rem] text-left text-sm">
         <caption className="sr-only">Recent checkouts from this run</caption>
-        <thead className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
+        <thead className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[color:var(--exp-faint)]">
           <tr>
             <th className="py-2 pr-3 font-normal">Checkout</th>
             <th className="py-2 pr-3 font-normal">Operation</th>

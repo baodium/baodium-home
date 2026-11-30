@@ -26,7 +26,7 @@ export function RequestTimeline({ engine }: { engine: ChapterSimEngine }) {
   }
   let cursor = 0;
   const caption = !maya
-    ? "Maya is browsing, and her page view starts in a moment."
+    ? "Maya is browsing. Her page view starts in a moment."
     : maya.state === "done"
       ? maya.outcome === "ok"
         ? `Maya's page took ${Math.round(maya.total * 1000)} ms: ${Math.round(maya.wait * 1000)} ms waiting for a connection, ${Math.round(maya.sql * 1000)} ms running SQL.`

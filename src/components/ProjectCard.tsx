@@ -103,7 +103,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <span aria-hidden="true" className="relative mt-auto block px-5 [perspective:1600px] md:px-7">
           <motion.span style={{ rotateX: frameTilt }} className="relative block origin-[50%_100%]">
             <span className="block overflow-hidden rounded-t-xl border border-b-0 border-ink/10 bg-white shadow-[0_-16px_40px_-28px_rgba(26,35,48,0.28)]">
-              <span className="flex items-center justify-between gap-4 border-b border-ink/8 px-4 py-2.5 font-mono text-xs text-muted">
+              <span className="flex items-center justify-between gap-4 border-b border-ink/8 px-4 py-2.5 font-mono text-xs tracking-[0.04em] text-muted">
                 <span className="flex min-w-0 items-center gap-2.5">
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#3d7a8c]" />
                   <span className="truncate">{host}</span>

@@ -53,8 +53,6 @@ export abstract class LabRuntime {
   protected rng: Rng;
   private listeners = new Set<() => void>();
   private timer?: ReturnType<typeof setInterval>;
-  private clockWorker?: Worker;
-  private onClockMessage?: (event: MessageEvent<{ type: string; dt?: number }>) => void;
   private tickAt = 0;
 
   constructor(
@@ -74,48 +72,20 @@ export abstract class LabRuntime {
   }
 
   start() {
-    if (this.timer || this.clockWorker) return;
+    if (this.timer) return;
     this.tickAt = performance.now();
-    const onTick = (dt: number) => {
-      if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
-      this.advance(dt);
-    };
-
-    // Continuous clock runs in a Web Worker (audit §7 / Phase 6 item 9). Fallback: main-thread interval.
-    if (typeof Worker !== "undefined") {
-      try {
-        const worker = new Worker("/workers/lab-sim-clock.js");
-        this.onClockMessage = (event) => {
-          if (event.data?.type !== "tick" || typeof event.data.dt !== "number") return;
-          onTick(event.data.dt);
-        };
-        worker.addEventListener("message", this.onClockMessage);
-        worker.postMessage("start");
-        this.clockWorker = worker;
-        return;
-      } catch {
-        // Worker unavailable (SSR tests, restricted CSP) — fall through.
-      }
-    }
-
     this.timer = setInterval(() => {
       const at = performance.now();
       const dt = Math.min(1000, at - this.tickAt);
       this.tickAt = at;
-      onTick(dt);
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+      this.advance(dt);
     }, 250);
   }
 
   stop() {
     if (this.timer) clearInterval(this.timer);
-    delete this.timer;
-    if (this.clockWorker) {
-      if (this.onClockMessage) this.clockWorker.removeEventListener("message", this.onClockMessage);
-      this.clockWorker.postMessage("stop");
-      this.clockWorker.terminate();
-      delete this.clockWorker;
-      delete this.onClockMessage;
-    }
+    this.timer = undefined;
   }
 
   advance(dt: number) {

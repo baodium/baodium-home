@@ -1,4 +1,3 @@
-import { at as atIndex, compactDefined, defined } from "../strict";
 import { compileModule } from "./code";
 import { CLEAN_WINDOW_S, LabRuntime, hex, lognormal, seeded, type Rng } from "./runtime";
 import { quantile, type Span, type Trace } from "./telemetry";
@@ -103,9 +102,7 @@ export function matchRule(rules: CacheRule[], path: string) {
 }
 
 export function cacheKey(rules: CacheRule[], url: string): { rule: number; key: string | null } {
-  const parts = url.split("?");
-  const path = defined(parts[0], "cache path");
-  const query = parts[1] ?? "";
+  const [path, query = ""] = url.split("?");
   const rule = matchRule(rules, path);
   const mode = rules[rule]?.key ?? "bypass";
   if (mode === "bypass") return { rule, key: null };
@@ -116,9 +113,7 @@ export function cacheKey(rules: CacheRule[], url: string): { rule: number; key: 
 }
 
 export function liveSharing(rules: CacheRule[]) {
-  const keys = SAMPLE_LIVE_URLS.map((url) => cacheKey(rules, url));
-  const a = atIndex(keys, 0, "live url key");
-  const b = atIndex(keys, 1, "live url key");
+  const [a, b] = SAMPLE_LIVE_URLS.map((url) => cacheKey(rules, url));
   if (a.key === null) return "bypass" as const;
   return a.key === b.key ? ("shared" as const) : ("per-viewer" as const);
 }
@@ -180,16 +175,16 @@ export class PlaybackSession {
   }
 
   renditionAt(position = this.position) {
-    return this.renditions[Math.floor(position / SEGMENT_S)] ?? this.renditions[this.renditions.length - 1] ?? atIndex(LADDER, 0);
+    return this.renditions[Math.floor(position / SEGMENT_S)] ?? this.renditions[this.renditions.length - 1] ?? LADDER[0];
   }
 
   private choose() {
     const measured = this.unit === "bps" ? this.estimateBps : this.estimateBps / 1000;
     try {
       const pick = this.abr(LADDER, measured, this.buffer);
-      return LADDER.find((rendition) => rendition.id === pick?.id) ?? atIndex(LADDER, 0);
+      return LADDER.find((rendition) => rendition.id === pick?.id) ?? LADDER[0];
     } catch {
-      return atIndex(LADDER, 0);
+      return LADDER[0];
     }
   }
 
@@ -202,7 +197,7 @@ export class PlaybackSession {
       const ttfb = fetched ? fetched.ttfb : model.ttfb(this.rng);
       const bps = Math.min(this.throughputBps() * (0.9 + this.rng() * 0.2), model.capBps ?? Infinity);
       const total = fetched?.failed ? ttfb : ttfb + ((rendition.kbps * 1000 * SEGMENT_S) / bps) * 1000;
-      this.downloading = compactDefined({ index: this.nextIndex, rendition, total, elapsed: 0, ttfb, edge: id, failed: fetched?.failed, cache: fetched?.cache });
+      this.downloading = { index: this.nextIndex, rendition, total, elapsed: 0, ttfb, edge: id, failed: fetched?.failed, cache: fetched?.cache };
     }
     let stalledDuring = false;
     if (!this.started) {
@@ -227,11 +222,11 @@ export class PlaybackSession {
       this.downloading.elapsed += ms;
       if (this.downloading.elapsed >= this.downloading.total) {
         const done = this.downloading;
-        delete this.downloading;
+        this.downloading = undefined;
         if (done.failed) {
           this.failures += 1;
           if (!this.started && this.failures >= 2) this.error = "NL-503";
-          const event = compactDefined({ index: done.index, rendition: done.rendition, ms: Math.round(done.total), ttfb: Math.round(done.ttfb), edge: done.edge, stalledDuring, cache: done.cache, failed: true });
+          const event = { index: done.index, rendition: done.rendition, ms: Math.round(done.total), ttfb: Math.round(done.ttfb), edge: done.edge, stalledDuring, cache: done.cache, failed: true };
           this.segments.push(event);
           this.onSegment?.(event);
           return;
@@ -242,7 +237,7 @@ export class PlaybackSession {
         this.nextIndex += 1;
         const sample = (done.rendition.kbps * 1000 * SEGMENT_S) / (done.total / 1000);
         this.estimateBps = this.estimateBps ? this.estimateBps * 0.6 + sample * 0.4 : sample;
-        const event = compactDefined({ index: done.index, rendition: done.rendition, ms: Math.round(done.total), ttfb: Math.round(done.ttfb), edge: done.edge, stalledDuring, cache: done.cache });
+        const event = { index: done.index, rendition: done.rendition, ms: Math.round(done.total), ttfb: Math.round(done.ttfb), edge: done.edge, stalledDuring, cache: done.cache };
         this.segments.push(event);
         this.onSegment?.(event);
         if (!this.started && this.buffer >= SEGMENT_S) this.started = true;
@@ -504,7 +499,7 @@ export class NorthlightRuntime extends LabRuntime {
       this.rulesAt = at(10, 30);
       this.cutover = 0;
       this.degradedAt = Infinity;
-      delete this.code;
+      this.code = undefined;
       const warm = seeded(911);
       for (const title of TITLES) {
         this.cache.set(`/vod/${title.id}/master.m3u8`, Infinity);
@@ -520,22 +515,22 @@ export class NorthlightRuntime extends LabRuntime {
       if (frankfurt) this.addRelease({ service: "cdn-config", version: "r88", t: at(8, 5), author: "cdn-team", note: "Add ord-2 to Chicago at 50 percent", state: "live" });
       this.cutover = 0;
       this.degradedAt = frankfurt ? at(10, 32) : Infinity;
-      delete this.code;
+      this.code = undefined;
     }
     this.playerVersion = this.live("web-player")?.version ?? "3.8.0";
   }
 
-  protected override codeService() {
+  protected codeService() {
     return "web-player";
   }
 
-  protected override install(mod: unknown) {
+  protected install(mod: unknown) {
     this.abr = mod as Abr;
     this.playerVersion = this.live("web-player")?.version ?? this.playerVersion;
     this.changeAt = this.now;
   }
 
-  protected override onReleaseChange(release: Release) {
+  protected onReleaseChange(release: Release) {
     if (this.incident.id !== "cache-key") return;
     if (release.service === "cdn-config") this.rules = this.rulesByRelease.get(release.id) ?? this.rules;
     if (release.service === "web-player") this.playerVersion = release.version;
@@ -555,7 +550,7 @@ export class NorthlightRuntime extends LabRuntime {
   }
 
   originLoad(t = this.now) {
-    while (this.originLog.length && defined(this.originLog[0]) <= t - 5000) this.originLog.shift();
+    while (this.originLog.length && this.originLog[0] <= t - 5000) this.originLog.shift();
     return this.originLog.length / 5 / ORIGIN_CAPACITY;
   }
 
@@ -583,7 +578,7 @@ export class NorthlightRuntime extends LabRuntime {
     const cache: CacheStatus = key === null ? "BYPASS" : "MISS";
     const store = () => {
       if (key === null) return;
-      this.cache.set(key, t + atIndex(rules, rule).ttl * 1000);
+      this.cache.set(key, t + rules[rule].ttl * 1000);
       if (this.cache.size > CACHE_CAPACITY) this.cache.delete(this.cache.keys().next().value!);
     };
     if (live) {
@@ -617,7 +612,7 @@ export class NorthlightRuntime extends LabRuntime {
 
   pickEdge(metro: Metro, u: number) {
     const edges = this.edgesFor(metro);
-    return atIndex(edges, Math.min(edges.length - 1, Math.floor(u * edges.length))).id;
+    return edges[Math.min(edges.length - 1, Math.floor(u * edges.length))].id;
   }
 
   drain(edge: string, on: boolean) {
@@ -688,9 +683,9 @@ export class NorthlightRuntime extends LabRuntime {
         const slow = event.ms > SEGMENT_S * 1000;
         const attrs: NonNullable<Span["attrs"]> = { edge: event.edge, ttfb_ms: event.ttfb, rendition: event.rendition.id };
         if (event.cache) attrs.cache = event.cache;
-        spans.push(compactDefined({ id: hex(this.rng, 8), parentId: root, service: "cdn", name: `GET seg ${event.index} ${event.rendition.id}`, start: Math.max(0, start), duration: event.ms, error: event.failed ? "503 from origin" : slow ? "slower than playback" : undefined, attrs }));
+        spans.push({ id: hex(this.rng, 8), parentId: root, service: "cdn", name: `GET seg ${event.index} ${event.rendition.id}`, start: Math.max(0, start), duration: event.ms, error: event.failed ? "503 from origin" : slow ? "slower than playback" : undefined, attrs });
         trace.duration = this.now - startedAt;
-        atIndex(spans, 0).duration = trace.duration;
+        spans[0].duration = trace.duration;
         trace.attrs.segments = spans.length - 1;
         if (slow) trace.error = "rebuffer";
         if (session.error) {
@@ -727,7 +722,7 @@ export class NorthlightRuntime extends LabRuntime {
     this.starts = this.starts.filter((row) => row.t > to - 90_000);
     if (this.incident.id === "cache-key" && to >= this.rulesAt && to - this.leakAt >= 2500 && liveSharing(this.rules) === "shared") {
       this.leakAt = to;
-      const key = cacheKey(this.rules, atIndex(SAMPLE_LIVE_URLS, 0)).key ?? "not cached";
+      const key = cacheKey(this.rules, SAMPLE_LIVE_URLS[0]).key ?? "not cached";
       this.telemetry.log(to, "error", "cdn", "live response signed for another viewer", { channel: "lofoten", key, token_in_request: `v1.${hex(this.rng, 4)}`, token_in_response: `v1.${hex(this.rng, 4)}` });
     }
     if (Math.floor(to / 10_000) !== Math.floor(from / 10_000) && this.incident.id === "frankfurt") {
@@ -741,16 +736,16 @@ export class NorthlightRuntime extends LabRuntime {
   private cacheSession(t: number) {
     const rng = this.rng;
     let pick = rng();
-    let title = atIndex(TITLES, 0);
+    let title = TITLES[0];
     for (let i = 0; i < TITLES.length; i++) {
-      title = atIndex(TITLES, i);
-      if (pick < atIndex(TITLE_WEIGHTS, i)) break;
-      pick -= atIndex(TITLE_WEIGHTS, i);
+      title = TITLES[i];
+      if (pick < TITLE_WEIGHTS[i]) break;
+      pick -= TITLE_WEIGHTS[i];
     }
     const metro = pickMetro(rng());
     const edge = this.pickEdge(metro, rng());
     const bps = Math.max(600_000, lognormal(rng, 9_000_000, 0.7));
-    const rendition = [...LADDER].reverse().find((item) => item.kbps * 1000 <= bps * 0.8) ?? atIndex(LADDER, 0);
+    const rendition = [...LADDER].reverse().find((item) => item.kbps * 1000 <= bps * 0.8) ?? LADDER[0];
     const sid = hex(rng, 6);
     const version = this.playerVersion;
     const query = version === "3.8.1" ? "" : `?sid=${sid}`;
@@ -765,7 +760,7 @@ export class NorthlightRuntime extends LabRuntime {
     const request = (path: string, name: string) => {
       for (let attempt = 1; attempt <= 2; attempt++) {
         const result = this.cdnFetch(t, path + query, rng);
-        spans.push(compactDefined({ id: hex(rng, 8), parentId: root, service: "cdn", name, start: elapsed, duration: result.ms, error: result.failed ? "503 from origin" : undefined, attrs: { edge, cache: result.cache, rule: result.rule >= 0 ? result.rule + 1 : "none", key: result.key ?? "not cached", attempt } }));
+        spans.push({ id: hex(rng, 8), parentId: root, service: "cdn", name, start: elapsed, duration: result.ms, error: result.failed ? "503 from origin" : undefined, attrs: { edge, cache: result.cache, rule: result.rule >= 0 ? result.rule + 1 : "none", key: result.key ?? "not cached", attempt } });
         elapsed += result.ms;
         if (result.cache !== "HIT") {
           misses += 1;
@@ -775,23 +770,22 @@ export class NorthlightRuntime extends LabRuntime {
       }
       return false;
     };
-    const ladder0 = atIndex(LADDER, 0);
-    const ok = request(`/vod/${title.id}/master.m3u8`, "GET master.m3u8") && request(segPath(title.id, ladder0, first), `GET seg ${first} 360p`);
+    const ok = request(`/vod/${title.id}/master.m3u8`, "GET master.m3u8") && request(segPath(title.id, LADDER[0], first), `GET seg ${first} 360p`);
     if (ok) {
-      const transfer = ((ladder0.kbps * 1000 * SEGMENT_S) / bps) * 1000;
-      atIndex(spans, spans.length - 1).duration += transfer;
+      const transfer = ((LADDER[0].kbps * 1000 * SEGMENT_S) / bps) * 1000;
+      spans[spans.length - 1].duration += transfer;
       elapsed += transfer;
       for (let index = first + 1; index < first + 12; index++) {
         const result = this.cdnFetch(t, segPath(title.id, rendition, index) + query, rng);
         if (result.cache !== "HIT") misses += 1;
       }
     }
-    atIndex(spans, 0).duration = elapsed;
+    spans[0].duration = elapsed;
     tel.count(t, "play.starts");
     if (ok) tel.observe(t, "play.startup_ms", elapsed);
     else tel.count(t, "play.start_errors");
     this.starts.push({ t, ms: elapsed, failed: !ok, misses });
-    tel.trace(compactDefined({ id: traceId, t, name: "play session", duration: elapsed, error: ok ? undefined : "NL-503", spans, attrs: { player: version, title: title.id, sid, metro, edge, startup_ms: Math.round(elapsed), cache_misses: misses } }));
+    tel.trace({ id: traceId, t, name: "play session", duration: elapsed, error: ok ? undefined : "NL-503", spans, attrs: { player: version, title: title.id, sid, metro, edge, startup_ms: Math.round(elapsed), cache_misses: misses } });
     tel.log(t, "info", "player", "session start", { player: version, title: title.id, sid, metro, edge }, { traceId });
     if (ok) tel.log(t + elapsed, elapsed > 2000 ? "warn" : "info", "player", "first frame", { title: title.id, sid, startup_ms: Math.round(elapsed), cache_misses: misses }, { traceId });
     else tel.log(t + elapsed, "error", "player", "playback failed", { code: "NL-503", title: title.id, sid, attempts: 2 }, { traceId });
@@ -841,11 +835,11 @@ export class NorthlightRuntime extends LabRuntime {
     let start = 0;
     const spans: Span[] = [{ id: root, service: "player", name: "play session", start: 0, duration: 0 }];
     for (const segment of session.segments.slice(0, 8)) {
-      spans.push(compactDefined({ id: hex(rng, 8), parentId: root, service: "cdn", name: `GET seg ${segment.index} ${segment.rendition.id}`, start, duration: segment.ms, error: segment.ms > SEGMENT_S * 1000 ? "slower than playback" : undefined, attrs: { edge: segment.edge, ttfb_ms: segment.ttfb, rendition: segment.rendition.id } }));
+      spans.push({ id: hex(rng, 8), parentId: root, service: "cdn", name: `GET seg ${segment.index} ${segment.rendition.id}`, start, duration: segment.ms, error: segment.ms > SEGMENT_S * 1000 ? "slower than playback" : undefined, attrs: { edge: segment.edge, ttfb_ms: segment.ttfb, rendition: segment.rendition.id } });
       start += segment.ms;
     }
-    atIndex(spans, 0).duration = start;
-    tel.trace(compactDefined({ id: traceId, t, name: "play session", duration: start, error: session.stalls ? "rebuffer" : undefined, spans, attrs: { player: old ? "3.7.6" : this.playerVersion, metro, edge, network_bps: Math.round(bps), stalls: session.stalls } }));
+    spans[0].duration = start;
+    tel.trace({ id: traceId, t, name: "play session", duration: start, error: session.stalls ? "rebuffer" : undefined, spans, attrs: { player: old ? "3.7.6" : this.playerVersion, metro, edge, network_bps: Math.round(bps), stalls: session.stalls } });
     const first = session.segments[0];
     tel.log(t, "info", "player", "session start", { player: old ? "3.7.6" : this.playerVersion, metro, edge, startup_ms: Math.round(session.startupMs) }, { traceId });
     if (first && first.ttfb > 800) {
@@ -1003,7 +997,7 @@ export class NorthlightRuntime extends LabRuntime {
     return [
       {
         id: "start",
-        label: atIndex(this.incident.checks, 0).label,
+        label: this.incident.checks[0].label,
         done: settled && p95 !== null && p95 < 2000 && failed === 0 && origin < ORIGIN_CAPACITY,
         detail:
           p95 === null
@@ -1012,13 +1006,13 @@ export class NorthlightRuntime extends LabRuntime {
       },
       {
         id: "live",
-        label: atIndex(this.incident.checks, 1).label,
+        label: this.incident.checks[1].label,
         done: sharing !== "shared",
         detail: sharing === "shared" ? "Two viewers’ live URLs get the same cache key" : sharing === "bypass" ? "Live URLs are not cached" : "Each viewer’s token is part of the live cache key",
       },
       {
         id: "mine",
-        label: atIndex(this.incident.checks, 2).label,
+        label: this.incident.checks[2].label,
         done: this.mineStart !== undefined,
         detail:
           this.mineStart !== undefined
@@ -1039,7 +1033,7 @@ export class NorthlightRuntime extends LabRuntime {
     return [
       {
         id: "ratio",
-        label: atIndex(this.incident.checks, 0).label,
+        label: this.incident.checks[0].label,
         done: settled && ratio !== null && ratio < 1,
         detail:
           ratio === null
@@ -1048,7 +1042,7 @@ export class NorthlightRuntime extends LabRuntime {
       },
       {
         id: "mine",
-        label: atIndex(this.incident.checks, 1).label,
+        label: this.incident.checks[1].label,
         done: seconds >= 20,
         detail: seconds >= 20 ? "Played cleanly" : seconds > 0 ? `${seconds} of 20 seconds without a stall` : "Not yet",
       },

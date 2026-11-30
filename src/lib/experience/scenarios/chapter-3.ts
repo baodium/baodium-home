@@ -58,7 +58,7 @@ export const chapter3Steps = [
     id: "identity",
     letter: "F",
     title: "The stored charge comes back",
-    body: "Wait for a checkout whose retry carried the original operation id. The provider returns the stored charge and duplicate charges stop rising.",
+    body: "Wait for a checkout whose retry carried the original operation id. The provider returns the stored charge. Duplicate charges stop rising.",
   },
   {
     id: "record",
@@ -87,10 +87,10 @@ export const chapter3Copy = {
   explore:
     "The provider time, the client timeout, the operation id on the retry, and the notification written with the charge.",
   gettingStarted:
-    "In Guided, you follow one incident. Pause holds the clock, and the next event stays next. Step runs that one event, and reset rebuilds this seed. Practice and the challenge open after you choose the identity on the retry.",
-  approximation: `This is a simulation of one retry and does not call a payment provider. The guided slowdown and the challenge use a ${slowSec} second provider and a ${timeoutSec} second client timeout. The retry goes out ${gapSec} seconds after the timeout, and it is still waiting when a ${slowSec} second charge settles. A repeated operation id returns that stored charge. A new operation id starts another provider call.`,
+    "In Guided, you follow one incident. Pause holds the clock, and the next event stays next. Step runs that one event. Reset rebuilds this seed. Practice and the challenge open after you choose the identity on the retry.",
+  approximation: `This is a simulation of one retry. It does not call a payment provider. The guided slowdown and the challenge use a ${slowSec} second provider and a ${timeoutSec} second client timeout. The retry goes out ${gapSec} seconds after the timeout, and it is still waiting when a ${slowSec} second charge settles. A repeated operation id returns that stored charge. A new operation id starts another provider call.`,
   review: [
-    "The client timeout left the outcome unknown while the provider still settled the first charge.",
+    "The client timeout left the outcome unknown. The provider still settled the first charge.",
     "A retry with a new operation id settled a second charge. A retry with the original operation id received the stored charge, and the duplicate count stopped rising.",
     "The receipt stayed with the charge only when it was written at settlement. A charge already on the ledger kept the notification it had.",
   ],

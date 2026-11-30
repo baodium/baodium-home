@@ -1,16 +1,9 @@
 import { readStored, writeStored } from "@/lib/storage";
-import { markOpened, markPassed } from "@/lib/progress";
-import { isRecord } from "@/lib/strict";
 import type { PracticeLanguage } from "./languages";
 const KEY = "baodium-coding-progress-v1";
 const EVENT = "baodium-coding-progress";
 const LANGUAGE_KEY = "baodium-coding-language";
 const LANGUAGE_EVENT = "baodium-coding-language";
-
-/** Shared progress id for a distinct function (brief §4.4). */
-export function exerciseProgressId(entrypoint: string): string {
-  return `exercise:${entrypoint}`;
-}
 export type CodingProgress = Record<
   string,
   {
@@ -30,26 +23,28 @@ export function loadCodingProgress(): CodingProgress {
   cachedRaw = raw;
   cached = {};
   try {
-    const value: unknown = JSON.parse(raw ?? "{}");
-    if (!isRecord(value)) return cached;
+    const value = JSON.parse(raw ?? "{}");
+    if (!value || typeof value !== "object" || Array.isArray(value))
+      return cached;
     for (const [id, row] of Object.entries(value)) {
-      if (!isRecord(row) || id === "__proto__") continue;
+      if (!row || typeof row !== "object" || id === "__proto__") continue;
+      const item = row as Record<string, unknown>;
       if (
-        (row.status !== "passed" && row.status !== "attempted") ||
-        typeof row.updatedAt !== "number" ||
-        !Number.isFinite(row.updatedAt) ||
-        typeof row.passed !== "number" ||
-        typeof row.total !== "number" ||
-        row.total < 1 ||
-        row.passed < 0 ||
-        row.passed > row.total
+        (item.status !== "passed" && item.status !== "attempted") ||
+        typeof item.updatedAt !== "number" ||
+        !Number.isFinite(item.updatedAt) ||
+        typeof item.passed !== "number" ||
+        typeof item.total !== "number" ||
+        item.total < 1 ||
+        item.passed < 0 ||
+        item.passed > item.total
       )
         continue;
       cached[id] = {
-        status: row.status,
-        updatedAt: row.updatedAt,
-        passed: row.passed,
-        total: row.total,
+        status: item.status,
+        updatedAt: item.updatedAt,
+        passed: item.passed,
+        total: item.total,
       };
     }
   } catch {
@@ -96,14 +91,12 @@ export function recordCodingRun(
   total: number,
   fullSuite: boolean,
   language: PracticeLanguage = "python",
-  entrypoint?: string,
 ) {
   const previous = loadCodingProgress();
   const key = progressKey(id, language);
   const prior = previous[key];
-  const suitePassed = fullSuite && passed === total && total > 0;
   const row =
-    suitePassed
+    fullSuite && passed === total && total > 0
       ? { status: "passed" as const, passed, total, updatedAt: Date.now() }
       : prior?.status === "passed"
         ? prior
@@ -115,10 +108,6 @@ export function recordCodingRun(
           };
   writeStored(KEY, JSON.stringify({ ...previous, [key]: row }));
   window.dispatchEvent(new Event(EVENT));
-  if (entrypoint) {
-    if (suitePassed) markPassed(exerciseProgressId(entrypoint));
-    else markOpened(exerciseProgressId(entrypoint));
-  }
 }
 export const draftKey = (id: string, language: PracticeLanguage = "python") =>
   language === "python"

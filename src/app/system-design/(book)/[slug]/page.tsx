@@ -8,7 +8,7 @@ import { book } from "@/data/writing";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
 }
 

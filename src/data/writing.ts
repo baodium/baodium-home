@@ -7,7 +7,7 @@ export const book = {
   /** Deep-link to Amazon’s rate/review form (ASIN from href). */
   amazonReviewHref:
     "https://www.amazon.com/review/create-review?asin=B0H8KKBJRH",
-  readPath: "/book",
+  readPath: "/system-design",
   cover: "/projects/practical-system-design.png",
 } as const;
 

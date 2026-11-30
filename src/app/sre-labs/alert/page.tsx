@@ -4,9 +4,9 @@ import { SreExperience } from "@/components/sre/SreExperience";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Decide which search failures page on-call",
+  title: "Whether this failure should page someone",
   description: "Compare a CPU threshold with a multiwindow burn-rate alert on search queries.",
-  alternates: { canonical: `${site.url}/labs/lessons/alert` },
+  alternates: { canonical: `${site.url}/sre-labs/alert` },
 };
 
 export default function AlertPage() {

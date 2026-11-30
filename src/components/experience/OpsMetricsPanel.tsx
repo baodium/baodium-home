@@ -28,7 +28,7 @@ export function OpsMetricsPanel({
     <div className="exp-panel">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-serif text-lg text-[color:var(--exp-fg)]">Ops metrics</h3>
-        <p className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
+        <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
           Simulated · pool.* shaped
         </p>
       </div>
@@ -38,7 +38,7 @@ export function OpsMetricsPanel({
           name="pool.active"
           value={`${read.busy}`}
           hint={`/ ${read.poolSize}`}
-          tip="Connections currently held, never exceeding pool size. Overflow waits instead of inventing a 41st slot."
+          tip="Connections currently held. Never exceeds pool size. Overflow waits instead of inventing a 41st slot."
           good="Headroom under the cap (often aim ~60–70% busy under load)."
           hot={read.busy >= read.poolSize}
         />
@@ -53,8 +53,8 @@ export function OpsMetricsPanel({
           name="pool.pending"
           value={`${read.waiting}`}
           hint="waiters"
-          tip="Requests waiting for a free connection when demand (λ×W) exceeds the pool."
-          good="Near zero; sustained pending means saturation rather than a slow SQL string alone."
+          tip="Requests waiting for a free connection. Appears when demand (λ×W) exceeds the pool."
+          good="Near zero. Sustained pending = saturation, not a slow SQL string alone."
           hot={read.waiting > 0}
         />
         <Gauge
@@ -67,16 +67,16 @@ export function OpsMetricsPanel({
         />
         <Gauge
           name="acquire.wait.p50"
-          value={acqP50.toFixed(0)}
+          value={`${acqP50.toFixed(0)}`}
           hint="ms"
           tip="Median time spent waiting for a connection before the hold starts."
           good="Near 0 ms when the pool has headroom."
         />
         <Gauge
           name="acquire.wait.p99"
-          value={acqP99.toFixed(0)}
+          value={`${acqP99.toFixed(0)}`}
           hint="ms"
-          tip="Worst-case acquire wait that stretches p99 latency first under contention."
+          tip="Worst-case acquire wait. This stretches p99 latency first under contention."
           good="Well below connectionTimeout; climbing toward it is the error cliff."
           hot={nearTimeout || acqP99 > 40}
         />
@@ -125,7 +125,7 @@ export function OpsMetricsPanel({
           }`}
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="font-mono text-[0.6rem] text-[color:var(--exp-faint)]">
+            <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[color:var(--exp-faint)]">
               End-to-end p99
             </p>
             <p
@@ -154,8 +154,8 @@ export function OpsMetricsPanel({
           </div>
           <p className="mt-2 text-xs leading-relaxed text-[color:var(--exp-muted)]">
             {snap.slo.breached
-              ? "The tail is the wait for a connection. The query stays near its baseline; check acquire.wait.p99 and pool.pending."
-              : "When the pool fills, watch acquire.wait.p99. That wait is the line that moved in the incident."}
+              ? "The tail is the wait for a connection. Query time stays near its baseline. Check acquire.wait.p99 and pool.pending."
+              : "When the pool fills, watch acquire.wait.p99. That wait rose in the incident."}
           </p>
         </motion.div>
       </AnimatePresence>
@@ -229,7 +229,7 @@ function PathCard({
 }) {
   return (
     <div className="rounded-xl border border-[color:var(--exp-line)] px-3 py-2.5">
-      <p className="font-mono text-[0.6rem] text-[color:var(--exp-faint)]">
+      <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
         {label}
         <span className="ml-2 normal-case tracking-normal text-[color:var(--exp-faint)]">
           n={count}
@@ -237,13 +237,13 @@ function PathCard({
       </p>
       <div className="mt-2 flex gap-4">
         <div>
-          <p className="font-mono text-[0.68rem] text-[color:var(--exp-faint)]">p50</p>
+          <p className="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[color:var(--exp-faint)]">p50</p>
           <p className="font-mono text-sm tabular-nums text-[color:var(--exp-fg)]">
             {count ? `${p50.toFixed(0)} ms` : "none"}
           </p>
         </div>
         <div>
-          <p className="font-mono text-[0.68rem] text-[color:var(--exp-faint)]">p99</p>
+          <p className="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[color:var(--exp-faint)]">p99</p>
           <p
             className={`font-mono text-sm tabular-nums ${
               accent ? "text-[color:var(--exp-accent-text)]" : "text-[color:var(--exp-fg)]"

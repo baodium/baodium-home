@@ -17,7 +17,7 @@ const MODES: { id: SreMode; label: string; note: string }[] = [
   {
     id: "challenge",
     label: "Challenge",
-    note: "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers.",
+    note: "Challenge starts mid-incident. The prompt does not name the fix. A pass comes from the numbers.",
   },
 ];
 

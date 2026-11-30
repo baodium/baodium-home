@@ -82,8 +82,8 @@ export function selectPedagogyLesson(
       why: `Little’s Law estimates demand ≈ ${littles.L.toFixed(0)} (= λ × W). When that exceeds 40, correct code still waits because the pool is shared and finite.`,
       next:
         mode === "guided" && stepId === "saturation"
-          ? "Predict disable versus pause, then investigate and mitigate."
-          : "Try disabling the flag or lowering exposure, then compare new calls with holds already taken.",
+          ? "Predict: disable vs pause. Then investigate and mitigate."
+          : "Try disabling the flag, or lowering exposure. Compare new calls with holds already taken.",
       prod: "pool.active ≈ max · pool.pending > 0 sustained = saturation. Size from λ×W with headroom, or cut W.",
       tone: "warn",
     };
@@ -99,8 +99,8 @@ export function selectPedagogyLesson(
       eyebrow: "What’s happening",
       title: "This timeout ended a wait already in progress",
       seeing: `${snap.timeoutCount} request${snap.timeoutCount === 1 ? "" : "s"} exceeded the ${(controls.acquireTimeoutSec * 1000).toFixed(0)}ms connectionTimeout while waiting for a free slot.`,
-      why: "A timeout ends a wait and does not stop new recommendation calls. Turning the flag off does.",
-      next: "Compare a timeout with the flag: only the timeout ends a wait already in progress. The other stops new calls.",
+      why: "A timeout ends a wait. It does not stop new recommendation calls. Turning the flag off does.",
+      next: "Compare a timeout with the flag. One ends a wait already in progress. The other stops new calls.",
       prod: "Alert on pool.acquire.timeouts > 0. Pair with pool.pending and acquire.wait.p99 vs connectionTimeout.",
       tone: "warn",
     };
@@ -116,7 +116,7 @@ export function selectPedagogyLesson(
       eyebrow: "What’s happening",
       title: "Some arrivals skipped the recommendation call",
       seeing: `${snap.shedCount} arrivals skipped Recommendation because utilization hit ${Math.round(controls.shedAtUtil * 100)} percent.`,
-      why: "That is not the incident response; the flag stops new recommendation calls. Holds already taken still finish.",
+      why: "That is not the incident response. The flag stops new recommendation calls. Holds already taken still finish.",
       prod: "In this incident, turn the flag off. Do not add a second gate in front of acquire.",
       tone: "insight",
     };
@@ -128,7 +128,7 @@ export function selectPedagogyLesson(
       eyebrow: "What’s happening",
       title: "A cache is not how this incident was cleared",
       seeing: `${Math.round(controls.cacheHitRate * 100)}% cache hits · ${snap.cacheHitCount} hits so far. Mean hold drops; arrival rate is unchanged.`,
-      why: "A cache is not the response in this incident. The flag stops new recommendation calls while the query was already near its baseline.",
+      why: "A cache is not the response in this incident. The flag stops new recommendation calls. The query was already near its baseline.",
       prod: "Measure checkout hold time (usage histogram), not only query duration. Cache wins show up as shorter holds.",
       tone: "insight",
     };
@@ -140,7 +140,7 @@ export function selectPedagogyLesson(
       eyebrow: "What’s happening",
       title: "The tail is the wait for a connection",
       seeing: `End-to-end p99 is about ${p99ms.toFixed(0)} ms. Acquire p99 is about ${acqP99ms.toFixed(0)} ms. The query is not what moved.`,
-      why: "When all 40 connections are in use, acquire wait rises while query time stays flat.",
+      why: "In this incident query time stays near baseline while acquire wait lengthens.",
       next: "Open Ops metrics. Check acquire.wait.p99 and pool.pending before blaming the SQL text.",
       prod: "Page on latency burn + pool.pending, not only CPU. ConnectionTimeout approaching = imminent errors.",
       tone: "warn",
@@ -153,7 +153,7 @@ export function selectPedagogyLesson(
       eyebrow: "What’s happening",
       title: "Estimated demand is already past 40 connections",
       seeing: `λ×W is about ${littles.L.toFixed(0)} while the pool is only ${snap.poolSize}. Pending acquisitions appear once every slot stays full.`,
-      why: "Occupancy demand can exceed the pool even though active connections never can. The surplus becomes queueing delay.",
+      why: "Occupancy demand can exceed the pool. Active connections never can. The surplus becomes queueing delay.",
       prod: "Watch pending rise before timeouts. Utilization near 1 comes first. The wait is what the caller feels.",
       tone: "warn",
     };
@@ -163,7 +163,7 @@ export function selectPedagogyLesson(
     return {
       id: "tail-spread",
       eyebrow: "What’s happening",
-      title: "The query stays near baseline while acquire wait stretches",
+      title: "Query time stays near baseline while acquire wait lengthens",
       seeing: `p50 ≈ ${p50ms.toFixed(0)} ms while p99 ≈ ${p99ms.toFixed(0)} ms. a ${spread.toFixed(0)} ms spread from wait + long holds.`,
       why: "Queueing delay hits a fraction of requests hardest. The median can look fine while the tail already shows contention.",
       next: "Select a waiting request to see wait vs hold timing. Compare baseline vs recs path latency.",
@@ -194,8 +194,8 @@ export function selectPedagogyLesson(
         r.phase === "waiting"
           ? `${r.id} arrived when all ${snap.poolSize} connections were busy. It waits beside the grid.`
           : `${r.id} holds a Recommendation pool slot for the database lookup.`,
-      why: "Correct code still consumes a shared resource. The highlight in the code panel is the line that owns the hold.",
-      prod: "Instrument checkout to checkin as hold time because query duration alone understates W.",
+      why: "Correct code still consumes a shared resource. The highlight in the code panel is the statement that holds the connection.",
+      prod: "Instrument checkout→checkin as hold time. Query duration alone understates W.",
       tone: "insight",
     };
   }
@@ -206,7 +206,7 @@ export function selectPedagogyLesson(
       eyebrow: "What’s happening",
       title: "The code is live and the cohort is empty",
       seeing: "Flag is ON at 0% exposure. Code is live, but no user is hashed into the cohort.",
-      why: "The code can be deployed while nobody is in the cohort. Exposure rather than a new build, controls who calls Recommendation.",
+      why: "The code can be deployed while nobody is in the cohort. Exposure, not a new build, controls who calls Recommendation.",
       next: "Trace one forced request, then raise exposure.",
       prod: "The binary is present and the cohort is empty. Move exposure forward or back without shipping another build.",
       tone: "calm",
@@ -219,7 +219,7 @@ export function selectPedagogyLesson(
       eyebrow: "What’s happening",
       title: "A small cohort still shares the same 40 connections",
       seeing: `${controls.exposurePct}% of arrivals call Recommendation and share one ${snap.poolSize}-slot pool. Catalog traffic does not take a slot.`,
-      why: `A small exposed share can still fill the pool when the hold is long. Pool demand here is λ≈${littles.lambda.toFixed(0)}/s · W≈${(littles.W * 1000).toFixed(0)}ms  to  L≈${littles.L.toFixed(0)}.`,
+      why: `A small exposed share can still fill the pool when the hold is long. Pool demand here is λ≈${littles.lambda.toFixed(0)}/s · W≈${(littles.W * 1000).toFixed(0)}ms → L≈${littles.L.toFixed(0)}.`,
       prod: "pool_floor ≈ ceil(λ × W × 1.25). Raising exposure raises effective W for the mix. Recalculate before 100%.",
       tone: "calm",
     };
@@ -231,8 +231,8 @@ export function selectPedagogyLesson(
         id: "step-inspect",
         eyebrow: "",
         title: "Same page, one extra lookup",
-        seeing: "Toggle the storefront; recommendations appear only on the proposed path.",
-        why: "The change adds one synchronous database query to every personalized product-page request.",
+        seeing: "Toggle the storefront. Recommendations appear only on the proposed path.",
+        why: "The product change looks small in the UI. The change adds an extra synchronous DB hold on the request path.",
         next: "Toggle the preview, then continue.",
         tone: "calm",
       };
@@ -242,7 +242,7 @@ export function selectPedagogyLesson(
         eyebrow: "",
         title: "Deploy the flag before anyone calls Recommendation",
         seeing:
-          "Product Page can call Recommendation only when the flag exposes the user. The shared pool is inside Recommendation rather than on Product Page.",
+          "Product Page can call Recommendation only when the flag exposes the user. The shared pool is on Recommendation, not on Product Page.",
         why: "With a feature flag, you stop new demand without rolling the code back.",
         next: "Deploy at 0% exposure.",
         tone: "calm",
@@ -295,7 +295,7 @@ export function selectPedagogyLesson(
         eyebrow: "",
         title: "Choose a response",
         seeing:
-          "Pause freezes exposure, and disable stops new recommendation calls. Holds already taken finish or time out.",
+          "Pause freezes exposure. Disable stops new recommendation calls. Holds already taken finish or time out.",
         why: "Your choice changes this same system. Next you will see what actually happened to new calls versus work already holding a connection.",
         prod: "Stop new recommendation calls, then watch pending fall. The query was already near baseline.",
         tone: "insight",
@@ -307,7 +307,7 @@ export function selectPedagogyLesson(
         title: "Name the shared resource",
         seeing:
           "Correct code waited because every exposed request held a connection from Recommendation’s 40-slot pool.",
-        why: "Disable stops new recommendation work; in-flight holds finish. The pool rather than the feature idea, was the bottleneck.",
+        why: "Disable stops new recommendation work; in-flight holds finish. The pool, not the feature idea, was the bottleneck.",
         prod: "Leave with: λ×W sizing, acquire.wait alerts, deploy≠enable, disable≠kill in-flight.",
         tone: "insight",
       };

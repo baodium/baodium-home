@@ -132,7 +132,7 @@ export function CacheRouletteGame() {
     setResult(null);
     setShareError(false);
     setCopied(false);
-    setSnap(emptyCacheSnap("The key has missed; count catalog reads against the reader count."));
+    setSnap(emptyCacheSnap("The key has missed. Count catalog reads against the reader count."));
     setPaused(false);
     setPhase("running");
     if (stepMode) {
@@ -237,7 +237,7 @@ export function CacheRouletteGame() {
             </p>
             <p>
               Readers that do not share a loader each call catalog_db.fetch_metadata.
-              The loader that does run still needs source_reads.try_acquire before it may read Catalog.
+              A running loader still needs source_reads.try_acquire before it may read Catalog.
             </p>
           </>
         ),
@@ -427,7 +427,7 @@ export function CacheRouletteGame() {
               <DrillPanelHeading
                 status={
                   <span className="flex flex-col items-end gap-1 sm:flex-row sm:items-baseline sm:gap-3">
-                    <span className="font-mono text-[0.68rem] ">
+                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em]">
                       {statusLabel}
                     </span>
                     <span className="max-w-xs text-right">{snap.message}</span>
@@ -475,10 +475,10 @@ export function CacheRouletteGame() {
               <div className="mt-1 grid gap-4 sm:grid-cols-2">
                 <PlayMeter
                   label="Catalog reads"
-                  tip="fetch_metadata calls this missed key produces, and the pass is one."
+                  tip="fetch_metadata calls this missed key produces. The pass is one."
                   value={snap.inFlightMisses}
                   max={Math.max(8, controls.readers)}
-                  format={(n) => n.toFixed(0)}
+                  format={(n) => `${n.toFixed(0)}`}
                   warnAt={0.15}
                   dangerAt={0.3}
                 />
@@ -487,7 +487,7 @@ export function CacheRouletteGame() {
                   tip="Readers who got source_read_limit because the permit was missing."
                   value={snap.waitingOnFill}
                   max={Math.max(8, controls.readers)}
-                  format={(n) => n.toFixed(0)}
+                  format={(n) => `${n.toFixed(0)}`}
                   warnAt={0.05}
                   dangerAt={0.15}
                 />
@@ -505,7 +505,7 @@ export function CacheRouletteGame() {
                   tip="Requests on product-metadata:v1."
                   value={controls.readers}
                   max={120}
-                  format={(n) => n.toFixed(0)}
+                  format={(n) => `${n.toFixed(0)}`}
                   warnAt={0.7}
                   dangerAt={0.9}
                 />

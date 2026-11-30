@@ -13,7 +13,6 @@ import {
 } from "@/components/learning/FlowServiceNode";
 import { flowEdgeTypes, requestEdge } from "@/components/learning/RequestEdge";
 import type { IdempotencyReadout } from "@/lib/experience/idempotency/readout";
-import { compactDefined } from "@/lib/strict";
 
 export function IdempotencyGraph({
   read,
@@ -34,14 +33,14 @@ export function IdempotencyGraph({
       position: { x: spec.x, y: spec.y },
       initialWidth: ARCH_NODE_WIDTH,
       initialHeight: ARCH_NODE_HEIGHT,
-      data: compactDefined({
+      data: {
         label: spec.label,
         detail: spec.detail,
         tone: spec.tone,
         target: spec.target,
         sourceRight: spec.sourceRight,
         sourceBottom: spec.sourceBottom,
-      }),
+      },
       draggable: false,
       selectable: false,
       connectable: false,
@@ -81,7 +80,6 @@ export function IdempotencyGraph({
         preventScrolling={false}
         deleteKeyCode={null}
         proOptions={{ hideAttribution: false }}
-        attributionPosition="bottom-right"
         colorMode="system"
         fitView
         fitViewOptions={{ padding: 0.22, duration: 0 }}
@@ -89,7 +87,7 @@ export function IdempotencyGraph({
         maxZoom={1.35}
       >
         <FitGraph reducedMotion={reducedMotion} />
-        <Controls showInteractive={false} position="bottom-left" />
+        <Controls showInteractive={false} position="bottom-right" />
       </ReactFlow>
     </div>
   );

@@ -8,7 +8,7 @@
       "act": "story",
       "label": "Monday, 09:00",
       "title": "The brief asks for a “Recommended for you” row on every product page.",
-      "body_md": "Recommendation Service already powers the **home page** and **checkout**. Reusing it is four lines of code. The unit test passes, and code review approves the change. Look at the store on the right: shoppers browse, and every page loads quickly.",
+      "body_md": "Recommendation Service already powers the **home page** and **checkout**. Reusing it is four lines of code. The unit test passes, and code review approves the change.\n\nLook at the store on the right: shoppers browse, and every page loads quickly.",
       "view": "customer",
       "target": 0.0
     },
@@ -16,13 +16,13 @@
       "act": "story",
       "label": "09:02 · 1% of customers",
       "title": "It ships behind a feature flag, to 1% of customers.",
-      "body_md": "A feature flag turns the row on for a small group first, and the dashboards stay flat.",
+      "body_md": "A feature flag lets the team turn the row on for a small group first. Nothing changes on the dashboards.",
       "view": "customer",
       "target": 0.01
     },
     {
       "act": "story",
-      "label": "09:06 to 09:13 · 25%, then 50%",
+      "label": "09:06 → 09:13 · 25%, then 50%",
       "title": "25%. Then 50%. The median page doesn't move.",
       "body_md": "The slowest pages get a little slower, but still well under the 300 ms objective. Nobody is paged.",
       "view": "customer",
@@ -33,7 +33,7 @@
       "act": "feel",
       "label": "09:17 · 100%",
       "title": "Everyone gets the row. Pages crawl.",
-      "body_md": "Watch the shoppers: their pages take seconds. Home-page and checkout recommendations are slow too, though nobody touched them. Follow **Maya**, highlighted, as she opens the Ember stove.",
+      "body_md": "Watch the shoppers: their pages take seconds. Home-page and checkout recommendations are slow too, though nobody touched them.\n\nFollow **Maya**, highlighted, as she opens the Ember stove.",
       "view": "customer",
       "target": 1.0,
       "maya": true
@@ -42,7 +42,7 @@
       "act": "xray",
       "label": "The recommendation call",
       "title": "The same moment, from the recommendation call.",
-      "body_md": "Each figure is now a request. Product Page asks Catalog (fast), then calls Recommendation Service, which must **borrow one of 40 database connections** before its query can run. All 40 are busy. Everyone else waits in the amber queue that marks the incident.",
+      "body_md": "Each figure is now a request. Product Page asks Catalog (fast), then calls Recommendation Service, which must **borrow one of 40 database connections** before its query can run.\n\nAll 40 are busy. Everyone else waits in line. That amber line is the incident.",
       "view": "xray",
       "target": 1.0,
       "maya": true,
@@ -52,7 +52,7 @@
       "act": "xray",
       "label": "Maya's recommendation call",
       "title": "Where did Maya's time go?",
-      "body_md": "The timeline under the picture splits one real request into its parts. The **SQL itself** is quick. Almost all of the time was spent **waiting for a connection**. The database isn't slow; the queue in front of it is. The chapter calls these intervals **acquisition**, **execution** and **occupancy**.",
+      "body_md": "The timeline under the picture splits one real request into its parts. The **SQL itself** is quick. Almost all of the time was spent **waiting for a connection**.\n\nThe database isn't slow. The queue in front of it is. The chapter calls these intervals **acquisition**, **execution** and **occupancy**.",
       "view": "xray",
       "target": 1.0,
       "maya": true
@@ -61,7 +61,7 @@
       "act": "act",
       "label": "The flag",
       "title": "Turn the flag off, and time how long recovery takes.",
-      "body_md": "Doubling the pool or adding instances would spend more of PostgreSQL's **shared** session budget, which checkout also depends on. Turning off the optional feature removes the demand. [button: Turn personalization off]\n\n_It won't be instant: 8 Product Page instances refresh the flag every 15 seconds, one by one._",
+      "body_md": "Doubling the pool or adding instances would spend more of PostgreSQL's **shared** session budget, which checkout also depends on. Turning off the optional feature removes the demand.\n\n[button: Turn personalization off]\n\n_It won't be instant: 8 Product Page instances refresh the flag every 15 seconds, one by one._",
       "view": "xray",
       "target": 1.0,
       "flagButton": true
@@ -70,7 +70,7 @@
       "act": "recap",
       "label": "What you saw",
       "title": "Three things to carry into the rest of the book.",
-      "body_md": "**1. Acquisition wait and SQL execution are different intervals.** Query time stayed near 70 ms while acquire p99 reached about 600 ms. Query metrics alone would have said “database fine.”\n\n**2. Customer exposure is not lookup traffic.** “1% of customers” said nothing about how many lookups reached one pool of 40. **3. Optional work must stay optional.** In the chapter's fix, the page gives recommendations at most 150 ms and a limited number of permits, then renders without them. ▶ Work the pool · Open the same store\n\n_Next, in Chapter 2, the team plans capacity for its biggest sale, and you do the arithmetic before the rollout rather than after._",
+      "body_md": "**1. Acquisition wait and SQL execution are different intervals.** Requests waited for a connection while the SQL stayed fast. Query metrics alone would have said “database fine.”\n\n**2. Customer exposure is not lookup traffic.** “1% of customers” said nothing about how many lookups reached one pool of 40.\n\n**3. Optional work must stay optional.** In the chapter's fix, the page gives recommendations at most 150 ms and a limited number of permits, then renders without them.\n\n▶ Work the pool · Open the same store\n\n_Next, in Chapter 2, the team plans capacity for its biggest sale, and you do the arithmetic before the rollout rather than after._",
       "view": "customer",
       "target": 0.0
     }
@@ -86,7 +86,7 @@
         "c": "Nothing much, it's one extra call"
       },
       "answer": "b",
-      "reveal": "Query time stayed near 70 ms while acquire p99 reached about 600 ms."
+      "reveal": "Requests are waiting for connections. The queries themselves stayed fast."
     }
   ]
 }

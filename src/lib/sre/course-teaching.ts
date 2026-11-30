@@ -1,7 +1,7 @@
 /** Predictions precede observation; rubrics distinguish evidence from interpretation. */
 export const COURSE_TEACHING: Record<string, { prediction: string; misconception: string; evidence: string; explanation: string; transfer: string }> = {
   setup: {
-    prediction: "Which connections need a published host port, and which can use Docker’s internal network? Sketch checkout  to  payment and both telemetry paths before starting.",
+    prediction: "Which connections need a published host port, and which can use Docker’s internal network? Sketch checkout → payment and both telemetry paths before starting.",
     misconception: "A running container is not proof that its dependencies or telemetry work. The launcher checks real requests and exported signals after startup.",
     evidence: "Keep reports/baseline.json and reports/session.json. Identify the successful cross-service trace check and the actual tool addresses.",
     explanation: "Describe the request path separately from the metrics scrape and trace export paths. Payment can stay internal because checkout shares its Compose network.",

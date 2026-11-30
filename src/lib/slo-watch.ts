@@ -17,7 +17,7 @@ export type TickSnapshot = {
   inFlight: number;
   pending: number;
   poolUtil: number;
-  /** Query occupancy, held flat so the acquire tail is the thing that moves. */
+  /** Query occupancy, held flat so acquire wait is what changes under load. */
   concurrencyUtil: number;
   successRate: number;
   /** 100 when acquire wait is near 0. 0 when acquire wait reaches the 600 ms incident. */
@@ -197,7 +197,7 @@ export function tick(
     chapterLabel: "Ch.1 · Resource contention",
     shareText: `SLO Watch: acquire wait ${acquire.toFixed(0)} ms, pending ${pending.toFixed(0)}, pool ${POOL}. https://baodium.com/play/slo-watch`,
     takeaway:
-      "Turning the flag off for new traffic stops fresh recommendation calls from entering the pool. Growing the pool is outside the response this incident uses. The query stays near 70 ms while acquire wait falls as the queue drains.",
+      "Turning the flag off for new traffic stops fresh recommendation calls from entering the pool. Growing the pool is outside the response this incident uses. Query time stays near 70 ms while acquire wait rises with the queue.",
     debrief: `Acquire ${acquire.toFixed(0)} ms. Pending ${pending.toFixed(0)}. Query ${QUERY_MS} ms. Exposure ${exposure.toFixed(0)}%. Flag ${controls.flagOff ? "off" : "on"}.`,
     before: "At 400 lookups a second with a 70 ms hold, about 28 of the 40 connections are in use. The burst is about 1.7 times that rate.",
     after: won

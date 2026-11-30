@@ -1,118 +1,88 @@
-import Image from "next/image";
-import NextLink from "next/link";
-import { Container } from "@/components/ui/Container";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { Tag } from "@/components/ui/Tag";
-import { Link } from "@/components/ui/Link";
-import { projectRows, projectsCopy } from "../../../content/copy/projects";
+import Link from "next/link";
+import { projects } from "@/data/projects";
 
-/** Existing full-page captures; used as placeholders until fresh live captures land. */
-const screenshots: Record<
-  string,
-  { src: string; width: number; height: number; alt: string }
-> = {
-  "interview-coach": {
-    src: "/projects/interview-coach-page.jpg",
-    width: 1200,
-    height: 750,
-    alt: "Interview Coach",
-  },
-  upto: {
-    src: "/projects/upto-page.jpg",
-    width: 1200,
-    height: 750,
-    alt: "UpTo",
-  },
-};
+const featured = projects.find((project) => project.featured) ?? projects[0];
+const rest = projects.filter((project) => project.slug !== featured.slug);
 
 export function SideProjectsView() {
-  const rows = projectRows();
-  const labsRow = projectsCopy.labsRow;
-
   return (
-    <div className="min-h-[100dvh] bg-bg pb-[var(--space-24)] text-text">
-      <Container className="pt-[var(--space-8)]">
-        <PageHeader
-          breadcrumbs={[{ label: "Home", href: "/" }, { label: projectsCopy.h1 }]}
-          title={projectsCopy.h1}
-        />
-        <ul className="mt-[var(--space-16)] divide-y divide-border border-y border-border">
-          {rows.map((project) => {
-            const shot = screenshots[project.slug];
-            return (
-              <li
-                key={project.slug}
-                className="grid gap-[var(--space-6)] py-[var(--space-12)] md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:items-center md:gap-[var(--space-12)]"
-              >
-                {shot ? (
-                  <div className="overflow-hidden rounded-[var(--radius-md)] border border-border bg-surface-2">
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      width={shot.width}
-                      height={shot.height}
-                      className="h-auto w-full object-cover object-top"
-                      style={{ maxHeight: "14rem" }}
-                    />
-                  </div>
-                ) : (
-                  <div
-                    className="flex aspect-[16/10] items-center justify-center rounded-[var(--radius-md)] border border-dashed border-border-strong bg-surface-2 text-[length:var(--text-sm)] text-text-3"
-                    role="img"
-                    aria-label={`${project.name} screenshot placeholder`}
-                  >
-                    {project.name}
-                  </div>
-                )}
-                <div>
-                  <div className="flex flex-wrap items-center gap-[var(--space-3)]">
-                    <h2 className="text-[length:var(--text-2xl)] font-semibold leading-[var(--leading-2xl)] text-text">
-                      {project.name}
-                    </h2>
-                    <Tag tone="accent">{project.status}</Tag>
-                  </div>
-                  <p className="mt-[var(--space-3)] max-w-[40rem] text-[length:var(--text-base)] leading-[var(--leading-base)] text-text-2">
-                    {project.description}
-                  </p>
-                  <p className="mt-[var(--space-4)]">
-                    <Link href={project.url} external>
-                      {project.name}
-                    </Link>
-                  </p>
-                </div>
-              </li>
-            );
-          })}
-          <li className="grid gap-[var(--space-6)] py-[var(--space-12)] md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:items-center md:gap-[var(--space-12)]">
-            <div
-              className="flex aspect-[16/10] items-center justify-center rounded-[var(--radius-md)] border border-border bg-surface-2 text-[length:var(--text-sm)] text-text-3"
-              role="img"
-              aria-label="Labs"
+    <div className="min-h-[100dvh] bg-[#f6f8f7] px-6 pb-28 pt-28 text-[#18201c] md:px-10 md:pt-32">
+      <div className="mx-auto max-w-5xl">
+        <p className="text-base font-medium text-[#8d3d2c]">Projects</p>
+        <h1 className="mt-5 max-w-[16em] font-[family-name:var(--font-geist)] text-[clamp(2.6rem,5vw,4.15rem)] font-medium leading-[1.15] tracking-[-0.02em]">
+          Interview Coach, UpTo, and the labs
+        </h1>
+        <ul className="mt-20 border-t border-[#e6ddd2]">
+          <li>
+            <a
+              href={featured.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group grid gap-8 border-b border-[#e6ddd2] py-12 transition-colors duration-200 hover:bg-[#fffdf9] md:grid-cols-[minmax(0,1.4fr)_auto] md:items-end md:py-16"
             >
-              {labsRow.title}
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-[var(--space-3)]">
-                <h2 className="text-[length:var(--text-2xl)] font-semibold leading-[var(--leading-2xl)] text-text">
-                  {labsRow.title}
-                </h2>
-                <Tag tone="neutral">{labsRow.status}</Tag>
-              </div>
-              <p className="mt-[var(--space-3)] max-w-[40rem] text-[length:var(--text-base)] leading-[var(--leading-base)] text-text-2">
-                {labsRow.body}
-              </p>
-              <p className="mt-[var(--space-4)]">
-                <NextLink
-                  href={labsRow.href}
-                  className="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline focus-visible:shadow-[var(--focus)] rounded-[var(--radius-sm)]"
-                >
-                  {labsRow.action}
-                </NextLink>
-              </p>
-            </div>
+              <span>
+                <span className="text-base font-medium text-[#8d3d2c]">{featured.status}</span>
+                <span className="mt-5 block font-[family-name:var(--font-geist)] text-[clamp(2.2rem,3.5vw,3.1rem)] font-medium leading-[1.2] tracking-[-0.02em]">
+                  {featured.name}
+                </span>
+                <span className="mt-4 block max-w-xl text-lg leading-relaxed text-[#3d322c]">
+                  {featured.description}
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-2 text-base font-semibold text-[#8d3d2c] transition-transform duration-200 group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
+                Open {featured.name}
+                <span aria-hidden="true">→</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </span>
+            </a>
+          </li>
+          {rest.map((project) => (
+            <li key={project.slug}>
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid gap-6 border-b border-[#e6ddd2] py-12 transition-colors duration-200 hover:bg-[#fffdf9] md:grid-cols-[minmax(0,1.4fr)_auto] md:items-end"
+              >
+                <span>
+                  <span className="text-base font-medium text-[#8d3d2c]">{project.status}</span>
+                  <span className="mt-4 block font-[family-name:var(--font-geist)] text-[clamp(1.85rem,2.4vw,2.35rem)] font-medium leading-[1.2] tracking-[-0.02em]">
+                    {project.name}
+                  </span>
+                  <span className="mt-4 block max-w-xl text-lg leading-relaxed text-[#5c514a]">
+                    {project.description}
+                  </span>
+                </span>
+                <span className="inline-flex items-center gap-2 text-base font-semibold text-[#8d3d2c] transition-transform duration-200 group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
+                  Open {project.name}
+                  <span aria-hidden="true">→</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <Link
+              href="/labs"
+              className="group grid gap-6 border-b border-[#e6ddd2] py-12 transition-colors duration-200 hover:bg-[#fffdf9] md:grid-cols-[minmax(0,1.4fr)_auto] md:items-end"
+            >
+              <span>
+                <span className="text-base font-medium text-[#8d3d2c]">In the browser</span>
+                <span className="mt-4 block font-[family-name:var(--font-geist)] text-[clamp(1.85rem,2.4vw,2.35rem)] font-medium leading-[1.2] tracking-[-0.02em]">
+                  Labs
+                </span>
+                <span className="mt-4 block max-w-xl text-lg leading-relaxed text-[#5c514a]">
+                  Guided SRE walkthroughs, 36 coding exercises, and a real five-service observability lab with evidence checkpoints.
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-2 text-base font-semibold text-[#8d3d2c] transition-transform duration-200 group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
+                Open Labs
+                <span aria-hidden="true">→</span>
+              </span>
+            </Link>
           </li>
         </ul>
-      </Container>
+      </div>
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import type { BookChapterMeta } from "@/lib/book/types";
-import { Header } from "@/components/site/Header";
+import { SitePill } from "@/components/Navigation";
 import { ReaderProvider, useReader } from "@/components/book/reader/ReaderProvider";
 import { BookSidebar } from "@/components/book/reader/BookSidebar";
 import { BookToolbar } from "@/components/book/reader/BookToolbar";
@@ -67,20 +67,19 @@ function ShellBody({
   }, [setChromeVisible]);
 
   return (
-    <div className="flex h-[100dvh] flex-col bg-paper site-main">
-      <Header />
+    <div className="flex h-[100dvh] flex-col bg-[#f6f1ea] pt-[5.5rem]">
+      <SitePill />
       <BookSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
       <div className="book-reader relative min-h-0 flex-1 text-[var(--reader-fg)]">
       <div aria-hidden="true" className="book-reader-atmosphere" />
-      <div className="reader-sheet relative z-[1] mx-auto flex h-full w-full max-w-[calc(68ch+24rem)]">
+      <div className="reader-sheet relative z-[1] mx-auto flex h-full w-full max-w-[calc(var(--reader-measure)+24rem)]">
         <BookSidebar chapters={chapters} />
         <div className="book-reader-stage relative z-0 flex min-w-0 flex-1 flex-col">
           <div className="relative z-50 shrink-0">
             <BookToolbar
               onOpenSearch={() => setSearchOpen(true)}
-              {...(active
-                ? { chapterTitle: active.title, chapterSlug: active.slug }
-                : {})}
+              chapterTitle={active?.title}
+              chapterSlug={active?.slug}
             />
             {active ? (
               <BookProgress

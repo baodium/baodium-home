@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
 import {
   Check,
   Flag,
@@ -13,23 +13,8 @@ import {
 import { book } from "@/data/writing";
 import { useReader } from "@/components/book/reader/ReaderProvider";
 import { BookSettings } from "@/components/book/reader/BookSettings";
-import { Kbd } from "@/components/ui/Kbd";
 import { amazonReviewUrl, buildCorrectionMailto } from "@/lib/book/feedback";
 import "@/components/learning/lesson-craft.css";
-
-function subscribeNowhere() {
-  return () => {};
-}
-
-function useIsApplePlatform() {
-  return useSyncExternalStore(
-    subscribeNowhere,
-    () =>
-      typeof navigator !== "undefined" &&
-      /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent),
-    () => true,
-  );
-}
 
 export function BookToolbar({
   onOpenSearch,
@@ -47,7 +32,6 @@ export function BookToolbar({
   } = useReader();
   const settingsBtnRef = useRef<HTMLButtonElement>(null);
   const [copied, setCopied] = useState(false);
-  const isApple = useIsApplePlatform();
 
   const reviewHref = amazonReviewUrl();
   const problemHref = chapterTitle
@@ -106,12 +90,12 @@ export function BookToolbar({
               <button
                 type="button"
                 onClick={onOpenSearch}
-                className="icon-btn inline-flex items-center gap-1.5 !w-auto min-w-8 px-2"
-                aria-label={isApple ? "Search book, Command K" : "Search book, Control K"}
+                className="icon-btn hint hint-plain"
+                aria-label="Search book"
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden items-center gap-0.5 sm:inline-flex" aria-hidden="true">
-                  {isApple ? <Kbd className="border-[color-mix(in_srgb,var(--reader-fg)_18%,transparent)] bg-[color-mix(in_srgb,var(--reader-fg)_4%,transparent)] text-[var(--reader-muted)]">⌘K</Kbd> : <Kbd className="border-[color-mix(in_srgb,var(--reader-fg)_18%,transparent)] bg-[color-mix(in_srgb,var(--reader-fg)_4%,transparent)] text-[var(--reader-muted)]">Ctrl K</Kbd>}
+                <span className="hint-bubble" role="tooltip">
+                  Search the chapter text. The shortcut is Command K, or Control K.
                 </span>
               </button>
               <button

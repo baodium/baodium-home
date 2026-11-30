@@ -32,7 +32,7 @@ export function BookPageOutline({ sections }: { sections: BookSection[] }) {
 
   return (
     <details className="book-page-outline group/outline mt-0.5" aria-label="On this page">
-      <summary className="cursor-pointer list-none rounded-md px-3 py-1.5 font-mono text-[0.75rem] text-[var(--reader-muted)] transition-colors hover:text-[var(--reader-fg)] [&::-webkit-details-marker]:hidden">
+      <summary className="cursor-pointer list-none rounded-md px-3 py-1.5 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-[var(--reader-muted)] transition-colors hover:text-[var(--reader-fg)] [&::-webkit-details-marker]:hidden">
         On this page
         <span aria-hidden="true" className="ml-1 opacity-60 group-open/outline:hidden">
           · {headings.length}

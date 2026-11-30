@@ -69,20 +69,19 @@ export function DriftChip({
     <motion.span
       aria-hidden="true"
       className={className}
-      {...(reduce
-        ? {}
-        : {
-            animate: {
+      animate={
+        reduce
+          ? undefined
+          : {
               y: [0, -amp, amp * 0.4, 0],
               rotate: [0, -2.5, 1.8, 0],
-            },
-            transition: {
-              duration: 6.5 + delay,
-              repeat: Infinity,
-              ease: "easeInOut" as const,
-              delay,
-            },
-          })}
+            }
+      }
+      transition={
+        reduce
+          ? undefined
+          : { duration: 6.5 + delay, repeat: Infinity, ease: "easeInOut", delay }
+      }
     >
       {children}
     </motion.span>

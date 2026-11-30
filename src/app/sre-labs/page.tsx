@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { lessons } from "../../../content/registry";
-import { lessonCount } from "../../../content/counts";
 import { LabsShell } from "@/components/labs/LabsShell";
 import { GuidedLessons, type RelatedIncident } from "@/components/sre/GuidedLessons";
 import { findIncident, productById } from "@/lib/products/registry";
@@ -8,14 +6,18 @@ import type { SreLabKey } from "@/lib/sre/catalog";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Lessons",
-  description: `${lessonCount} short browser lessons, each on one reliability technique: finding a slow call, error budgets, paging rules, retries, capacity, and canary releases.`,
-  alternates: { canonical: `${site.url}/labs/lessons` },
+  title: "Guided lessons",
+  description:
+    "Eight short browser lessons, each on one reliability idea: instrumenting a slow request, error budgets, paging rules, retries, capacity, and canary releases.",
+  alternates: { canonical: `${site.url}/sre-labs` },
 };
 
-/** Related incidents only when the incident requires the lesson's technique (F8). */
-const RELATED: Partial<Record<SreLabKey, [string, string]>> = {
+const RELATED: Record<SreLabKey, [string, string]> = {
   instrument: ["larder", "slow-checkout"],
+  slo: ["northlight", "stalls"],
+  api: ["larder", "checkout-errors"],
+  alert: ["porch", "missing-posts"],
+  analytics: ["porch", "slow-posts"],
   cascade: ["larder", "double-charge"],
   capacity: ["northlight", "cache-key"],
   deployment: ["porch", "signin"],
@@ -23,19 +25,10 @@ const RELATED: Partial<Record<SreLabKey, [string, string]>> = {
 
 export default function SreLabsPage() {
   const related: Partial<Record<SreLabKey, RelatedIncident>> = {};
-  for (const lesson of lessons) {
-    const id = lesson.id as SreLabKey;
-    if (!lesson.sharedTechnique || !lesson.relatedIncidentText) continue;
-    const pair = RELATED[id];
-    if (!pair) continue;
-    const [productId, incidentId] = pair;
+  for (const [lesson, [productId, incidentId]] of Object.entries(RELATED) as [SreLabKey, [string, string]][]) {
     const product = productById(productId);
     const incident = product ? findIncident(product.id, incidentId) : undefined;
-    if (!product || !incident) continue;
-    related[id] = {
-      href: `/labs/incidents/${product.id}/${incident.id}`,
-      label: lesson.relatedIncidentText,
-    };
+    if (product && incident) related[lesson] = { href: `/sre-labs/${product.id}/${incident.id}`, title: incident.title, product: product.name };
   }
   return (
     <LabsShell>

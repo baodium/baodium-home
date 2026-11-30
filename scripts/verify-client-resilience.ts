@@ -19,9 +19,7 @@ async function main() {
   let updates = 0;
   const unsubscribe = subscribeDirectory(() => updates++);
   markChapterFinished("chapter-1");
-  const chapter1 = loadDirectoryMarks()["chapter-1"];
-  assert.ok(chapter1);
-  assert.equal(chapter1.finished, true);
+  assert.equal(loadDirectoryMarks()["chapter-1"].finished, true);
   assert.equal(updates, 1);
   unsubscribe();
   writeStored("baodium-book-reader", JSON.stringify({ theme: "__proto__", fontScale: "huge", measure: "invalid", progressBySlug: { good: 0.5, bad: 12, negative: -1 } }));

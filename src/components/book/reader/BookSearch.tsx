@@ -61,7 +61,7 @@ export function BookSearch({
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search chapters"
+            placeholder="Search chapters…"
             className="min-h-11 flex-1 bg-transparent text-base outline-none"
           />
           <button

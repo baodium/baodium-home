@@ -13,7 +13,6 @@ import {
 } from "@/components/learning/FlowServiceNode";
 import { flowEdgeTypes, requestEdge, type RequestFlow } from "@/components/learning/RequestEdge";
 import type { ShortLab, LabSnapshot } from "@/lib/experience/short-labs/types";
-import { compactDefined } from "@/lib/strict";
 
 const CALL_LABEL: Record<string, string> = {
   "clients-api": "requests",
@@ -71,7 +70,7 @@ function build(lab: ShortLab, snap: LabSnapshot, reducedMotion: boolean) {
       position: { x: spec.x, y: spec.y },
       initialWidth: ARCH_NODE_WIDTH,
       initialHeight: ARCH_NODE_HEIGHT,
-      data: compactDefined({
+      data: {
         label: spec.label,
         detail: view.detail,
         tone: view.tone,
@@ -79,7 +78,7 @@ function build(lab: ShortLab, snap: LabSnapshot, reducedMotion: boolean) {
         target: spec.target,
         sourceRight: spec.sourceRight,
         sourceBottom: spec.sourceBottom,
-      }),
+      },
       draggable: false,
       selectable: false,
       connectable: false,
@@ -136,7 +135,6 @@ export function ConceptGraph({
         preventScrolling={false}
         deleteKeyCode={null}
         proOptions={{ hideAttribution: false }}
-        attributionPosition="bottom-right"
         colorMode="system"
         fitView
         fitViewOptions={{ padding: 0.22, duration: 0 }}
@@ -144,7 +142,7 @@ export function ConceptGraph({
         maxZoom={1.35}
       >
         <FitGraph reducedMotion={reducedMotion} />
-        <Controls showInteractive={false} position="bottom-left" />
+        <Controls showInteractive={false} position="bottom-right" />
       </ReactFlow>
     </div>
   );

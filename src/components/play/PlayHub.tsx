@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef } from "react";
 import { DrillPreview } from "@/components/play/DrillPreview";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { playGames, type PlayGame } from "@/data/play-games";
 import { figureForHref } from "@/lib/learning/chapter-figures";
 import { usePrefersReducedMotion } from "@/lib/motion-prefs";
@@ -29,23 +28,43 @@ export function PlayHub() {
 
   return (
     <div ref={ref} className="shell">
-      <div className="stage-sheet relative overflow-hidden border border-border bg-surface text-text">
+      <div className="stage-sheet relative overflow-hidden border border-ink/10 bg-white text-ink">
         <div className="relative z-[2] px-5 py-11 md:px-10 md:py-16">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease }}
           >
-            <PageHeader
-              breadcrumbs={[
-                { label: "Home", href: "/" },
-                { label: "Labs", href: "/labs" },
-                { label: "Book labs" },
-              ]}
-              eyebrow="Book labs"
-              title="Short book-chapter scenarios."
-              description="Five failures from Practical System Design, each running on a small simulated service you can change while it runs."
-            />
+            <p className="kicker inline-flex items-center gap-2.5 text-[color:var(--drill-kicker,#1b6b62)]">
+              <span
+                aria-hidden="true"
+                className="play-cue relative inline-flex h-2 w-2"
+              >
+                <span className="absolute inset-0 rounded-full bg-[color:var(--drill-signal,#1b6b62)]" />
+                <span className="play-cue-ring absolute inset-0 rounded-full bg-[color:var(--drill-signal,#1b6b62)]" />
+              </span>
+              Drills
+            </p>
+            <h1 className="mt-5 max-w-3xl text-balance font-serif text-[clamp(2.4rem,5.6vw,4rem)] leading-[1.02] tracking-[-0.04em] text-ink">
+              Reliability drills from the book.
+            </h1>
+            <p className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-muted">
+              Five failures from{" "}
+              <em className="text-ink">Practical System Design</em>, each
+              running on a small simulated service you can change while it
+              runs. A connection pool fills during a burst, a load test runs
+              past its last passing stage, a fraud call outlives checkout, one
+              cache miss sends every reader to Catalog, and acquire wait climbs
+              while the query stays flat. The{" "}
+              <Link href="/system-design/experience" className="text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink/50">
+                chapter labs
+              </Link>{" "}
+              and the{" "}
+              <Link href="/labs" className="text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink/50">
+                product labs
+              </Link>{" "}
+              go through the same ideas with logs, traces, and code.
+            </p>
           </motion.div>
 
           <motion.div
@@ -163,7 +182,7 @@ function HubBand({
 
 function HubMeta({ game }: { game: PlayGame }) {
   return (
-    <p className="flex flex-col gap-1 text-[0.68rem] text-muted">
+    <p className="flex flex-col gap-1 text-[0.68rem] uppercase tracking-[0.16em] text-muted">
       <span className="text-[color:var(--drill-kicker,#1b6b62)]">{game.system}</span>
       <span>{game.chapterLabel.replace(/^Ch\.(\d+) · /, "Chapter $1: ")}</span>
     </p>

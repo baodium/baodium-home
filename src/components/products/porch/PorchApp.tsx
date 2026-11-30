@@ -16,14 +16,11 @@ import {
 } from "@/lib/products/porch";
 import { BrowserFrame } from "../BrowserFrame";
 import "./porch.css";
-import { at, defined } from "@/lib/strict";
 
 type View = { name: "home" } | { name: "profile"; id: string };
 
 function timeOf(iso: string) {
-  const parts = iso.slice(11, 16).split(":").map(Number);
-  const h = at(parts, 0, "time.h");
-  const m = at(parts, 1, "time.m");
+  const [h, m] = iso.slice(11, 16).split(":").map(Number);
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
 }
 
@@ -51,7 +48,7 @@ export function PorchApp({ runtime }: { runtime: PorchRuntime }) {
       setView({ name: "home" });
     } else {
       setSignedIn(false);
-      setNotice("Your session ended; sign in again to continue.");
+      setNotice("Your session ended. Sign in again.");
     }
     setBusy(false);
   }
@@ -124,8 +121,8 @@ export function PorchApp({ runtime }: { runtime: PorchRuntime }) {
           <div className="pc-me">
             <Avatar id={viewer} />
             <span>
-              {defined(NEIGHBORS[viewer], `NEIGHBORS[${viewer}]`).name}
-              <small>{defined(NEIGHBORS[viewer], `NEIGHBORS[${viewer}]`).street}</small>
+              {NEIGHBORS[viewer].name}
+              <small>{NEIGHBORS[viewer].street}</small>
             </span>
           </div>
         </aside>
@@ -237,7 +234,7 @@ function Feed({ runtime, mine, open }: { runtime: PorchRuntime; mine: Post[]; op
       const page = runtime.feedPage(from);
       setLoading(false);
       if (page.error) {
-        setError("Something went wrong loading posts; refresh to try again.");
+        setError("Something went wrong loading posts. Refresh to try again.");
         return;
       }
       setError(null);
@@ -270,7 +267,7 @@ function Feed({ runtime, mine, open }: { runtime: PorchRuntime; mine: Post[]; op
       </ul>
       {error ? <p className="pc-notice">{error}</p> : null}
       {done ? (
-        <p className="pc-end">You’re all caught up on everything from the last day.</p>
+        <p className="pc-end">You’re all caught up. That’s everything from the last day.</p>
       ) : (
         <button
           type="button"
@@ -290,7 +287,7 @@ function Feed({ runtime, mine, open }: { runtime: PorchRuntime; mine: Post[]; op
 }
 
 function Avatar({ id, size = 36 }: { id: string; size?: number }) {
-  const person = defined(NEIGHBORS[id], `NEIGHBORS[${id}]`);
+  const person = NEIGHBORS[id];
   return (
     <span className="pc-avatar" style={{ background: person.tone, width: size, height: size, fontSize: size * 0.36 }} aria-hidden="true">
       {person.name
@@ -308,7 +305,7 @@ function Timeline({ runtime, viewer, open }: { runtime: PorchRuntime; viewer: st
   const note = (post: Post | LivePost) => {
     if (!("mine" in post) || !post.mine || post.author !== viewer) return undefined;
     const count = post.followers.toLocaleString();
-    return post.deliveredAt !== undefined && post.deliveredAt <= runtime.now ? `Shared with ${count} neighbors` : `Sharing with ${count} neighbors`;
+    return post.deliveredAt !== undefined && post.deliveredAt <= runtime.now ? `Shared with ${count} neighbors` : `Sharing with ${count} neighbors…`;
   };
   return (
     <>
@@ -317,7 +314,7 @@ function Timeline({ runtime, viewer, open }: { runtime: PorchRuntime; viewer: st
           item.kind === "events" ? (
             <EventsCard key="events" events={item.events} open={open} />
           ) : (
-            <PostCard key={item.post.id} post={item.post} open={open} {...(() => { const n = note(item.post); return n === undefined ? {} : { note: n }; })()} />
+            <PostCard key={item.post.id} post={item.post} open={open} note={note(item.post)} />
           ),
         )}
       </ul>
@@ -326,22 +323,21 @@ function Timeline({ runtime, viewer, open }: { runtime: PorchRuntime; viewer: st
           Show more posts
         </button>
       ) : (
-        <p className="pc-end">You’re all caught up on everything from the last day.</p>
+        <p className="pc-end">You’re all caught up. That’s everything from the last day.</p>
       )}
     </>
   );
 }
 
 function EventsCard({ events, open }: { events: LivePost[]; open: (id: string) => void }) {
-  const latest = at(events, 0, "events");
-  const chamber = defined(NEIGHBORS.chamber, "NEIGHBORS.chamber");
+  const latest = events[0];
   return (
     <li className="pc-post pc-events" data-post="chamber-events">
       <header>
         <Avatar id="chamber" />
         <div>
           <button type="button" className="pc-name" onClick={() => open("chamber")}>
-            {chamber.name}
+            {NEIGHBORS.chamber.name}
           </button>
           <p className="pc-muted">
             Organization · <time dateTime={latest.createdAt}>{timeOf(latest.createdAt)}</time>
@@ -365,7 +361,7 @@ function EventsCard({ events, open }: { events: LivePost[]; open: (id: string) =
 }
 
 function PostCard({ post, open, exact = false, note }: { post: Post; open: (id: string) => void; exact?: boolean; note?: string }) {
-  const person = defined(NEIGHBORS[post.author], `NEIGHBORS[${post.author}]`);
+  const person = NEIGHBORS[post.author];
   return (
     <li className="pc-post" data-post={post.id}>
       <header>
@@ -460,7 +456,7 @@ export function AuthConfig({ runtime }: { runtime: PorchRuntime }) {
     <>
       <section className="pl-config" aria-labelledby="rollout-title">
         <h3 id="rollout-title">Auth rollout</h3>
-        <p>Share of new sign-ins that auth 2.14.0 handles. The rest go to 2.13.4, and a browser keeps its group between attempts.</p>
+        <p>Share of new sign-ins that auth 2.14.0 handles. The rest go to 2.13.4. A browser keeps its group between attempts.</p>
         <div className="pl-segmented" role="group" aria-label="Auth 2.14.0 traffic">
           {steps.map((value) => (
             <button key={value} type="button" aria-pressed={runtime.canary === value} onClick={() => runtime.setCanary(value)}>
@@ -519,7 +515,7 @@ export function FanoutConfig({ runtime }: { runtime: PorchRuntime }) {
   const accounts = largeAccounts(runtime.readThreshold);
   const named = Object.entries(ACCOUNTS)
     .filter(([, account]) => runtime.readThreshold > 0 && account.followers > runtime.readThreshold)
-    .map(([id, account]) => `${defined(NEIGHBORS[id], `NEIGHBORS[${id}]`).name} (${account.followers.toLocaleString()})`);
+    .map(([id, account]) => `${NEIGHBORS[id].name} (${account.followers.toLocaleString()})`);
   const wait = (seconds: number) => (seconds < 1 ? "none" : seconds >= 120 ? `${Math.round(seconds / 60)} min` : `${Math.round(seconds)} s`);
   return (
     <>
@@ -572,7 +568,7 @@ export function FanoutConfig({ runtime }: { runtime: PorchRuntime }) {
         <h3 id="import-title">Events import</h3>
         <p>
           {runtime.imported >= IMPORT_TOTAL ? "Finished" : runtime.importPaused ? "Paused" : "Running"}: {runtime.imported} of {IMPORT_TOTAL} Chamber events posted, one every 4.5
-          seconds, each to {defined(ACCOUNTS.chamber, "ACCOUNTS.chamber").followers.toLocaleString()} followers.
+          seconds, each to {ACCOUNTS.chamber.followers.toLocaleString()} followers.
         </p>
         {runtime.imported < IMPORT_TOTAL ? (
           <button type="button" className="pl-ghost" onClick={() => runtime.setImportPaused(!runtime.importPaused)}>

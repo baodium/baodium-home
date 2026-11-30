@@ -22,11 +22,11 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     chapterSlug: "chapter-1",
     afterSectionId: "diagnosing-connection-pool-saturation",
     concept: "The 40-connection pool",
-    lead: "The readout on this page is the lab: 40 connections assigned, pending acquisitions, acquire time, and a query that stays near its baseline.",
+    lead: "The readout on this page is the lab: 40 connections assigned, pending acquisitions, acquire time, and query time near its baseline.",
     targets: [
       {
         kind: "lab",
-        href: "/labs/book/chapter-1",
+        href: "/system-design/experience/chapter-1",
         label: "Chapter 1 lab",
         detail: "Recommendation, the flag, and the shared pool",
       },
@@ -47,7 +47,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/labs/book/chapter-2",
+        href: "/system-design/experience/chapter-2",
         label: "Chapter 2 lab",
         detail: "40 connections, 400 lookups a second, 70 ms",
       },
@@ -58,13 +58,13 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     chapterSlug: "chapter-2",
     afterSectionId: "concurrency-and-connection-occupancy",
     concept: "Acquire time",
-    lead: "Occupancy is the time a connection is held. The tail that moves under load is the wait to acquire one.",
+    lead: "Occupancy is the time a connection is held. Under load, acquire wait is what rises.",
     targets: [
       {
         kind: "drill",
         href: "/play/tail-latency",
         label: "Tail Latency",
-        detail: "Acquire p95 against a query that stays at 70 ms",
+        detail: "Acquire p95 against query time held at 70 ms",
       },
     ],
   },
@@ -92,7 +92,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/labs/book/chapter-3",
+        href: "/system-design/experience/chapter-3",
         label: "Chapter 3 lab",
         detail: "Idempotency-Key, one charge, the outbox row",
       },
@@ -107,7 +107,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/labs/book/chapter-4",
+        href: "/system-design/experience/chapter-4",
         label: "Chapter 4 lab",
         detail: "Child deadline, permit, cancellation",
       },
@@ -117,8 +117,8 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     id: "ch4-cancel",
     chapterSlug: "chapter-4",
     afterSectionId: "cancellation-and-work-that-continues",
-    concept: "Work that continues",
-    lead: "A provider that does not see cancellation keeps running after checkout has returned.",
+    concept: "Work continuing after return",
+    lead: "Without cancellation, the provider keeps running after checkout has returned.",
     targets: [
       {
         kind: "drill",
@@ -137,7 +137,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/labs/book/chapter-5",
+        href: "/system-design/experience/chapter-5",
         label: "Chapter 5 lab",
         detail: "One key, one loader, one source permit",
       },
@@ -167,7 +167,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/labs/book/chapter-7",
+        href: "/system-design/experience/chapter-7",
         label: "Chapter 7 lab",
         detail: "Replica, primary fallback, or unavailable",
       },
@@ -182,7 +182,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/labs/book/chapter-12",
+        href: "/system-design/experience/chapter-12",
         label: "Chapter 12 lab",
         detail: "12 partitions, claim, then commit",
       },
@@ -197,7 +197,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/labs/book/chapter-14",
+        href: "/system-design/experience/chapter-14",
         label: "Chapter 14 lab",
         detail: "17.3, the planning case, four pools of 20",
       },

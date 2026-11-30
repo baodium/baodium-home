@@ -139,7 +139,7 @@ function ControlsPanel({
         <DrillControlLabel
           label="Exposure"
           tip="Percent of product-page traffic that calls Recommendation."
-          help="Percent of product-page traffic that calls Recommendation; 100 percent is the whole arrival rate. The pool stays at 40 connections."
+          help="Percent of product-page traffic that calls Recommendation. 100 percent is the whole arrival rate. The pool stays at 40 connections."
           value={`${controls.exposurePct}%`}
         />
         <input
@@ -341,7 +341,7 @@ export function SloWatchGame({
   const technologies = useMemo(() => catalog?.technologies ?? ["Feature flags", "Connection pools", "Acquire wait"], []);
   const takeaway =
     catalog?.takeaway ??
-    "Turning the flag off for new traffic stops fresh recommendation calls. The query stays near 70 ms, and acquire wait is the line that tracked the queue for a connection.";
+    "Turning the flag off for new traffic stops fresh recommendation calls. Query time stays near 70 ms while acquire wait tracks the queue for a connection.";
 
   const criteria = useMemo(
     () =>
@@ -453,7 +453,7 @@ export function SloWatchGame({
       <DrillPanelHeading
         status={
           <span className="flex flex-col items-end gap-1 sm:flex-row sm:items-baseline sm:gap-3">
-            <span className="font-mono text-[0.68rem] ">
+            <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em]">
               {statusLabel}
             </span>
             <span className="max-w-xs text-right">{snap.message}</span>
@@ -477,12 +477,12 @@ export function SloWatchGame({
             <tr>
               <td>Pool</td>
               <td>{Math.round(snap.poolUtil * 100)}% of {POOL}</td>
-              <td>Busy connections divided by 40, with utilization at or under 100 percent. Extra lookups wait.</td>
+              <td>Busy connections divided by 40. Utilization stays at or under 100 percent. Extra lookups wait.</td>
             </tr>
             <tr>
               <td>Query</td>
               <td>{QUERY_MS} ms</td>
-              <td>The database hold stays here while acquire time moves.</td>
+              <td>The database hold. It stays here while acquire time moves.</td>
             </tr>
             <tr>
               <td>Pending</td>
@@ -515,7 +515,7 @@ export function SloWatchGame({
           tip="Admitted work waiting for a free pool slot."
           value={snap.pending}
           max={80}
-          format={(n) => n.toFixed(0)}
+          format={(n) => `${n.toFixed(0)}`}
           warnAt={0.35}
           dangerAt={0.7}
         />

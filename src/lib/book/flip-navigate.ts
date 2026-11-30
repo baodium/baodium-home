@@ -9,7 +9,7 @@ type FlipRouter = {
   push: (href: string, options?: { transitionTypes?: string[] }) => void;
 };
 
-/** Chapter flip via Next.js transitionTypes  to  React ViewTransition. */
+/** Chapter flip via Next.js transitionTypes → React ViewTransition. */
 export function flipNavigate(
   router: FlipRouter,
   href: string,

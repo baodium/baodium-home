@@ -6,6 +6,7 @@ import {
   WWW_HOST,
   apexLocation,
   mapLabsHostPath,
+  mapLegacyPath,
 } from "@/lib/redirects";
 
 function hostOf(request: NextRequest): string {
@@ -34,6 +35,11 @@ export function middleware(request: NextRequest) {
   // Local / preview: allow Host override tests without touching loopback pages.
   if (host !== APEX_HOST && host !== "127.0.0.1" && host !== "localhost") {
     return NextResponse.next();
+  }
+
+  const renamed = mapLegacyPath(pathname);
+  if (renamed) {
+    return NextResponse.redirect(apexLocation(renamed) + search, 308);
   }
 
   return NextResponse.next();

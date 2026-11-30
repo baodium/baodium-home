@@ -121,10 +121,7 @@ function ShortLabSession({ lab }: { lab: NonNullable<ReturnType<typeof getShortL
             label="Lab mode"
             layoutId={`short-lab-mode-${lab.slug}`}
             value={mode}
-            onChange={(id) => {
-              if (id !== "guided" && !guidedDone && mode === "guided") return;
-              applyMode(id);
-            }}
+            onChange={applyMode}
             options={[
               {
                 id: "guided",
@@ -134,20 +131,12 @@ function ShortLabSession({ lab }: { lab: NonNullable<ReturnType<typeof getShortL
               {
                 id: "practice",
                 label: "Practice",
-                disabled: !guidedDone && mode === "guided",
-                title:
-                  !guidedDone && mode === "guided"
-                    ? "Finish Guided mode before Practice opens."
-                    : "In Practice, the controls stay open after you have seen the incident once.",
+                title: "In Practice, the controls stay open after you have seen the incident once.",
               },
               {
                 id: "challenge",
                 label: "Challenge",
-                disabled: !guidedDone && mode === "guided",
-                title:
-                  !guidedDone && mode === "guided"
-                    ? "Finish Practice before Challenge opens."
-                    : "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers.",
+                title: "Challenge starts mid-incident. The prompt does not name the fix. A pass comes from the numbers.",
               },
             ]}
           />
@@ -201,7 +190,7 @@ function ShortLabSession({ lab }: { lab: NonNullable<ReturnType<typeof getShortL
               yUnit={lab.chart.yUnit}
               series={lab.chart.series}
               points={snap.series}
-              {...(lab.chart.guide ? { guide: lab.chart.guide } : {})}
+              guide={lab.chart.guide}
             />
             {mode === "challenge" ? (
               <div
@@ -271,8 +260,8 @@ function ShortLabSession({ lab }: { lab: NonNullable<ReturnType<typeof getShortL
 
             {mode === "guided" && stage ? (
               <section className="exp-panel" aria-live="polite">
-                <p className="book-step-count">
-                  Step {stageIndex + 1} of {lab.stages.length}: {stage.title}
+                <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[color:var(--exp-faint)]">
+                  {stage.letter} of {lab.stages[lab.stages.length - 1]?.letter}
                 </p>
                 <h2 className="mt-1 font-serif text-lg text-[color:var(--exp-fg)]">{stage.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-[color:var(--exp-muted)]">{stage.body}</p>

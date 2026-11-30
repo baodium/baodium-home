@@ -1,12 +1,5 @@
 import { readStored, writeStored } from "@/lib/storage";
-import { markOpened, markPassed } from "@/lib/progress";
 import { SRE_LESSONS, type SreLabKey, type SreMode } from "@/lib/sre/catalog";
-import { isRecord } from "@/lib/strict";
-
-/** Shared progress id for a lesson (brief §4.4). */
-export function lessonProgressId(id: SreLabKey): string {
-  return `lesson:${id}`;
-}
 
 const KEY = "baodium-sre-progress-v1";
 const EVENT = "baodium-sre-progress";
@@ -31,27 +24,25 @@ export function loadSreProgress(): SreProgress {
   cachedRaw = raw;
   cache = {};
   try {
-    const parsed: unknown = JSON.parse(raw ?? "{}");
-    if (!isRecord(parsed)) return cache;
+    const parsed = JSON.parse(raw ?? "{}");
     for (const { id } of SRE_LESSONS) {
-      const item = parsed[id];
-      if (!isRecord(item)) continue;
-      const completedModes = Array.isArray(item.completedModes)
-        ? item.completedModes.filter(
-            (mode: unknown): mode is SreMode =>
-              mode === "guided" ||
-              mode === "practice" ||
-              mode === "challenge",
-          )
-        : [];
+      const item = parsed?.[id];
+      if (!item || typeof item !== "object") continue;
       cache[id] = {
         opened: item.opened === true,
-        completedModes,
+        completedModes: Array.isArray(item.completedModes)
+          ? item.completedModes.filter(
+              (mode: unknown): mode is SreMode =>
+                mode === "guided" ||
+                mode === "practice" ||
+                mode === "challenge",
+            )
+          : [],
         updatedAt:
           typeof item.updatedAt === "number" && Number.isFinite(item.updatedAt)
             ? item.updatedAt
             : 0,
-        ...(typeof item.evidence === "string" ? { evidence: item.evidence } : {}),
+        evidence: typeof item.evidence === "string" ? item.evidence : undefined,
       };
     }
   } catch {
@@ -74,13 +65,11 @@ export function recordSreProgress(
 ) {
   const previous = loadSreProgress();
   const modes = previous[id]?.completedModes ?? [];
-  const completedModes =
-    mode && !modes.includes(mode) ? [...modes, mode] : modes;
   const next: SreProgress = {
     ...previous,
     [id]: {
       opened: true,
-      completedModes,
+      completedModes: mode && !modes.includes(mode) ? [...modes, mode] : modes,
       updatedAt: Date.now(),
       evidence: evidence ?? previous[id]?.evidence,
     },
@@ -89,7 +78,4 @@ export function recordSreProgress(
   cache = next;
   writeStored(KEY, cachedRaw);
   window.dispatchEvent(new Event(EVENT));
-  // Bridge onto the shared progress model (Not started / In progress / Passed).
-  if (completedModes.length > 0) markPassed(lessonProgressId(id));
-  else markOpened(lessonProgressId(id));
 }

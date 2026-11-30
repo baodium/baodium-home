@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { at, defined } from "../src/lib/strict";
 import { LarderRuntime, LARDER_INCIDENTS, RUTH_CART, TEST_CARD } from "../src/lib/products/larder";
 import { cacheKey, NorthlightRuntime, NORTHLIGHT_INCIDENTS, PlaybackSession, type CacheRule } from "../src/lib/products/northlight";
 import { PorchRuntime, PORCH_INCIDENTS, POSTS, ROSA_POST } from "../src/lib/products/porch";
@@ -69,10 +68,10 @@ testFile("charge", CHARGE_V158, CHARGE_FIX, ["chargeCheckout"], CHARGE_TESTS, [C
 
 {
   console.log("\nLarder: checkout fails for some carts");
-  const lab = new LarderRuntime(at(LARDER_INCIDENTS, 0)).boot();
-  const success = at(at(lab.charts(), 0).series, 0).points.filter((p) => p.v !== null);
-  const early = success.slice(0, 20).map((p) => defined(p.v));
-  const late = success.slice(-20).map((p) => defined(p.v));
+  const lab = new LarderRuntime(LARDER_INCIDENTS[0]).boot();
+  const success = lab.charts()[0].series[0].points.filter((p) => p.v !== null);
+  const early = success.slice(0, 20).map((p) => p.v!);
+  const late = success.slice(-20).map((p) => p.v!);
   const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
   console.log(`  success before release ${mean(early).toFixed(1)}%, after ${mean(late).toFixed(1)}%`);
   expect(mean(early) > 99 && mean(late) < 93, "success rate drops at release 142");
@@ -80,14 +79,14 @@ testFile("charge", CHARGE_V158, CHARGE_FIX, ["chargeCheckout"], CHARGE_TESTS, [C
   expect(!maya.ok && maya.code === "amount_mismatch", `Maya's order fails (${maya.code}, sent ${maya.amount}, expected ${maya.expected})`);
   expect(lab.telemetry.logs.some((line) => line.attrs.checkout_id === maya.checkoutId && line.attrs.reason === "amount_mismatch"), "her reference finds the payments log line");
   expect(lab.previewTotal([{ sku: "olive-oil", quantity: 1 }, { sku: "sea-salt", quantity: 1 }], "") === 2924, "cart shows $29.24 before the fix");
-  const prior = defined(lab.releases.find((release) => release.version === "141"));
+  const prior = lab.releases.find((release) => release.version === "141")!;
   lab.rollback(prior.id);
   expect(lab.releases.find((release) => release.state === "live")?.version === "142", "rollback to 141 is refused");
   lab.ship(PRICING_FIX, "Price in integer cents");
   run(lab, 5);
   const again = lab.placeOrder([{ sku: "olive-oil", quantity: 1 }, { sku: "sea-salt", quantity: 1 }], "");
   expect(again.ok, `Maya's order goes through after the fix (${again.orderId})`);
-  expect(!at(lab.checks(), 0).done, `mismatch check waits for the window: ${at(lab.checks(), 0).detail}`);
+  expect(!lab.checks()[0].done, `mismatch check waits for the window: ${lab.checks()[0].detail}`);
   run(lab, 31);
   expect(lab.checks().every((check) => check.done), `all checks pass: ${lab.checks().map((c) => c.detail).join(" | ")}`);
   expect(Boolean(lab.resolvedAt), "incident resolved");
@@ -95,16 +94,16 @@ testFile("charge", CHARGE_V158, CHARGE_FIX, ["chargeCheckout"], CHARGE_TESTS, [C
 
 {
   console.log("\nLarder: checkout became slow");
-  const lab = new LarderRuntime(at(LARDER_INCIDENTS, 1)).boot();
-  const p95 = at(at(lab.charts(), 0).series, 0).points.filter((p) => p.v !== null).map((p) => defined(p.v));
-  console.log(`  p95 early ${Math.round(at(p95, 5))} ms, late ${Math.round(at(p95, p95.length - 2))} ms`);
-  expect(at(p95, 5) < 800 && at(p95, p95.length - 2) > 1400, "p95 climbs above the objective at release 151");
+  const lab = new LarderRuntime(LARDER_INCIDENTS[1]).boot();
+  const p95 = lab.charts()[0].series[0].points.filter((p) => p.v !== null).map((p) => p.v!);
+  console.log(`  p95 early ${Math.round(p95[5])} ms, late ${Math.round(p95[p95.length - 2])} ms`);
+  expect(p95[5] < 800 && p95[p95.length - 2] > 1400, "p95 climbs above the objective at release 151");
   const big = ["olive-oil", "sea-salt", "honey", "rigatoni", "coffee", "sardines"].map((sku) => ({ sku, quantity: 1 }));
   const slow = lab.placeOrder(big, "");
   expect(slow.ok && slow.ms > 1400, `six-product order takes ${slow.ms} ms`);
-  const trace = defined(lab.telemetry.traces.find((item) => item.attrs.checkout_id === slow.checkoutId));
+  const trace = lab.telemetry.traces.find((item) => item.attrs.checkout_id === slow.checkoutId)!;
   expect(trace.spans.filter((span) => span.name === "inventory.reserve").length === 6, "trace shows six inventory.reserve spans");
-  const v150 = defined(lab.releases.find((release) => release.version === "150"));
+  const v150 = lab.releases.find((release) => release.version === "150")!;
   lab.rollback(v150.id);
   run(lab, 2);
   const fast = lab.placeOrder(big, "");
@@ -112,7 +111,7 @@ testFile("charge", CHARGE_V158, CHARGE_FIX, ["chargeCheckout"], CHARGE_TESTS, [C
   run(lab, 32);
   expect(lab.checks().every((check) => check.done), `rollback path resolves: ${lab.checks().map((c) => c.detail).join(" | ")}`);
 
-  const fix = new LarderRuntime(at(LARDER_INCIDENTS, 1)).boot();
+  const fix = new LarderRuntime(LARDER_INCIDENTS[1]).boot();
   fix.ship(RESERVE_FIX, "Reserve with reserveMany");
   run(fix, 2);
   const order = fix.placeOrder(big, "");
@@ -133,8 +132,8 @@ function watch(lab: NorthlightRuntime, network: "broadband" | "fiber", bps: numb
 
 {
   console.log("\nNorthlight: films stall on ordinary connections");
-  const lab = new NorthlightRuntime(at(NORTHLIGHT_INCIDENTS, 0)).boot();
-  const ratio = at(at(lab.charts(), 0).series, 0).points.filter((p) => p.v !== null).map((p) => defined(p.v));
+  const lab = new NorthlightRuntime(NORTHLIGHT_INCIDENTS[0]).boot();
+  const ratio = lab.charts()[0].series[0].points.filter((p) => p.v !== null).map((p) => p.v!);
   const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
   console.log(`  rebuffering before ${mean(ratio.slice(0, 20)).toFixed(2)}%, after ${mean(ratio.slice(-20)).toFixed(2)}%`);
   expect(mean(ratio.slice(0, 20)) < 1 && mean(ratio.slice(-20)) > 3, "rebuffering jumps at player 3.8.0");
@@ -151,10 +150,10 @@ function watch(lab: NorthlightRuntime, network: "broadband" | "fiber", bps: numb
 
 {
   console.log("\nNorthlight: Frankfurt viewers stall on fiber");
-  const lab = new NorthlightRuntime(at(NORTHLIGHT_INCIDENTS, 1)).boot();
-  const byEdge = at(lab.charts(), 0).series;
+  const lab = new NorthlightRuntime(NORTHLIGHT_INCIDENTS[1]).boot();
+  const byEdge = lab.charts()[0].series;
   const tail = (label: string) => {
-    const points = defined(byEdge.find((s) => s.label === label)).points.filter((p) => p.v !== null).slice(-20).map((p) => defined(p.v));
+    const points = byEdge.find((s) => s.label === label)!.points.filter((p) => p.v !== null).slice(-20).map((p) => p.v!);
     return points.reduce((a, b) => a + b, 0) / Math.max(1, points.length);
   };
   console.log(`  rebuffering fra-2 ${tail("fra-2").toFixed(1)}%, fra-1 ${tail("fra-1").toFixed(2)}%, ord-1 ${tail("ord-1").toFixed(2)}%`);
@@ -171,9 +170,9 @@ function watch(lab: NorthlightRuntime, network: "broadband" | "fiber", bps: numb
 
 {
   console.log("\nPorch: sign-in canary");
-  const lab = new PorchRuntime(at(PORCH_INCIDENTS, 0)).boot();
-  const series = at(lab.charts(), 1).series;
-  const last = (label: string) => defined(series.find((s) => s.label === label)).points.filter((p) => p.v !== null).slice(-10).map((p) => defined(p.v));
+  const lab = new PorchRuntime(PORCH_INCIDENTS[0]).boot();
+  const series = lab.charts()[1].series;
+  const last = (label: string) => series.find((s) => s.label === label)!.points.filter((p) => p.v !== null).slice(-10).map((p) => p.v!);
   console.log(`  2.13.4 ${last("2.13.4").slice(-1)[0]?.toFixed(0)}%, 2.14.0 ${last("2.14.0").slice(-1)[0]?.toFixed(0)}%`);
   expect(!lab.mySignIn().ok, "your sign-in is bounced");
   lab.setCanary(0);
@@ -181,7 +180,7 @@ function watch(lab: NorthlightRuntime, network: "broadband" | "fiber", bps: numb
   run(lab, 32);
   expect(lab.checks().every((check) => check.done), `rollback path resolves: ${lab.checks().map((c) => c.detail).join(" | ")}`);
 
-  const forward = new PorchRuntime(at(PORCH_INCIDENTS, 0)).boot();
+  const forward = new PorchRuntime(PORCH_INCIDENTS[0]).boot();
   forward.publishKey();
   expect(!forward.mySignIn().ok, "publishing does not help until the cache refreshes");
   run(forward, 31);
@@ -192,7 +191,7 @@ function watch(lab: NorthlightRuntime, network: "broadband" | "fiber", bps: numb
 
 {
   console.log("\nPorch: posts go missing");
-  const lab = new PorchRuntime(at(PORCH_INCIDENTS, 1)).boot();
+  const lab = new PorchRuntime(PORCH_INCIDENTS[1]).boot();
   const scroll = () => {
     const ids: string[] = [];
     let cursor: unknown = null;
@@ -213,19 +212,19 @@ function watch(lab: NorthlightRuntime, network: "broadband" | "fiber", bps: numb
   expect(lab.checks().every((check) => check.done), `all checks pass: ${lab.checks().map((c) => c.detail).join(" | ")}`);
 }
 
-const byId = (incidents: IncidentDef[], id: string) => defined(incidents.find((incident) => incident.id === id), id);
+const byId = (incidents: IncidentDef[], id: string) => incidents.find((incident) => incident.id === id)!;
 const status = (runtime: LabRuntime) => runtime.checks().map((check) => `${check.done ? "ok" : "no"} ${check.detail}`).join(" | ");
-const check = (runtime: LabRuntime, id: string) => defined(runtime.checks().find((item) => item.id === id), id);
+const check = (runtime: LabRuntime, id: string) => runtime.checks().find((item) => item.id === id)!;
 const recent = (runtime: LabRuntime, chart: string, series = 0, count = 3) => {
-  const points = at(defined(runtime.charts().find((item) => item.id === chart), chart).series, series).points.filter((point) => point.v !== null).slice(-count);
-  return points.reduce((sum, point) => sum + defined(point.v), 0) / Math.max(1, points.length);
+  const points = runtime.charts().find((item) => item.id === chart)!.series[series].points.filter((point) => point.v !== null).slice(-count);
+  return points.reduce((sum, point) => sum + point.v!, 0) / Math.max(1, points.length);
 };
 
 {
   console.log("\nLarder: some customers were charged twice");
   const incident = byId(LARDER_INCIDENTS, "double-charge");
   const lab = new LarderRuntime(incident).boot();
-  const extra = at(at(lab.charts(), 1).series, 0).points.map((point) => point.v ?? 0);
+  const extra = lab.charts()[1].series[0].points.map((point) => point.v ?? 0);
   const total = (values: number[]) => values.reduce((sum, value) => sum + value, 0);
   expect(total(extra.slice(0, 15)) === 0 && total(extra.slice(-15)) > 30, `duplicate charges appear only after release 158 (${total(extra.slice(-15)).toFixed(0)} in the last 15 buckets)`);
   expect(lab.ruthOrder?.ok && lab.ruthOrder.chargeIds.length === 2, `Ruth's order ${lab.ruthOrder?.orderId} carries ${lab.ruthOrder?.chargeIds.length} charges`);

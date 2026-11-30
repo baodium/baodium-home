@@ -1,6 +1,6 @@
 /**
- * Phase 1 host + path redirect map (brief §3.1 + docs/audit.md).
- * Used by middleware, next.config, and Playwright redirect fixtures.
+ * Host + path redirects so labs.baodium.com and rebuild-era URLs land on baodium.com.
+ * Restored site routes (/system-design, /sre-labs, /labs) stay canonical.
  */
 
 export const APEX_ORIGIN = "https://baodium.com";
@@ -8,7 +8,7 @@ export const LABS_HOST = "labs.baodium.com";
 export const WWW_HOST = "www.baodium.com";
 export const APEX_HOST = "baodium.com";
 
-/** Static lesson slugs that live under /sre-labs/<slug> today. */
+/** Static lesson slugs under /sre-labs/<slug>. */
 export const LESSON_SLUGS = [
   "alert",
   "analytics",
@@ -24,25 +24,23 @@ export const LESSON_SLUGS = [
 export const PRODUCT_IDS = ["larder", "northlight", "porch"] as const;
 
 export type PathRedirect = {
-  /** Old public path (no trailing slash; "" means apex root). */
   from: string;
-  /** New public path on baodium.com. */
   to: string;
 };
 
 /**
- * Exact old → new path renames for apex (and for labs-host after mapping).
+ * Rebuild-era public paths → restored routes on baodium.com.
  * More-specific prefixes must be checked before less-specific ones.
  */
 export const EXACT_PATH_REDIRECTS: readonly PathRedirect[] = [
-  { from: "/system-design/experience", to: "/labs/book" },
-  { from: "/system-design", to: "/book" },
-  { from: "/sre-labs/observability/setup", to: "/labs/local" },
-  { from: "/sre-labs/coding", to: "/labs/exercises" },
-  { from: "/sre-labs", to: "/labs/lessons" },
+  { from: "/labs/book", to: "/system-design/experience" },
+  { from: "/book", to: "/system-design" },
+  { from: "/labs/local", to: "/sre-labs/observability/setup" },
+  { from: "/labs/exercises", to: "/sre-labs/coding" },
+  { from: "/labs/lessons", to: "/sre-labs" },
   ...LESSON_SLUGS.map((slug) => ({
-    from: `/sre-labs/${slug}`,
-    to: `/labs/lessons/${slug}`,
+    from: `/labs/lessons/${slug}`,
+    to: `/sre-labs/${slug}`,
   })),
 ] as const;
 
@@ -52,8 +50,7 @@ function stripTrailingSlash(path: string): string {
 }
 
 /**
- * Map an old path to its §3.1 destination path, or null if the path is not renamed.
- * Query strings should be stripped before calling.
+ * Map a rebuild-era path to its restored destination, or null if unchanged.
  */
 export function mapLegacyPath(pathname: string): string | null {
   const path = stripTrailingSlash(pathname.startsWith("/") ? pathname : `/${pathname}`);
@@ -62,24 +59,27 @@ export function mapLegacyPath(pathname: string): string | null {
     if (path === rule.from) return rule.to;
   }
 
-  if (path.startsWith("/system-design/experience/")) {
-    return `/labs/book/${path.slice("/system-design/experience/".length)}`;
+  if (path.startsWith("/labs/book/")) {
+    return `/system-design/experience/${path.slice("/labs/book/".length)}`;
   }
 
-  if (path.startsWith("/system-design/")) {
-    return `/book/${path.slice("/system-design/".length)}`;
+  // Page routes only — leave /book/book-hero.gif and /book/figures/* alone.
+  if (path.startsWith("/book/")) {
+    const rest = path.slice("/book/".length);
+    if (!rest || rest.includes(".") || rest.startsWith("figures/")) return null;
+    return `/system-design/${rest}`;
   }
 
-  if (path.startsWith("/sre-labs/coding/")) {
-    return `/labs/exercises/${path.slice("/sre-labs/coding/".length)}`;
+  if (path.startsWith("/labs/exercises/")) {
+    return `/sre-labs/coding/${path.slice("/labs/exercises/".length)}`;
   }
 
   for (const product of PRODUCT_IDS) {
-    const prefix = `/sre-labs/${product}/`;
+    const prefix = `/labs/incidents/${product}/`;
     if (path.startsWith(prefix)) {
       const incident = path.slice(prefix.length);
       if (incident && !incident.includes("/")) {
-        return `/labs/incidents/${product}/${incident}`;
+        return `/sre-labs/${product}/${incident}`;
       }
     }
   }
@@ -89,7 +89,7 @@ export function mapLegacyPath(pathname: string): string | null {
 
 /**
  * Destination path on the apex host for a labs.baodium.com request.
- * Root → /labs; renamed paths use mapLegacyPath; everything else keeps the same path.
+ * Root → /labs; rebuild paths map to restored routes; everything else keeps the same path.
  */
 export function mapLabsHostPath(pathname: string): string {
   const path = stripTrailingSlash(pathname.startsWith("/") ? pathname : `/${pathname}`);
@@ -104,7 +104,7 @@ export function apexLocation(path: string): string {
 }
 
 /**
- * Next.js `redirects()` entries for apex path renames (permanent → 308).
+ * Next.js `redirects()` entries for rebuild-era path renames (permanent → 308).
  * Host-based labs → apex moves live in middleware.
  */
 export function nextPathRedirects(): Array<{
@@ -114,88 +114,63 @@ export function nextPathRedirects(): Array<{
 }> {
   return [
     {
-      source: "/system-design/experience",
-      destination: "/labs/book",
+      source: "/labs/book",
+      destination: "/system-design/experience",
       permanent: true,
     },
     {
-      source: "/system-design/experience/:slug*",
-      destination: "/labs/book/:slug*",
+      source: "/labs/book/:slug*",
+      destination: "/system-design/experience/:slug*",
       permanent: true,
     },
     {
-      source: "/system-design",
-      destination: "/book",
+      source: "/book",
+      destination: "/system-design",
+      permanent: true,
+    },
+    // Single segment without a file extension (not book-hero.gif / figures).
+    {
+      source: "/book/:slug([^/.]+)",
+      destination: "/system-design/:slug",
       permanent: true,
     },
     {
-      source: "/system-design/:slug*",
-      destination: "/book/:slug*",
+      source: "/labs/local",
+      destination: "/sre-labs/observability/setup",
       permanent: true,
     },
     {
-      source: "/sre-labs/observability/setup",
-      destination: "/labs/local",
+      source: "/labs/exercises",
+      destination: "/sre-labs/coding",
       permanent: true,
     },
     {
-      source: "/sre-labs/coding",
-      destination: "/labs/exercises",
+      source: "/labs/exercises/:slug*",
+      destination: "/sre-labs/coding/:slug*",
       permanent: true,
     },
     {
-      source: "/sre-labs/coding/:slug*",
-      destination: "/labs/exercises/:slug*",
-      permanent: true,
-    },
-    {
-      source: "/sre-labs",
-      destination: "/labs/lessons",
+      source: "/labs/lessons",
+      destination: "/sre-labs",
       permanent: true,
     },
     ...LESSON_SLUGS.map((slug) => ({
-      source: `/sre-labs/${slug}`,
-      destination: `/labs/lessons/${slug}`,
+      source: `/labs/lessons/${slug}`,
+      destination: `/sre-labs/${slug}`,
       permanent: true as const,
     })),
     ...PRODUCT_IDS.map((product) => ({
-      source: `/sre-labs/${product}/:incident`,
-      destination: `/labs/incidents/${product}/:incident`,
+      source: `/labs/incidents/${product}/:incident`,
+      destination: `/sre-labs/${product}/:incident`,
       permanent: true as const,
     })),
   ];
 }
 
-/**
- * Internal rewrites so new paths serve existing page modules (no UI move).
- * Evaluated after redirects, so old URLs never fall through here.
- */
+/** No internal rewrites required: restored routes are the page modules. */
 export function nextPathRewrites(): Array<{
   source: string;
   destination: string;
 }> {
-  return [
-    { source: "/book", destination: "/system-design" },
-    { source: "/book/:slug*", destination: "/system-design/:slug*" },
-    { source: "/labs/book", destination: "/system-design/experience" },
-    {
-      source: "/labs/book/:slug*",
-      destination: "/system-design/experience/:slug*",
-    },
-    { source: "/labs/lessons", destination: "/sre-labs" },
-    ...LESSON_SLUGS.map((slug) => ({
-      source: `/labs/lessons/${slug}`,
-      destination: `/sre-labs/${slug}`,
-    })),
-    { source: "/labs/exercises", destination: "/sre-labs/coding" },
-    {
-      source: "/labs/exercises/:slug*",
-      destination: "/sre-labs/coding/:slug*",
-    },
-    { source: "/labs/local", destination: "/sre-labs/observability/setup" },
-    ...PRODUCT_IDS.map((product) => ({
-      source: `/labs/incidents/${product}/:incident`,
-      destination: `/sre-labs/${product}/:incident`,
-    })),
-  ];
+  return [];
 }

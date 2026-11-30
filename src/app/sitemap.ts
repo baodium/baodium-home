@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
+import { playGames } from "@/data/play-games";
 import { getAllSlugs } from "@/lib/book/catalog";
 import { CODING_PROBLEMS } from "@/lib/labs/coding";
 import { labChapters } from "@/lib/learning/registry";
 import { PRODUCT_ORDER, PRODUCTS } from "@/lib/products/registry";
 import { LESSON_SLUGS } from "@/lib/redirects";
-import { playGames } from "@/data/play-games";
 
 function url(path: string): string {
   if (path === "/") return site.url;
@@ -20,11 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/news",
     "/projects",
     "/labs",
-    "/book",
-    "/labs/lessons",
-    "/labs/exercises",
-    "/labs/book",
-    "/labs/local",
+    "/system-design",
+    "/system-design/experience",
+    "/sre-labs",
+    "/sre-labs/coding",
+    "/sre-labs/observability",
+    "/sre-labs/observability/setup",
     "/play",
   ].map((path) => ({
     url: url(path),
@@ -35,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const slug of getAllSlugs()) {
     entries.push({
-      url: url(`/book/${slug}`),
+      url: url(`/system-design/${slug}`),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.6,
@@ -44,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const slug of LESSON_SLUGS) {
     entries.push({
-      url: url(`/labs/lessons/${slug}`),
+      url: url(`/sre-labs/${slug}`),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.6,
@@ -53,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const problem of CODING_PROBLEMS) {
     entries.push({
-      url: url(`/labs/exercises/${problem.id}`),
+      url: url(`/sre-labs/coding/${problem.id}`),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.5,
@@ -61,9 +62,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   for (const product of PRODUCT_ORDER) {
+    entries.push({
+      url: url(`/sre-labs/${product}`),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    });
     for (const incident of PRODUCTS[product].incidents) {
       entries.push({
-        url: url(`/labs/incidents/${product}/${incident.id}`),
+        url: url(`/sre-labs/${product}/${incident.id}`),
         lastModified: now,
         changeFrequency: "monthly",
         priority: 0.8,
@@ -75,7 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const slug = chapter.labHref?.split("/").pop();
     if (!slug) continue;
     entries.push({
-      url: url(`/labs/book/${slug}`),
+      url: url(`/system-design/experience/${slug}`),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.6,
@@ -91,14 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  // Unrenamed public routes that remain reachable after Phase 1.
   entries.push(
-    {
-      url: url("/sre-labs/observability"),
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.4,
-    },
     ...["metrics", "promql", "dashboards", "traces", "logs", "alerts", "incident"].map(
       (lesson) => ({
         url: url(`/sre-labs/observability/${lesson}`),
@@ -108,15 +108,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }),
     ),
   );
-
-  for (const product of PRODUCT_ORDER) {
-    entries.push({
-      url: url(`/sre-labs/${product}`),
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    });
-  }
 
   return entries;
 }

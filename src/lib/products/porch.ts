@@ -1,4 +1,3 @@
-import { at as atIndex, compactDefined, defined } from "../strict";
 import { compileModule } from "./code";
 import { CLEAN_WINDOW_S, LabRuntime, cleanCheck, hex, lognormal, seeded } from "./runtime";
 import { quantile, type Span } from "./telemetry";
@@ -85,7 +84,7 @@ export const POSTS: Post[] = [
   { id: "p_0377", author: "june", createdAt: ts("07:55:00"), body: "Ravenswood community garden is collecting bulbs for next spring. Drop-off box by the shed through December.", thanks: 8, replies: 0, topic: "Events" },
   { id: "p_0376", author: "theo", createdAt: ts("07:55:00"), body: "Lost: a navy mitten with a fox on it, toddler size, somewhere between Winchester and the Damen station.", thanks: 6, replies: 3, topic: "Lost and found" },
   { id: "p_0370", author: "hal", createdAt: ts("07:31:18"), body: "Alley pickup on our block moved to Thursdays for the holidays, per the ward office.", thanks: 5, replies: 1 },
-  { id: "p_0366", author: "ines", createdAt: ts("07:02:51"), body: "We’re hiring a morning baker, four days a week. Prior bakery work helps; early mornings are required.", thanks: 3, replies: 2 },
+  { id: "p_0366", author: "ines", createdAt: ts("07:02:51"), body: "We’re hiring a morning baker, four days a week. Experience helps, early mornings are required.", thanks: 3, replies: 2 },
   { id: "p_0361", author: "marcus", createdAt: ts("06:48:09"), body: "Heads up: the Montrose bridge path is icy under the overpass.", thanks: 14, replies: 0, topic: "Safety" },
 ];
 
@@ -239,7 +238,7 @@ export type PartitionStat = { partition: number; consumer: string; waiting: numb
 const SCRIPTED: { at: [number, number, number]; id: string; author: string; body: string; topic?: Post["topic"] }[] = [
   { at: [10, 33, 0], id: "p_0437", author: "ward47", body: "Leaf pickup ends December 5. Bags at the curb by 7 AM on your regular day.", topic: "Safety" },
   { at: [10, 39, 5], id: "p_0440", author: "priya", body: "Found: a set of keys on a red lanyard outside Sulzer library. They’re at the front desk.", topic: "Lost and found" },
-  { at: [10, 41, 20], id: "p_0443", author: "hal", body: "Strong gas smell at Leland and Hermitage; Peoples Gas is on the way. Please keep kids and dogs off the block until they clear it.", topic: "Safety" },
+  { at: [10, 41, 20], id: "p_0443", author: "hal", body: "Strong gas smell at Leland and Hermitage. Peoples Gas is on the way. Please keep kids and dogs off the block until they clear it.", topic: "Safety" },
   { at: [10, 42, 30], id: "p_0444", author: "june", body: "Is anyone else smelling gas near Hermitage? We’ve closed the windows.", topic: "Safety" },
   { at: [10, 44, 10], id: "p_0446", author: "marcus", body: "The line at the Lincoln Ave bakery is around the block. Worth it." },
 ];
@@ -267,7 +266,7 @@ export class PorchRuntime extends LabRuntime {
   imported = 0;
   readonly feedPosts = new Map<string, LivePost>();
   private queues: Job[][] = Array.from({ length: PARTITIONS }, () => []);
-  private rates: number[] = Array.from({ length: PARTITIONS }, () => 0);
+  private rates: number[] = new Array(PARTITIONS).fill(0);
   private importStart = 0;
   private nextImportAt = 0;
   private nextPost?: number;
@@ -292,8 +291,8 @@ export class PorchRuntime extends LabRuntime {
     if (incident.id === "signin") {
       this.addRelease({ service: "auth", version: "2.13.4", t: at(15, 12) - 3 * day, author: "nadia.r", note: "Rate-limit password attempts per account", state: "live", traffic: 100 });
       this.addRelease({ service: "auth", version: "2.14.0", t: at(10, 31), author: "felix.m", note: "Sign sessions with the new key porch-2026-11", state: "canary", traffic: 25 });
-      atIndex(this.releases, 1).traffic = 75;
-      delete this.code;
+      this.releases[1].traffic = 75;
+      this.code = undefined;
     } else if (incident.id === "slow-posts") {
       this.canary = 0;
       this.keyPublished = true;
@@ -307,7 +306,7 @@ export class PorchRuntime extends LabRuntime {
         date.setHours(...item.at, 0);
         return date.getTime();
       });
-      delete this.code;
+      this.code = undefined;
     } else {
       this.canary = 0;
       this.keyPublished = true;
@@ -328,11 +327,11 @@ export class PorchRuntime extends LabRuntime {
     }
   }
 
-  protected override codeService() {
+  protected codeService() {
     return "feed-api";
   }
 
-  protected override install(mod: unknown) {
+  protected install(mod: unknown) {
     this.paginate = mod as Paginate;
     this.fixAt = this.now;
   }
@@ -371,7 +370,7 @@ export class PorchRuntime extends LabRuntime {
     else this.simulateFeed(from, to);
   }
 
-  protected override onReleaseChange(release: Release) {
+  protected onReleaseChange(release: Release) {
     if (release.service !== "feed-fanout") return;
     this.fanoutVersion = release.version;
   }
@@ -391,10 +390,10 @@ export class PorchRuntime extends LabRuntime {
     const full: LivePost = { thanks: 0, replies: 0, createdAt: isoAt(t), ...post, postedAt: t, partition };
     if (keep) this.feedPosts.set(full.id, full);
     const skipped = this.mergedAtRead(post.author);
-    if (!skipped) atIndex(this.queues, partition).push({ post: post.id, author: post.author, followers: post.followers, remaining: post.followers, at: t });
+    if (!skipped) this.queues[partition].push({ post: post.id, author: post.author, followers: post.followers, remaining: post.followers, at: t });
     if (!quiet) {
       const service = post.author === "chamber" ? "events-import" : "api";
-      this.telemetry.log(t, "info", service, post.author === "chamber" ? "event posted" : "post created", { post_id: post.id, author: post.author === "chamber" ? "ravenswood-chamber" : post.author, followers: post.followers, partition: skipped ? "read-time" : partition }, compactDefined({ mine: post.mine }));
+      this.telemetry.log(t, "info", service, post.author === "chamber" ? "event posted" : "post created", { post_id: post.id, author: post.author === "chamber" ? "ravenswood-chamber" : post.author, followers: post.followers, partition: skipped ? "read-time" : partition }, { mine: post.mine });
     }
     return full;
   }
@@ -417,38 +416,28 @@ export class PorchRuntime extends LabRuntime {
     const partition = post?.partition ?? -1;
     const named = Boolean(post) || this.rng() < 0.3;
     if (!named) return;
-    tel.log(t, wait > 60 ? "warn" : "info", "fanout", "post delivered", { post_id: job.post, author: job.author === "chamber" ? "ravenswood-chamber" : job.author, feeds: job.followers, waited_s: Math.round(wait) }, compactDefined({ mine: post?.mine }));
+    tel.log(t, wait > 60 ? "warn" : "info", "fanout", "post delivered", { post_id: job.post, author: job.author === "chamber" ? "ravenswood-chamber" : job.author, feeds: job.followers, waited_s: Math.round(wait) }, { mine: post?.mine });
     const traceId = hex(this.rng, 16);
     const root = hex(this.rng, 8);
     const writeMs = (job.followers / WRITES_PER_S) * 1000;
     const total = t - job.at;
     const queued = Math.max(0, total - writeMs - 47);
     const consumer = partition >= 0 ? `fanout-${partition}` : "fanout";
-    const spans: Span[] = [
-      { id: root, service: "api", name: "POST /posts", start: 0, duration: total },
-      { id: hex(this.rng, 8), parentId: root, service: "api", name: "save post", start: 0, duration: 38 },
-      { id: hex(this.rng, 8), parentId: root, service: "fanout", name: "enqueue fanout job", start: 38, duration: 9, attrs: { partition: partition >= 0 ? partition : "unknown" } },
-      {
-        id: hex(this.rng, 8),
-        parentId: root,
-        service: "fanout",
-        name: "wait in partition queue",
-        start: 47,
-        duration: queued,
-        attrs: { partition: partition >= 0 ? partition : "unknown" },
-        ...(wait > 60 ? { error: "waited behind other jobs" } : {}),
-      },
-      { id: hex(this.rng, 8), parentId: root, service: consumer, name: `write ${job.followers.toLocaleString()} feeds`, start: 47 + queued, duration: writeMs, attrs: { feeds: job.followers } },
-    ];
     tel.trace({
       id: traceId,
       t: job.at,
       name: "POST /posts",
       duration: total,
-      spans,
+      error: wait > 60 ? "delivered late" : undefined,
+      spans: [
+        { id: root, service: "api", name: "POST /posts", start: 0, duration: total },
+        { id: hex(this.rng, 8), parentId: root, service: "api", name: "save post", start: 0, duration: 38 },
+        { id: hex(this.rng, 8), parentId: root, service: "fanout", name: "enqueue fanout job", start: 38, duration: 9, attrs: { partition: partition >= 0 ? partition : "unknown" } },
+        { id: hex(this.rng, 8), parentId: root, service: "fanout", name: "wait in partition queue", start: 47, duration: queued, error: wait > 60 ? "waited behind other jobs" : undefined, attrs: { partition: partition >= 0 ? partition : "unknown" } },
+        { id: hex(this.rng, 8), parentId: root, service: consumer, name: `write ${job.followers.toLocaleString()} feeds`, start: 47 + queued, duration: writeMs, attrs: { feeds: job.followers } },
+      ],
       attrs: { post_id: job.post, author: job.author, followers: job.followers },
-      ...(wait > 60 ? { error: "delivered late" } : {}),
-      ...(post?.mine !== undefined ? { mine: post.mine } : {}),
+      mine: post?.mine,
     });
   }
 
@@ -457,15 +446,13 @@ export class PorchRuntime extends LabRuntime {
     while (!this.importPaused && this.imported < IMPORT_TOTAL && this.nextImportAt < to) {
       const t = this.nextImportAt;
       this.imported += 1;
-      const body = atIndex(CHAMBER_EVENTS, (this.imported - 1) % CHAMBER_EVENTS.length);
-      this.publish(t, { id: `evt_${String(this.imported).padStart(4, "0")}`, author: "chamber", body, topic: "Events", followers: defined(ACCOUNTS.chamber).followers }, quiet, true);
+      const body = CHAMBER_EVENTS[(this.imported - 1) % CHAMBER_EVENTS.length];
+      this.publish(t, { id: `evt_${String(this.imported).padStart(4, "0")}`, author: "chamber", body, topic: "Events", followers: ACCOUNTS.chamber.followers }, quiet, true);
       this.nextImportAt += IMPORT_EVERY_MS;
     }
     SCRIPTED.forEach((item, index) => {
       const t = this.scriptedAt[index];
-      if (t !== undefined && t >= from && t < to) {
-        this.publish(t, { id: item.id, author: item.author, body: item.body, ...(item.topic !== undefined ? { topic: item.topic } : {}), followers: defined(ACCOUNTS[item.author], `account ${item.author}`).followers }, quiet, true);
-      }
+      if (t >= from && t < to) this.publish(t, { id: item.id, author: item.author, body: item.body, topic: item.topic, followers: ACCOUNTS[item.author].followers }, quiet, true);
     });
     if (this.nextPost === undefined) this.nextPost = from;
     while (this.nextPost < to) {
@@ -476,11 +463,11 @@ export class PorchRuntime extends LabRuntime {
     const start = Math.max(from, Math.min(to, this.rebalanceUntil));
     const seconds = (to - start) / 1000;
     for (let partition = 0; partition < PARTITIONS; partition++) {
-      const queue = atIndex(this.queues, partition);
+      const queue = this.queues[partition];
       const budget = WRITES_PER_S * seconds;
       let left = budget;
       while (queue.length && left > 0) {
-        const job = atIndex(queue, 0);
+        const job = queue[0];
         if (this.mergedAtRead(job.author)) {
           queue.shift();
           continue;
@@ -507,9 +494,9 @@ export class PorchRuntime extends LabRuntime {
     const stats = this.partitionStats(to);
     const ages = stats.map((stat) => stat.oldest);
     const others = stats.filter((stat) => stat.partition !== 3);
-    tel.observe(to, "lag.p3", atIndex(ages, 3));
+    tel.observe(to, "lag.p3", ages[3]);
     tel.observe(to, "lag.other", Math.max(...others.map((stat) => stat.oldest)));
-    tel.observe(to, "backlog.p3", atIndex(stats, 3).waiting);
+    tel.observe(to, "backlog.p3", stats[3].waiting);
     tel.observe(to, "backlog.other", others.reduce((sum, stat) => sum + stat.waiting, 0));
     if (Math.max(...ages) > 60) this.lastLateAt = to;
     const merged = largeAccounts(this.readThreshold);
@@ -534,16 +521,14 @@ export class PorchRuntime extends LabRuntime {
   }
 
   partitionStats(t = this.now): PartitionStat[] {
-    return this.queues.map((queue, partition) =>
-      compactDefined({
-        partition,
-        consumer: `fanout-${partition}`,
-        waiting: queue.reduce((sum, job) => sum + job.remaining, 0),
-        oldest: queue.length ? Math.max(0, (t - atIndex(queue, 0).at) / 1000) : 0,
-        rate: this.rates[partition] ?? 0,
-        head: queue[0]?.post,
-      }),
-    );
+    return this.queues.map((queue, partition) => ({
+      partition,
+      consumer: `fanout-${partition}`,
+      waiting: queue.reduce((sum, job) => sum + job.remaining, 0),
+      oldest: queue.length ? Math.max(0, (t - queue[0].at) / 1000) : 0,
+      rate: this.rates[partition],
+      head: queue[0]?.post,
+    }));
   }
 
   setConsumers(count: number) {
@@ -585,15 +570,15 @@ export class PorchRuntime extends LabRuntime {
     const posts = [...this.feedPosts.values()].filter((post) => post.author !== "chamber" && visible(post));
     const events = [...this.feedPosts.values()].filter((post) => post.author === "chamber" && visible(post)).sort((a, b) => b.postedAt - a.postedAt);
     const items: { at: number; item: TimelineItem }[] = posts.map((post) => ({ at: post.postedAt, item: { kind: "post", post } }));
-    if (events.length) items.push({ at: atIndex(events, 0).postedAt, item: { kind: "events", events } });
+    if (events.length) items.push({ at: events[0].postedAt, item: { kind: "events", events } });
     items.sort((a, b) => b.at - a.at);
     return [...items.map((entry) => entry.item), ...POSTS.map((post) => ({ kind: "post" as const, post }))];
   }
 
   private fanoutChecks(): CheckState[] {
     const stats = this.partitionStats();
-    const worst = stats.reduce((best, stat) => (stat.oldest > best.oldest ? stat : best), atIndex(stats, 0));
-    const late = cleanCheck("late", atIndex(this.incident.checks, 0).label, this.now, this.lastLateAt);
+    const worst = stats.reduce((best, stat) => (stat.oldest > best.oldest ? stat : best), stats[0]);
+    const late = cleanCheck("late", this.incident.checks[0].label, this.now, this.lastLateAt);
     if (!late.done && worst.oldest > 60) late.detail = `Oldest post has waited ${formatWait(worst.oldest)}, on partition ${worst.partition}`;
     const p95 = quantile(this.reads.filter((read) => read.t > this.now - CLEAN_WINDOW_S * 1000).map((read) => read.ms), 0.95);
     const mine = [...this.feedPosts.values()].filter((post) => post.mine && post.author === "theo");
@@ -601,13 +586,13 @@ export class PorchRuntime extends LabRuntime {
     const waiting = mine.find((post) => post.deliveredAt === undefined);
     return [
       late,
-      { id: "reads", label: atIndex(this.incident.checks, 1).label, done: p95 !== null && p95 < 300, detail: p95 === null ? "Waiting for feed reads" : `p95 ${Math.round(p95)} ms over the last ${CLEAN_WINDOW_S} seconds` },
+      { id: "reads", label: this.incident.checks[1].label, done: p95 !== null && p95 < 300, detail: p95 === null ? "Waiting for feed reads" : `p95 ${Math.round(p95)} ms over the last ${CLEAN_WINDOW_S} seconds` },
       {
         id: "mine",
-        label: atIndex(this.incident.checks, 2).label,
+        label: this.incident.checks[2].label,
         done: Boolean(fast),
         detail: fast
-          ? `Delivered ${Math.max(1, Math.round((defined(fast.deliveredAt) - fast.postedAt) / 1000))} s after you posted`
+          ? `Delivered ${Math.max(1, Math.round((fast.deliveredAt! - fast.postedAt) / 1000))} s after you posted`
           : waiting
             ? `Posted ${Math.round((this.now - waiting.postedAt) / 1000)} s ago, waiting on partition ${waiting.partition}`
             : mine.length
@@ -643,7 +628,7 @@ export class PorchRuntime extends LabRuntime {
     const spans: Span[] = [
       { id: root, service: "web", name: "sign in", start: 0, duration: login + feed + 20 },
       { id: hex(rng, 8), parentId: root, service: "auth", name: "POST /session", start: 8, duration: login, attrs: { version, kid } },
-      compactDefined({ id: hex(rng, 8), parentId: root, service: "feed-api", name: "GET /feed", start: login + 14, duration: feed, error: rejected ? "401 unknown kid" : undefined, attrs: { kid } }),
+      { id: hex(rng, 8), parentId: root, service: "feed-api", name: "GET /feed", start: login + 14, duration: feed, error: rejected ? "401 unknown kid" : undefined, attrs: { kid } },
     ];
     const flags = { traceId, mine };
     const tel = this.telemetry;
@@ -659,7 +644,7 @@ export class PorchRuntime extends LabRuntime {
       tel.count(t, "signin.ok");
       tel.count(t, `signin.ok.${version}`);
     }
-    tel.trace(compactDefined({ id: traceId, t, name: "sign in", duration: login + feed + 20, error: rejected ? "401 from feed-api" : undefined, spans, attrs: { user, version, kid }, mine }));
+    tel.trace({ id: traceId, t, name: "sign in", duration: login + feed + 20, error: rejected ? "401 from feed-api" : undefined, spans, attrs: { user, version, kid }, mine });
     return { ok: !rejected, version, ms: login + feed + 20 };
   }
 
@@ -824,13 +809,10 @@ export class PorchRuntime extends LabRuntime {
     }
     const runs = tel.series("audit.runs", from, to, "sum");
     const perRun = (key: string) =>
-      tel.series(key, from, to, "sum").map((point, index) => {
-        const run = atIndex(runs, index).v;
-        return {
-          t: point.t,
-          v: run ? (point.v ?? 0) / run : null,
-        };
-      });
+      tel.series(key, from, to, "sum").map((point, index) => ({
+        t: point.t,
+        v: runs[index].v ? (point.v ?? 0) / runs[index].v! : null,
+      }));
     return [
       {
         id: "audit",
@@ -857,8 +839,8 @@ export class PorchRuntime extends LabRuntime {
     if (this.incident.id === "signin") {
       const mine = this.mySignIns.find((item) => item.ok);
       return [
-        cleanCheck("bounces", atIndex(this.incident.checks, 0).label, this.now, this.lastBounceAt),
-        { id: "mine", label: atIndex(this.incident.checks, 1).label, done: Boolean(mine), detail: mine ? `Signed in on ${mine.version}` : this.mySignIns.length ? "Sent back to sign-in" : "Not yet" },
+        cleanCheck("bounces", this.incident.checks[0].label, this.now, this.lastBounceAt),
+        { id: "mine", label: this.incident.checks[1].label, done: Boolean(mine), detail: mine ? `Signed in on ${mine.version}` : this.mySignIns.length ? "Sent back to sign-in" : "Not yet" },
       ];
     }
     const after = this.auditRuns.filter((run) => this.fixAt !== undefined && run.t > this.fixAt);
@@ -868,11 +850,11 @@ export class PorchRuntime extends LabRuntime {
     return [
       {
         id: "audit",
-        label: atIndex(this.incident.checks, 0).label,
+        label: this.incident.checks[0].label,
         done: clean,
         detail: latest ? `Last run: ${latest.missing} missing, ${latest.repeated} repeated${this.fixAt !== undefined && !clean ? `, ${lastTwo.length} of 2 runs since your deploy` : ""}` : "Waiting for the first run",
       },
-      { id: "rosa", label: atIndex(this.incident.checks, 1).label, done: this.seenRosa && this.fixAt !== undefined, detail: this.seenRosa ? "Visible in the feed" : "Not in the feed yet" },
+      { id: "rosa", label: this.incident.checks[1].label, done: this.seenRosa && this.fixAt !== undefined, detail: this.seenRosa ? "Visible in the feed" : "Not in the feed yet" },
     ];
   }
 }

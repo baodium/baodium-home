@@ -28,7 +28,7 @@ export function narrateSloWatch(input: {
     return frame(
       "Recommendation Service allows 40 database connections. At about 400 lookups a second with a 70 ms hold, Little's Law puts roughly 28 connections in use, which leaves a thin margin before a burst fills the rest.",
       "calm",
-      "Finish with pending acquisitions at zero and acquire wait under 50 ms. The pool size stays at 40.",
+      "Finish with pending acquisitions at zero and acquire wait under 50 ms. Keep the pool at 40 connections.",
     );
   }
   const where =
@@ -158,6 +158,6 @@ export function narrateTailLatency(input: {
   return frame(
     `The query hold is ${queryMs.toFixed(0)} ms. Acquire p95 is ${p95.toFixed(0)} ms against the ${budget} ms bar. The pool is offered ${lookups.toFixed(0)} lookups a second.`,
     tone,
-    `Acquire p95 inside ${budget} ms while the query stays near 70 ms.`,
+    `Acquire p95 inside ${budget} ms while query time stays near 70 ms.`,
   );
 }

@@ -181,8 +181,8 @@ export function AlertRuleWorkbench({
         <strong>Rule state: {current?.state ?? "no-data"}</strong>
         <p>
           {current?.value == null
-            ? "No eligible measurements, because missing data cannot satisfy the rule."
-            : `At ${current.t.toFixed(0)}s, signal ${current.value.toFixed(2)} / threshold ${rule.threshold}, with condition held ${current.heldSeconds.toFixed(0)}s against a required ${rule.forSeconds}s.`}
+            ? "No eligible measurements. Missing data cannot satisfy the rule."
+            : `At ${current.t.toFixed(0)}s, signal ${current.value.toFixed(2)} / threshold ${rule.threshold}. Condition held ${current.heldSeconds.toFixed(0)}s; requires ${rule.forSeconds}s.`}
         </p>
       </div>
       <details>
