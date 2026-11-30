@@ -1,16 +1,12 @@
 import { z } from "zod";
 
 /**
- * Home Labs section pins (brief §4.1.3 + L3). Wording is brief-only — do not invent.
- * Order is the ordered annotation sequence on the Larder failing capture.
+ * Home Labs section markers (F2). Numbers on the image; captions below.
+ * Boxes live in public/images/home/larder-workspace.json (image pixels at 2×).
  */
 const HomeLabsCalloutSchema = z.object({
-  id: z.enum(["shop-error", "amount-mismatch", "failing-test"]),
+  id: z.enum(["shop-error", "amount-mismatch", "checkout-success"]),
   label: z.string().min(1),
-  /** Percent of figure width/height for the pin tip (0–100). Tuned to the 2× capture. */
-  tip: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) }),
-  /** Percent for the callout label anchor. */
-  labelAt: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) }),
 });
 
 const HomeLabsCalloutsSchema = z.tuple([
@@ -22,24 +18,16 @@ const HomeLabsCalloutsSchema = z.tuple([
 const data = [
   {
     id: "shop-error" as const,
-    // Brief L3 (preferred shop callout) — payment alert + off-by-a-cent total.
-    label: "Incident open: totals are off by a cent",
-    tip: { x: 22, y: 52 },
-    labelAt: { x: 3, y: 28 },
+    label: "The shop shows Maya's checkout failing: 'We couldn't take payment.'",
   },
   {
     id: "amount-mismatch" as const,
-    // Brief §4.1.3 — keep amount_mismatch literal (resolution check + logs wording).
-    label: "the amount_mismatch line in the logs",
-    tip: { x: 28, y: 8 },
-    labelAt: { x: 48, y: 6 },
+    label: "Payments logs each refusal as amount_mismatch.",
   },
   {
-    id: "failing-test" as const,
-    // Brief §4.1.3 — Code panel test failures.
-    label: "the failing test",
-    tip: { x: 72, y: 78 },
-    labelAt: { x: 78, y: 62 },
+    id: "checkout-success" as const,
+    label:
+      "Checkout success drops below the 99.5% objective after storefront release 142.",
   },
 ];
 
