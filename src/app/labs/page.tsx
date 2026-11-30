@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { site } from "@/data/site";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { Container } from "@/components/ui/Container";
 import { LabsHeaderMedia } from "@/components/labs/labs-header-media";
 import { IncidentsCatalog } from "@/components/labs/incidents-catalog";
 import { ProductStrip } from "@/components/labs/product-strip";
@@ -22,11 +23,8 @@ export default function LabsPage() {
   return (
     <>
       <Header />
-      <main
-        id="main"
-        className="site-main bg-bg text-text px-[var(--gutter-mobile)] pb-[var(--space-24)] md:px-[var(--gutter)]"
-      >
-        <div className="mx-auto max-w-[var(--content-max)] pt-[var(--space-8)]">
+      <main id="main" className="site-main bg-bg text-text pb-[var(--space-24)]">
+        <Container className="pt-[var(--space-8)]">
           <PageHeader
             breadcrumbs={[{ label: "Home", href: "/" }, { label: "Labs" }]}
             eyebrow={labsCopy.kicker}
@@ -51,7 +49,7 @@ export default function LabsPage() {
 
           <ProductStrip />
           <OtherFormats />
-        </div>
+        </Container>
       </main>
       <Footer />
     </>

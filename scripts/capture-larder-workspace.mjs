@@ -88,4 +88,27 @@ const targets = [shopError, logLine, objective];
 writeFileSync(outJson, `${JSON.stringify({ width: Math.round(rootBox.width * 2), height: Math.round(rootBox.height * 2), targets }, null, 2)}\n`);
 console.log(`wrote ${outPng}`);
 console.log(`wrote ${outJson}`);
+
+// F9: crop covering shop error + Logs panel for the /labs hero (≥560px display).
+const { spawnSync } = await import("node:child_process");
+const heroDir = path.join(process.cwd(), "public", "images", "labs");
+mkdirSync(heroDir, { recursive: true });
+const heroPng = path.join(heroDir, "larder-workspace-hero.png");
+const xs = targets.map((t) => t.x);
+const ys = targets.map((t) => t.y);
+const rights = targets.map((t) => t.x + t.width);
+const bottoms = targets.map((t) => t.y + t.height);
+const pad = 48;
+const cropX = Math.max(0, Math.min(...xs) - pad);
+const cropY = Math.max(0, Math.min(...ys) - pad);
+const cropW = Math.min(Math.round(rootBox.width * 2) - cropX, Math.max(...rights) - cropX + pad);
+const cropH = Math.min(Math.round(rootBox.height * 2) - cropY, Math.max(...bottoms) - cropY + pad);
+const crop = spawnSync(
+  "magick",
+  [outPng, "-crop", `${cropW}x${cropH}+${cropX}+${cropY}`, "+repage", heroPng],
+  { encoding: "utf8" },
+);
+if (crop.status === 0) console.log(`wrote ${heroPng}`);
+else console.warn("hero crop skipped:", crop.stderr || crop.error);
+
 await browser.close();
