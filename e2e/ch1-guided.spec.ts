@@ -8,8 +8,12 @@ test.describe("Chapter 1 guided lab", () => {
 
   test("guided progress, pause, step, reset", async ({ page }) => {
     await page.goto("/system-design/experience/chapter-1");
-    await page.getByRole("navigation", { name: "Steps" }).getByRole("button", { name: /The pool/ }).click();
-    await expect(page.getByText(/Step 1 of 8/i).first()).toBeVisible();
+    await page
+      .getByRole("navigation", { name: "Steps" })
+      .getByRole("button", { name: /The pool/ })
+      .click();
+    // Outer chapter progress owns "Step N of M"; embedded guided hides its count (F7).
+    await expect(page.getByText(/Step 4 of 7:\s*The pool/i).first()).toBeVisible();
     await expect(
       page.getByRole("button", { name: "Guided", exact: true }),
     ).toBeVisible();
@@ -34,7 +38,7 @@ test.describe("Chapter 1 guided lab", () => {
     await page.getByRole("button", { name: "Single step" }).click();
     await page.getByRole("button", { name: "Replay from start" }).click();
 
-    await expect(page.getByText(/Step 1 of 8/i).first()).toBeVisible();
+    await expect(page.getByText(/Step 4 of 7:\s*The pool/i).first()).toBeVisible();
     await expect(
       page.getByText(/Reduced motion/i).first(),
     ).toBeVisible();

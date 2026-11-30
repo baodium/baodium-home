@@ -131,6 +131,14 @@
   min-width: 260px;
 }
 
+/* Focus / compact: allow the brief panel to collapse to collapsedSize 0. */
+.ws-pane-brief[data-panel-size="0"],
+.ws-pane-brief[data-panel-size="0.0"] {
+  min-width: 0;
+  border-right-width: 0;
+  overflow: hidden;
+}
+
 .ws-pane-product {
   background: #e9ecea;
   display: flex;

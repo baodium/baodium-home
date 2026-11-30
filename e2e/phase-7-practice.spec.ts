@@ -42,7 +42,7 @@ test("chapter 1 book lab has one Step N of M and locked mode chrome", async ({
   await page.goto("/labs/book/chapter-1");
   await expect(page.getByText(/Lesson 1 of 2/)).toHaveCount(0);
   await expect(page.getByText(/^Step 1 of /)).toBeVisible();
-  await page.getByRole("button", { name: "4. The pool", exact: true }).click();
+  await page.getByRole("button", { name: /Step 4:\s*The pool/i }).click();
   const guided = page.getByRole("button", { name: "Guided", exact: true });
   const practice = page.getByRole("button", { name: /Practice/ }).first();
   const challenge = page.getByRole("button", { name: /Challenge/ }).first();

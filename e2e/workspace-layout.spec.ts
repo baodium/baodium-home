@@ -9,15 +9,19 @@ test("at 1440 the Larder shop header stays on one line", async ({ page }) => {
     timeout: 30_000,
   });
 
-  const logo = page.getByRole("banner").getByText(/Larder/i).first();
-  const cart = page.getByRole("button", { name: /Cart/i }).first();
+  const product = page.locator('[data-testid="product-pane"]');
+  const logo = product.getByRole("button", { name: "Larder", exact: true });
+  const cart = product.getByRole("button", { name: /Cart/i }).first();
+  await expect(logo).toBeVisible({ timeout: 20_000 });
   await expect(cart).toBeVisible({ timeout: 20_000 });
 
   const logoBox = await logo.boundingBox();
   const cartBox = await cart.boundingBox();
   expect(logoBox).toBeTruthy();
   expect(cartBox).toBeTruthy();
-  expect(Math.abs((cartBox?.y ?? 0) - (logoBox?.y ?? 0))).toBeLessThanOrEqual(4);
+  const logoMid = (logoBox?.y ?? 0) + (logoBox?.height ?? 0) / 2;
+  const cartMid = (cartBox?.y ?? 0) + (cartBox?.height ?? 0) / 2;
+  expect(Math.abs(cartMid - logoMid)).toBeLessThanOrEqual(4);
 
   await expect(page.getByRole("heading", { name: "Objective" })).toBeVisible();
   await expect(

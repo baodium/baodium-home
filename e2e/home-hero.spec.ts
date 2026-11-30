@@ -20,10 +20,18 @@ test.describe("home hero (F1)", () => {
       page.getByRole("heading", { level: 1, name: homeCopy.h1 }),
     ).toBeVisible();
     await expect(
-      page.getByRole("img", { name: homeCopy.portraitAlt }),
+      page.getByRole("img", { name: homeCopy.portraitAlt, exact: true }),
     ).toBeVisible();
-    await expect(page.getByRole("link", { name: homeCopy.primaryCta })).toBeVisible();
-    await expect(page.getByRole("link", { name: homeCopy.secondaryCta })).toBeVisible();
+    await expect(
+      page
+        .locator("section[aria-labelledby='home-hero-heading']")
+        .getByRole("link", { name: homeCopy.primaryCta, exact: true }),
+    ).toBeVisible();
+    await expect(
+      page
+        .locator("section[aria-labelledby='home-hero-heading']")
+        .getByRole("link", { name: homeCopy.secondaryCta, exact: true }),
+    ).toBeVisible();
     await expect(page.locator("main canvas")).toHaveCount(0);
     await expect(page.locator('img[alt*="Cover of Practical System Design"]')).toHaveCount(1);
 

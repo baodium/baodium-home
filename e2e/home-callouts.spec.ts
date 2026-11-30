@@ -46,9 +46,14 @@ test("home labs markers sit on capture targets", async ({ page }) => {
     if (!mBox) continue;
     const mx = mBox.x + mBox.width / 2;
     const my = mBox.y + mBox.height / 2;
-    const tx = imgBox.x + (target.x + target.width / 2) * scaleX;
-    const ty = imgBox.y + (target.y + target.height / 2) * scaleY;
-    const dist = Math.hypot(mx - tx, my - ty);
+    // Markers sit on a corner of the target; assert distance to the box (nearest point), not the centre.
+    const left = imgBox.x + target.x * scaleX;
+    const top = imgBox.y + target.y * scaleY;
+    const right = left + target.width * scaleX;
+    const bottom = top + target.height * scaleY;
+    const cx = Math.min(Math.max(mx, left), right);
+    const cy = Math.min(Math.max(my, top), bottom);
+    const dist = Math.hypot(mx - cx, my - cy);
     expect(dist, `${callout.id} distance ${dist}`).toBeLessThanOrEqual(40);
     centres.push({ x: mx, y: my, id: callout.id });
   }

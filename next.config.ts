@@ -4,9 +4,11 @@ import { nextPathRedirects, nextPathRewrites } from "./src/lib/redirects";
 const nextConfig: NextConfig = {
   reactCompiler: false,
   rewrites() {
+    // afterFiles so public/book/figures and other static /book assets win over
+    // the /book → /system-design page rewrite.
     return {
-      beforeFiles: nextPathRewrites(),
-      afterFiles: [],
+      beforeFiles: [],
+      afterFiles: nextPathRewrites(),
       fallback: [],
     };
   },

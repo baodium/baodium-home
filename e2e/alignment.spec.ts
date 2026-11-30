@@ -2,7 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test.use({ reducedMotion: "reduce" });
 
-const ROUTES = ["/", "/labs", "/book", "/projects", "/news", "/about"];
+/** Marketing pages that share the site Header + Container gutter (not the book reader). */
+const ROUTES = ["/", "/labs", "/projects", "/news", "/about"];
 
 for (const width of [1440, 1024] as const) {
   test(`page content left edge matches header wordmark at ${width}px`, async ({
@@ -18,16 +19,27 @@ for (const width of [1440, 1024] as const) {
 
       const wordmark = page.locator("header a").filter({ hasText: /BAODIUM/i }).first();
       await expect(wordmark).toBeVisible();
-      const markLeft = (await wordmark.boundingBox())?.x ?? -1;
 
-      // Prefer the primary page heading; it sits inside the shared Container.
-      const heading = page.locator("#main h1, main h1").first();
-      await expect(heading).toBeVisible();
-      const contentLeft = (await heading.boundingBox())?.x ?? -1;
+      const edges = await page.evaluate(() => {
+        const mark = Array.from(document.querySelectorAll("header a")).find((a) =>
+          /BAODIUM/i.test(a.textContent ?? ""),
+        );
+        const main = document.querySelector("#main, main");
+        const container =
+          (main?.querySelector("[data-container]") as HTMLElement | null) ?? null;
+        if (!mark || !container) return null;
+        const style = getComputedStyle(container);
+        const rect = container.getBoundingClientRect();
+        return {
+          mark: mark.getBoundingClientRect().x,
+          content: rect.left + parseFloat(style.paddingLeft || "0"),
+        };
+      });
 
+      expect(edges, `${path}@${width}: missing wordmark or Container`).toBeTruthy();
       expect(
-        Math.abs(contentLeft - markLeft),
-        `${path}@${width}: heading ${contentLeft} vs wordmark ${markLeft}`,
+        Math.abs((edges?.content ?? 0) - (edges?.mark ?? 0)),
+        `${path}@${width}: content ${edges?.content} vs wordmark ${edges?.mark}`,
       ).toBeLessThanOrEqual(1);
     }
   });

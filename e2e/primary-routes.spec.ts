@@ -39,6 +39,6 @@ test.describe("primary routes", () => {
       await expect(nav.getByRole("link", { name: label, exact: true })).toHaveCount(0);
     }
     await expect(page.getByRole("link", { name: "Baodium home" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Read Chapter 1 free" })).toHaveCount(1);
+    await expect(page.getByRole("link", { name: "Read Chapter 1 free" })).toHaveCount(2);
   });
 });

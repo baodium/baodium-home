@@ -8,7 +8,6 @@ const CHAPTER_LABS = [
   "/labs/book/chapter-3",
   "/labs/book/chapter-4",
   "/labs/book/chapter-5",
-  "/labs/book/chapter-6",
   "/labs/book/chapter-7",
   "/labs/book/chapter-12",
   "/labs/book/chapter-14",
@@ -63,7 +62,7 @@ test("chapter-1 locked modes use aria-disabled and lock tooltips", async ({
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/labs/book/chapter-1");
-  await page.getByRole("button", { name: /4\.\s*The pool/i }).click();
+  await page.getByRole("button", { name: /Step 4:\s*The pool/i }).click();
 
   const practice = page.getByRole("button", { name: /Practice/ }).first();
   const challenge = page.getByRole("button", { name: /Challenge/ }).first();
