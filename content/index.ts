@@ -1,6 +1,7 @@
 export * from "./registry";
 export * from "./counts";
 export { homeCopy } from "./copy/home";
+export { homeLabsCallouts } from "./copy/home-labs-callouts";
 export { labsCopy, labsFormatCards, labsProjectsBlurb } from "./copy/labs";
 export { projectsCopy, projectRows } from "./copy/projects";
 export { newsCopy } from "./copy/news";
