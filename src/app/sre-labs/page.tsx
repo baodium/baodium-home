@@ -13,13 +13,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${site.url}/labs/lessons` },
 };
 
-/** Related incidents chosen for a named shared technique (brief §2.6 E3). */
-const RELATED: Record<SreLabKey, [string, string]> = {
-  instrument: ["northlight", "stalls"],
-  slo: ["larder", "slow-checkout"],
-  api: ["larder", "checkout-errors"],
-  alert: ["porch", "signin"],
-  analytics: ["northlight", "resume"],
+/** Related incidents only when the incident requires the lesson's technique (F8). */
+const RELATED: Partial<Record<SreLabKey, [string, string]>> = {
+  instrument: ["larder", "slow-checkout"],
   cascade: ["larder", "double-charge"],
   capacity: ["northlight", "cache-key"],
   deployment: ["porch", "signin"],
@@ -29,6 +25,7 @@ export default function SreLabsPage() {
   const related: Partial<Record<SreLabKey, RelatedIncident>> = {};
   for (const lesson of lessons) {
     const id = lesson.id as SreLabKey;
+    if (!lesson.sharedTechnique || !lesson.relatedIncidentText) continue;
     const pair = RELATED[id];
     if (!pair) continue;
     const [productId, incidentId] = pair;

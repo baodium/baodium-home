@@ -29,7 +29,7 @@ test("lessons list uses imperative titles and shared technique links", async ({
   await expect(page.getByText(/Whether these|Which call/)).toHaveCount(0);
   await expect(
     page.locator(".guided-related a").filter({ hasText: /Uses the same/ }),
-  ).toHaveCount(8);
+  ).toHaveCount(4);
   await expect(page.locator(".guided-status").first()).toHaveText(
     /Not started|In progress|Passed/,
   );
