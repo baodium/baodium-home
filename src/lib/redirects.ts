@@ -63,8 +63,11 @@ export function mapLegacyPath(pathname: string): string | null {
     return `/system-design/experience/${path.slice("/labs/book/".length)}`;
   }
 
+  // Page routes only — leave /book/book-hero.gif and /book/figures/* alone.
   if (path.startsWith("/book/")) {
-    return `/system-design/${path.slice("/book/".length)}`;
+    const rest = path.slice("/book/".length);
+    if (!rest || rest.includes(".") || rest.startsWith("figures/")) return null;
+    return `/system-design/${rest}`;
   }
 
   if (path.startsWith("/labs/exercises/")) {
@@ -125,9 +128,10 @@ export function nextPathRedirects(): Array<{
       destination: "/system-design",
       permanent: true,
     },
+    // Single segment without a file extension (not book-hero.gif / figures).
     {
-      source: "/book/:slug*",
-      destination: "/system-design/:slug*",
+      source: "/book/:slug([^/.]+)",
+      destination: "/system-design/:slug",
       permanent: true,
     },
     {
