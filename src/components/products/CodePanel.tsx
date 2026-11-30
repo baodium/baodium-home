@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
-import { EditorView } from "@codemirror/view";
+import type { Extension } from "@codemirror/state";
 import { runChecks, type TestRow } from "@/lib/products/code";
 import { loadDraft, saveDraft } from "@/lib/products/progress";
 import type { LabRuntime } from "@/lib/products/runtime";
@@ -24,8 +24,8 @@ type Session = {
 
 const sessions = new WeakMap<LabRuntime, Session>();
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-const jsExtensions = [javascript(), EditorView.lineWrapping];
-const textExtensions = [EditorView.lineWrapping];
+const jsExtensions: Extension[] = [javascript()];
+const textExtensions: Extension[] = [];
 
 export function CodePanel({ runtime }: { runtime: LabRuntime }) {
   const host = runtime.code;
@@ -129,6 +129,21 @@ export function CodePanel({ runtime }: { runtime: LabRuntime }) {
     update({ busy: undefined });
   }
 
+  useEffect(() => {
+    const onTests = () => {
+      document.querySelector<HTMLButtonElement>('[data-workspace-action="run-tests"]')?.click();
+    };
+    const onDeploy = () => {
+      document.querySelector<HTMLButtonElement>('[data-workspace-action="deploy"]')?.click();
+    };
+    window.addEventListener("workspace:run-tests", onTests);
+    window.addEventListener("workspace:deploy", onDeploy);
+    return () => {
+      window.removeEventListener("workspace:run-tests", onTests);
+      window.removeEventListener("workspace:deploy", onDeploy);
+    };
+  }, []);
+
   return (
     <div className="pl-code">
       <nav className="pl-files" aria-label="Files">
@@ -153,10 +168,22 @@ export function CodePanel({ runtime }: { runtime: LabRuntime }) {
                   Discard changes
                 </button>
               ) : null}
-              <button type="button" className="pl-ghost" onClick={test} disabled={Boolean(session.busy)}>
+              <button
+                type="button"
+                className="pl-ghost"
+                data-workspace-action="run-tests"
+                onClick={test}
+                disabled={Boolean(session.busy)}
+              >
                 {session.busy === "tests" ? "Running tests" : "Run tests"}
               </button>
-              <button type="button" className="pl-primary" onClick={deploy} disabled={Boolean(session.busy) || !dirty}>
+              <button
+                type="button"
+                className="pl-primary"
+                data-workspace-action="deploy"
+                onClick={deploy}
+                disabled={Boolean(session.busy) || !dirty}
+              >
                 {session.busy === "deploy" ? "Deploying…" : "Deploy"}
               </button>
             </div>

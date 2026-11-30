@@ -73,7 +73,7 @@ test("Porch: turning the auth canary off lets the learner sign in", async ({ pag
   await page.goto("/sre-labs/porch/signin");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page.getByRole("alert").filter({ hasText: "Your session ended" })).toBeVisible();
-  await page.getByRole("tab", { name: "Releases and config" }).click();
+  await page.getByRole("tab", { name: "Releases" }).click();
   await page.getByRole("group", { name: "Auth 2.14.0 traffic" }).getByRole("button", { name: "0%", exact: true }).click();
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page.getByRole("list", { name: "Home feed" })).toBeVisible();
@@ -89,7 +89,7 @@ test("Northlight: the player reports what it is playing, and steering drains an 
   await expect(stats).toContainText("3.8.1");
   await expect(stats).toContainText("Fiber, 25 Mbps");
 
-  await page.getByRole("tab", { name: "Releases and config" }).click();
+  await page.getByRole("tab", { name: "Releases" }).click();
   const fra2 = page.locator("tr", { hasText: "fra-2" });
   await fra2.getByRole("button", { name: "Drain" }).click();
   await expect(fra2).toContainText("Drained");
@@ -106,7 +106,7 @@ test("Larder: one idempotency key per checkout stops double charges, and refunds
   await expect(page.locator('.pl-tests li[data-passed="false"]').first()).toBeVisible();
 
   await deploy(page, CHARGE_FIX);
-  await page.getByRole("tab", { name: "Releases and config" }).click();
+  await page.getByRole("tab", { name: "Releases" }).click();
   await page.getByRole("button", { name: /Refund \d+ extra/ }).click();
   await shop.getByRole("button", { name: /Cart, 2 items/ }).click();
   await shop.getByRole("button", { name: "Check out" }).click();
@@ -125,7 +125,7 @@ test("Northlight: scoping the short cache rule to live URLs brings film starts b
   await page.goto("/sre-labs/northlight/cache-key");
   const app = page.locator(".pl-product-pane");
   await app.getByRole("button", { name: "Play", exact: true }).click();
-  await page.getByRole("tab", { name: "Releases and config" }).click();
+  await page.getByRole("tab", { name: "Releases" }).click();
   const check = page.locator(".pl-url-check");
   await check.getByRole("button", { name: /film segment/ }).click();
   await expect(check.locator("code")).toContainText("sid=");
@@ -153,7 +153,7 @@ test("Porch: reading large accounts at read time drains the hot partition", asyn
   test.setTimeout(150_000);
   await page.goto("/sre-labs/porch/slow-posts");
   const app = page.locator(".pl-product-pane");
-  await page.getByRole("tab", { name: "Releases and config" }).click();
+  await page.getByRole("tab", { name: "Releases" }).click();
   await expect(page.locator(".pl-config-table tr[data-hot]")).toHaveCount(1);
   await page.getByLabel("Consumers in the group").selectOption("16");
   await expect(page.getByText("Idle, no partition assigned")).toHaveCount(8);
@@ -181,7 +181,7 @@ test("Northlight: resume reads follow the viewer’s last save once the replica 
   await expect(continueRow).toContainText("Ice Road");
   await expect(continueRow).not.toContainText("Night Market");
 
-  await page.getByRole("tab", { name: "Releases and config" }).click();
+  await page.getByRole("tab", { name: "Releases" }).click();
   await expect(page.getByLabel("pg-read-2 standby delay")).toHaveValue("-1");
   await expect(page.locator(".pl-queries")).toContainText("analytics_export");
   await page.getByRole("tab", { name: "Code" }).click();
@@ -206,7 +206,7 @@ test("Northlight: the player says when a progress save times out on an overloade
   test.setTimeout(240_000);
   await page.goto("/sre-labs/northlight/resume");
   const app = page.locator(".pl-product-pane");
-  await page.getByRole("tab", { name: "Releases and config" }).click();
+  await page.getByRole("tab", { name: "Releases" }).click();
   await page.getByRole("button", { name: "Roll back to 7.3.2" }).click();
   await app.getByRole("button", { name: "Play Night Market" }).click();
   const notice = app.locator(".nl-save-notice");

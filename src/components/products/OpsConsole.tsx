@@ -14,17 +14,26 @@ const TABS: { id: ConsoleTab; label: string }[] = [
   { id: "logs", label: "Logs" },
   { id: "traces", label: "Traces" },
   { id: "code", label: "Code" },
-  { id: "releases", label: "Releases and config" },
+  { id: "releases", label: "Releases" },
 ];
 
 export function OpsConsole({
   runtime,
   config,
+  tab: controlledTab,
+  onTabChange,
 }: {
   runtime: LabRuntime;
   config?: ReactNode;
+  tab?: ConsoleTab;
+  onTabChange?: (tab: ConsoleTab) => void;
 }) {
-  const [tab, setTab] = useState<ConsoleTab>("overview");
+  const [uncontrolledTab, setUncontrolledTab] = useState<ConsoleTab>("overview");
+  const tab = controlledTab ?? uncontrolledTab;
+  const setTab = (next: ConsoleTab) => {
+    onTabChange?.(next);
+    if (controlledTab === undefined) setUncontrolledTab(next);
+  };
   const [traceId, setTraceId] = useState<string | null>(null);
   const [logQuery, setLogQuery] = useState("");
   const openTrace = (id: string) => {
