@@ -103,7 +103,7 @@ export const LARDER_INCIDENTS: IncidentDef[] = [
       body: "I’ve tried three times to buy the olive oil and a tub of the sea salt. Every time it says you couldn’t take payment, but my bank shows nothing pending. The same card worked here last week.",
     },
     objective:
-      "Find out why payments declines these checkouts, fix the storefront code that causes it, and ship the fix. The incident closes when production checkouts stop failing and Maya’s order goes through in the shop.",
+      "Find out why the payments service declines these checkouts, fix the storefront code that causes it, and ship the fix. The incident closes when production checkouts stop failing and Maya’s order goes through in the shop.",
     steps: [
       "Maya’s cart is still saved in the support view. Open the cart, check out, and copy the reference from the error.",
       "Search the logs for that reference. The payments service records why it declined the charge.",
