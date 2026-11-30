@@ -1,7 +1,28 @@
+import Image from "next/image";
 import { BookContents } from "@/components/book/reader/BookContents";
 import { BookPageTransition } from "@/components/book/reader/BookPageTransition";
 import { getManifest } from "@/lib/book/catalog";
+import { homeCopy } from "../../../../content/copy/home";
 import Link from "next/link";
+
+function BookIntroFilm() {
+  return (
+    <figure className="mx-auto mb-6 w-full max-w-[calc(68ch+3rem)] px-5 sm:px-9 md:px-12">
+      <Image
+        src={homeCopy.bookHeroGifSrc}
+        alt={homeCopy.bookHeroGifAlt}
+        width={homeCopy.bookHeroGifWidth}
+        height={homeCopy.bookHeroGifHeight}
+        unoptimized
+        priority
+        className="block h-auto w-full rounded-[1.15rem] border border-[color-mix(in_srgb,var(--reader-fg)_8%,transparent)]"
+      />
+      <figcaption className="mt-3 text-sm leading-relaxed text-[var(--reader-muted)]">
+        {homeCopy.bookHeroGifCaption}
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function SystemDesignIndexPage() {
   const manifest = getManifest();
@@ -24,6 +45,7 @@ export default function SystemDesignIndexPage() {
 
   return (
     <BookPageTransition>
+      <BookIntroFilm />
       <BookContents chapters={manifest.chapters} />
     </BookPageTransition>
   );

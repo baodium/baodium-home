@@ -11,7 +11,7 @@ test("homepage shows the author, book and labs CTAs without banned hero chrome",
   );
   await expect(
     page.getByRole("link", { name: "Read Chapter 1 free", exact: true }),
-  ).toBeVisible();
+  ).toHaveCount(2);
   await expect(
     page.getByRole("link", { name: "Try an incident", exact: true }),
   ).toBeVisible();
@@ -34,10 +34,10 @@ test("guided lessons list all eight lessons and link each to a product incident"
   await expect(page.locator(".guided-progress")).toContainText(
     "No lessons passed on this device yet.",
   );
-  await expect(page.locator(".guided-related")).toHaveCount(8);
+  await expect(page.locator(".guided-related")).toHaveCount(4);
   await expect(
     page.locator(".guided-related a").filter({ hasText: /Uses the same/ }),
-  ).toHaveCount(8);
+  ).toHaveCount(4);
   await page
     .locator(".guided-related a[href='/labs/incidents/northlight/cache-key']")
     .click();

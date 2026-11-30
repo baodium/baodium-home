@@ -46,7 +46,7 @@ export function RequestTrace({
     <div className="exp-panel">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-serif text-lg text-[color:var(--exp-fg)]">Request {req.id}</h3>
-        <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-muted)]">
+        <p className="font-mono text-[0.65rem] text-[color:var(--exp-muted)]">
           {req.phase} · {req.path}
           {req.timedOut ? " · timeout" : ""}
           {req.shed ? " · shed" : ""}
@@ -85,7 +85,7 @@ export function RequestTrace({
 function Metric({ label, value, hot }: { label: string; value: string; hot?: boolean }) {
   return (
     <div>
-      <dt className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+      <dt className="font-mono text-[0.6rem] text-[color:var(--exp-faint)]">
         {label}
       </dt>
       <dd

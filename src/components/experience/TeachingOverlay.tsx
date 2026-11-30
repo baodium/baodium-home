@@ -54,7 +54,7 @@ export function TeachingOverlay({
                     {i > 0 ? (
                       <span className="text-[color:var(--exp-faint)]" aria-hidden="true">
                         {" "}
-                        →{" "}
+                         to {" "}
                       </span>
                     ) : null}
                     {seg}
@@ -82,7 +82,7 @@ export function TeachingOverlay({
             ) : null}
             {lesson.prod ? (
               <details className="group/prod">
-                <summary className="cursor-pointer list-none font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[color:var(--exp-faint)] marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary className="cursor-pointer list-none font-mono text-[0.6rem] text-[color:var(--exp-faint)] marker:content-none [&::-webkit-details-marker]:hidden">
                   On a real service
                   <span className="ml-1.5 normal-case tracking-normal opacity-70 group-open/prod:hidden">
                     · show

@@ -40,7 +40,9 @@ export const LessonSchema = z.object({
   title: z.string().min(1),
   summary: z.string().min(1),
   modes: z.array(LessonModeSchema).min(1),
-  relatedIncidentText: z.string().min(1),
+  /** Present only when an incident requires this lesson's technique (F8). */
+  sharedTechnique: z.string().min(1).optional(),
+  relatedIncidentText: z.string().min(1).optional(),
   topic: z.string().min(1),
   difficulty: DifficultySchema,
   minutes: z.number().int().positive(),

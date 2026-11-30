@@ -135,7 +135,7 @@ function ChapterCard({
               className="mt-5 inline-flex items-center gap-2 text-[0.95rem] text-[color:var(--exp-accent-text)]"
             >
               {action}
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true"> to </span>
             </Link>
           ) : null}
         </div>
@@ -159,7 +159,7 @@ function ChapterCard({
             className="mt-4 inline-flex items-center gap-2 text-sm text-[color:var(--exp-accent-text)]"
           >
             {action}
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true"> to </span>
           </Link>
         ) : (
           <Link
@@ -167,7 +167,7 @@ function ChapterCard({
             className="mt-4 inline-flex items-center gap-2 text-sm text-[color:var(--exp-accent-text)]"
           >
             {chapter.practice?.label ?? "Read the chapter"}
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true"> to </span>
           </Link>
         )}
       </div>

@@ -88,7 +88,7 @@ export function BookSidebar({ chapters }: { chapters: BookChapterMeta[] }) {
               height={96}
               className="h-14 w-10 shrink-0 rounded-[2px] object-cover shadow-[0_8px_16px_-12px_rgba(40,24,12,0.7)]"
             />
-            <p className="font-mono text-sm uppercase tracking-[0.16em] text-[var(--reader-muted)]">
+            <p className="font-mono text-sm text-[var(--reader-muted)]">
               Contents
             </p>
           </div>
@@ -133,7 +133,7 @@ export function BookSidebar({ chapters }: { chapters: BookChapterMeta[] }) {
               >
                 <span
                   aria-hidden="true"
-                  className="w-7 shrink-0 text-center font-mono text-[0.72rem] tracking-[0.06em] text-[var(--reader-muted)]"
+                  className="w-7 shrink-0 text-center font-mono text-[0.72rem] text-[var(--reader-muted)]"
                 >
                   ··
                 </span>
@@ -184,7 +184,7 @@ export function BookSidebar({ chapters }: { chapters: BookChapterMeta[] }) {
                     >
                       <span
                         aria-hidden="true"
-                        className={`w-7 shrink-0 text-center font-mono text-[0.72rem] tracking-[0.06em] ${
+                        className={`w-7 shrink-0 text-center font-mono text-[0.72rem] ${
                           active ? "text-cinnabar" : "text-[var(--reader-muted)]"
                         }`}
                       >
@@ -201,7 +201,7 @@ export function BookSidebar({ chapters }: { chapters: BookChapterMeta[] }) {
                             {summary}
                           </p>
                         ) : null}
-                        <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[var(--reader-muted)]">
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.65rem] text-[var(--reader-muted)]">
                           <span>{locked ? "Full edition" : "Free"}</span>
                           {!locked && lab?.labHref && action ? (
                             <Link

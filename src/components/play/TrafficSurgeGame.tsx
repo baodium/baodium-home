@@ -385,7 +385,7 @@ export function TrafficSurgeGame() {
               <DrillPanelHeading
                 status={
                   <span className="flex flex-col items-end gap-1 sm:flex-row sm:items-baseline sm:gap-3">
-                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em]">
+                    <span className="font-mono text-[0.68rem] ">
                       {statusLabel}
                     </span>
                     <span className="max-w-xs text-right">{snap.message}</span>

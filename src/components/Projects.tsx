@@ -54,7 +54,7 @@ export function Projects() {
                 Interview practice, status sharing, and hands-on engineering labs.
                 Explore the products and learn by building.
               </p>
-              <p className="mt-4 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-tide/80">
+              <p className="mt-4 font-mono text-[0.68rem] text-tide/80">
                 {[...projects.map((p) => p.name), "Baodium Labs"].join(" · ")}
               </p>
             </div>

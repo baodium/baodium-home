@@ -21,14 +21,14 @@ export function OtherFormats() {
               href={item.href}
               className="block rounded-[var(--radius-lg)] border border-border bg-surface p-[var(--space-4)] transition-shadow hover:shadow-[var(--shadow-2)] focus-visible:shadow-[var(--focus)]"
             >
-              <span className="flex items-baseline justify-between gap-[var(--space-3)]">
-                <span className="text-[length:var(--text-lg)] font-semibold leading-[var(--leading-lg)] text-text">
-                  {item.title}
-                </span>
-                <span className="font-mono text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-text-2 tabular-nums">
-                  {item.count}
-                </span>
+              <span className="text-[length:var(--text-lg)] font-semibold leading-[var(--leading-lg)] text-text">
+                {item.title}
               </span>
+              {item.countLabel ? (
+                <span className="mt-[var(--space-1)] block font-mono text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-text-3 tabular-nums">
+                  {item.countLabel}
+                </span>
+              ) : null}
               <span className="mt-[var(--space-2)] block text-[length:var(--text-base)] leading-[var(--leading-base)] text-text-2">
                 {item.body}
               </span>

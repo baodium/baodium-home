@@ -34,7 +34,10 @@ test("learning modes and project discovery work on mobile", async ({ page }) => 
   await page.goto("/labs");
   await expect(page.getByRole("region", { name: "Other formats" }).getByRole("link")).toHaveCount(4);
   await expect(page.getByText("Cybersecurity", { exact: true })).toHaveCount(0);
-  await page.getByRole("link", { name: /Local lab/ }).click();
+  await page
+    .getByRole("region", { name: "Other formats" })
+    .getByRole("link", { name: /Local lab/ })
+    .click();
   await expect(page.getByRole("link", { name: "Create a Codespace" })).toHaveAttribute("href", "https://codespaces.new/baodium/baodium-home?ref=main");
   await expect(page.getByRole("textbox", { name: "Your lab notebook" })).toBeEnabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

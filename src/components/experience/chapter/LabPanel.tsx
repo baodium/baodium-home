@@ -493,7 +493,7 @@ export function LabPanel({
       {phase === "boot" ? <p className="text-sm text-[#6f625a]">Checking lab availability</p> : null}
       {phase === "idle" ? (
         <div className="rounded-2xl border border-[#e6ddd2] bg-[#fffdf9] p-7 sm:p-8">
-          <p className="font-mono text-[0.75rem] uppercase tracking-[0.14em] text-[#b4532a]">The store</p>
+          <p className="font-mono text-[0.75rem] text-[#b4532a]">The store</p>
           <h2 className="mt-3 font-serif text-[1.7rem] leading-snug tracking-[-0.02em]">A private copy of the store</h2>
           <p className="mt-4 text-lg leading-relaxed text-[#3d322c]">
             The product page calls Recommendation Service. Each lookup borrows one of 40 connections.

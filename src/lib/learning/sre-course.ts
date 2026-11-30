@@ -32,7 +32,7 @@ export const SRE_COURSE: SreLessonCraft[] = [
     ],
     paragraphs: [
       "A slow play start means the player waited. The wait sits on a hop between playback and the manifest service. Until a metric, span, or log names that hop, you are guessing where the time went.",
-      "This lesson uses one play start and three kinds of record. Each record answers a different question. In Guided, you turn the four signals on in order. In Practice, you turn them yourself. In Challenge, playback is already slow and the prompt does not name the hop.",
+      "This lesson uses one play start and three kinds of record. Each record answers a different question. Guided mode turns the four signals on in order; Practice lets you flip them yourself; Challenge starts with playback already slow and does not name the hop.",
     ],
     concepts: [
       {
@@ -56,7 +56,7 @@ export const SRE_COURSE: SreLessonCraft[] = [
       "In challenge mode, do the same from a slow page. The prompt does not name the hop.",
     ],
     takeaways: [
-      "The metric shows that playback slowed. The span shows which hop held the time. The log shows what the code recorded while that span was open.",
+      "The metric shows that playback slowed, spans name which hop held the time, and logs show what the code recorded while that span was open.",
       "Trace context joins the span and the log to the same request, so two nearby timestamps do not get mistaken for one story.",
       "If the hop is still unnamed after you add a signal, put the signal on the right call or join it to the request id.",
     ],
@@ -188,16 +188,16 @@ export const SRE_COURSE: SreLessonCraft[] = [
     ],
     paragraphs: [
       "You interrupt a person only when the customer symptom is still true in more than one window. The host can be busy while searchers are fine, and one slow query can light a chart without starting an incident.",
-      "The burn-rate rule pages only when the 12-second window and the 60-second window are both spending the 99.5 percent budget at 14.4 times the allowed rate or faster, with enough requests in each window. A spike lights the short window and then fades. Both windows have to agree. In Challenge, you have the telemetry. The prompt does not say whether to page.",
+      "The burn-rate rule pages only when the 12-second window and the 60-second window are both spending the 99.5 percent budget at 14.4 times the allowed rate or faster, with enough requests in each window. A spike lights the short window and then fades. Both windows have to agree; in Challenge, you have the telemetry. The prompt does not say whether to page.",
     ],
     concepts: [
       {
         name: "Symptom",
-        body: "Query failures are what the searcher hit. CPU is the host.",
+        body: "Query failures are what the searcher hit, while CPU is the host.",
       },
       {
         name: "Burn rate",
-        body: "How fast the budget is spent. A page waits until both windows agree.",
+        body: "How fast the budget is spent; a page waits until both windows agree.",
       },
       {
         name: "Page",
@@ -249,7 +249,7 @@ export const SRE_COURSE: SreLessonCraft[] = [
       },
       {
         name: "Burn rate",
-        body: "How fast the budget is spent. A page waits until both windows agree.",
+        body: "How fast the budget is spent; a page waits until both windows agree.",
       },
       {
         name: "Page",
@@ -291,13 +291,13 @@ export const SRE_COURSE: SreLessonCraft[] = [
       "Change one limit, rerun the same seed, and say what the new evidence shows.",
     ],
     paragraphs: [
-      "The cascade starts with one slow dependency. The card provider is slow, so each call holds a slot for longer. The charge path retries, and the retry requests another slot. The queue grows. New charges wait or time out, including ones whose own work was fine. The symptom moves outward from the slow call.",
-      "One clock, one seed. In Guided, you watch the failure spread. In Practice, you change slots, retries, and the deadline. In Challenge, you bring the charge path back. The prompt does not name the control. The topology lists every service and does not name the cause.",
+      "The cascade starts with one slow dependency: the card provider is slow, so each call holds a slot for longer. Retries on the charge path request another slot, the queue grows, and new charges wait or time out, including ones whose own work was fine. The symptom moves outward from the slow call.",
+      "One clock and one seed; in Guided, you watch the failure spread. In Practice, you change slots, retries, and the deadline. In Challenge, you bring the charge path back. The prompt does not name the control. The topology lists every service and does not name the cause.",
     ],
     concepts: [
       {
         name: "Slot",
-        body: "Permission for one provider call. A slow call keeps the slot.",
+        body: "Permission for one provider call; a slow call keeps the slot.",
       },
       {
         name: "Retry",
@@ -305,10 +305,10 @@ export const SRE_COURSE: SreLessonCraft[] = [
       },
       {
         name: "Deadline",
-        body: "When the caller stops waiting. The provider can still hold the slot.",
+        body: "When the caller stops waiting, the provider can still hold the slot.",
       },
     ],
-    goal: "One limit changes. The same seed runs again.",
+    goal: "One limit changes and the same seed runs again.",
     steps: [
       "Let the run go until charge success falls and provider slots are full.",
       "Read one trace from the gateway through to the provider before you change a control.",
@@ -369,7 +369,7 @@ export const SRE_COURSE: SreLessonCraft[] = [
     ],
     takeaways: [
       "Latency during the surge is mostly time spent waiting for an edge worker before the origin fetch starts.",
-      "Utilization stops at 100 percent. The overflow is the queue, not a utilization number above the workers you have.",
+      "Utilization stops at 100 percent. The overflow is the queue rather than a utilization number above the workers you have.",
       "Recovery in this lesson means the offered traffic still arrives and the latency comes back.",
     ],
     reflection: [
@@ -396,7 +396,7 @@ export const SRE_COURSE: SreLessonCraft[] = [
     ],
     paragraphs: [
       "You send a release to a fraction of traffic and learn from the customers who hit it. If that fraction fails, the blast radius is the fraction for as long as you keep the share small and take it back when the numbers say so.",
-      "A known-bad release sits beside the stable one. You choose the share. Rollback sets the share to zero. A repaired release can also pass, so rollback is one of two endings. In Challenge, you stop the damage. The prompt does not name the share.",
+      "A known-bad release sits beside the stable one. You choose the share; rollback sets the share to zero. A repaired release can also pass, so rollback is one of two endings. In Challenge, you stop the damage. The prompt does not name the share.",
     ],
     concepts: [
       {

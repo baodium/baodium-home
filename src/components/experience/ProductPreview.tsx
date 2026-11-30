@@ -34,7 +34,7 @@ export function ProductPreview({
       <div className="exp-storefront mt-4">
         {view.pending ? (
           <div className="px-4 py-4">
-            <p className="font-mono text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[color:var(--exp-faint)]">
+            <p className="font-mono text-[0.72rem] font-semibold text-[color:var(--exp-faint)]">
               get_product_page has not returned
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[color:var(--exp-muted)]">{view.note}</p>
@@ -42,7 +42,7 @@ export function ProductPreview({
         ) : (
           <>
             <div className="border-b border-[color:var(--exp-line)] px-4 py-3">
-              <p className="font-mono text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[color:var(--exp-faint)]">
+              <p className="font-mono text-[0.72rem] font-semibold text-[color:var(--exp-faint)]">
                 {view.recs === "idle" ? "No response yet" : "Returned by build_response"}
               </p>
               {view.hasProduct ? (
@@ -113,7 +113,7 @@ function describeNext(snap: EngineSnapshot, flagOff: boolean): string {
   if (snap.controls.exposurePct <= 0) {
     return "The flag is on and exposure is 0%, so the next page stays on Catalog and takes no connection.";
   }
-  return `The flag admits ${snap.controls.exposurePct}% of users. Those calls take one of ${handler.poolSize} connections inside Recommendation, and the page waits for that call.`;
+  return `The flag admits ${snap.controls.exposurePct}% of users. Those calls take one of ${handler.poolSize} connections inside Recommendation, and the request waits for that call.`;
 }
 
 function describePage(request: SimRequest | null): {

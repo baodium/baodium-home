@@ -70,4 +70,12 @@
   --gutter: 24px;
   --gutter-mobile: 16px;
   --reading-measure: 68ch;
+
+  /* Homepage hero (dark band only; WCAG AA on --hero-bg) */
+  --hero-bg: #1e1613;
+  --hero-text: #f4eee8; /* 15.5:1 on --hero-bg */
+  --hero-muted: #bfb3a9; /* 8.7:1 */
+  --hero-subtle: #a99c92; /* 6.7:1, meta text */
+  --hero-accent: #d9926b; /* copper, 7.0:1; role line only */
+  --hero-line: rgb(244 238 232 / 0.12);
 }

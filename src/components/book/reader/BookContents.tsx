@@ -48,13 +48,14 @@ export function BookContents({ chapters }: { chapters: BookChapterMeta[] }) {
 
           <figure className="mt-10">
             <Image
-              src="/book/figures/ch01_1.png"
+              src="/images/book/chapter-1-service-path.svg"
               alt="Chapter 1 figure. Product Page calls Catalog and Recommendation through a shared connection pool."
-              width={1667}
-              height={682}
+              width={960}
+              height={420}
               sizes="(max-width: 768px) 100vw, 68ch"
-              className="block h-auto w-full rounded-[0.35rem] border border-[color-mix(in_srgb,var(--reader-fg)_10%,transparent)]"
+              className="block h-auto w-full rounded-[0.35rem] border border-[color-mix(in_srgb,var(--reader-fg)_10%,transparent)] bg-[var(--paper)]"
               priority
+              unoptimized
             />
             <figcaption className="mt-3 text-sm leading-relaxed text-[var(--reader-muted)]">
               Chapter 1: the product page, Catalog, Recommendation, and the pool on that path.
@@ -100,7 +101,7 @@ export function BookContents({ chapters }: { chapters: BookChapterMeta[] }) {
           </div>
 
           <div className="mt-12 border-t border-[color-mix(in_srgb,var(--reader-fg)_10%,transparent)] pt-8">
-            <h2 className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-[var(--reader-muted)]">
+            <h2 className="font-mono text-[0.65rem] text-[var(--reader-muted)]">
               Table of contents
             </h2>
             <ol className="mt-4 space-y-3 font-serif text-lg">
@@ -114,7 +115,7 @@ export function BookContents({ chapters }: { chapters: BookChapterMeta[] }) {
                     key={chapter.slug}
                     className="grid grid-cols-[2.4rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1 border-b border-[color-mix(in_srgb,var(--reader-fg)_6%,transparent)] py-3 last:border-b-0"
                   >
-                    <span className="pt-1 font-mono text-xs tracking-[0.08em] text-[var(--reader-muted)]">
+                    <span className="pt-1 font-mono text-xs text-[var(--reader-muted)]">
                       {chapterNumberLabel(chapter.slug)}
                     </span>
                     <div className="min-w-0">
@@ -133,7 +134,7 @@ export function BookContents({ chapters }: { chapters: BookChapterMeta[] }) {
                         </p>
                       ) : null}
                       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.72rem] text-[var(--reader-muted)]">
-                        <span className="uppercase tracking-[0.12em]">
+                        <span className="">
                           {locked ? "Full edition" : "Free"}
                         </span>
                         {!locked && lab?.labHref && action ? (

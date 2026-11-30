@@ -95,7 +95,7 @@ export function runPython(
         const results = parseWorkerResults(data.results, input.cases);
         if (!results) {
           fail(
-            "The runner returned an invalid result. Retry with a regular function implementation.",
+            "The runner returned an invalid result; retry with a regular function implementation.",
           );
           return;
         }

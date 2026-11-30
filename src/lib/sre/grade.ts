@@ -55,7 +55,7 @@ export function gradeInstrument(input: {
 
 export function gradeSlo(snapshot: Snapshot, controls: Controls): Grade {
   if (controls.journey !== "checkout") {
-    return { ok: false, reason: `The customer journey is the ${controls.workNoun}. A CPU line does not spend this budget.` };
+    return { ok: false, reason: `The customer path is the ${controls.workNoun}. A CPU line does not spend this budget.` };
   }
   if (controls.goodWhen !== "both") {
     return { ok: false, reason: `Count a ${controls.workNoun} as good only when it succeeds in under 300 ms.` };
@@ -120,7 +120,7 @@ export function gradeSloChallenge(snapshot: Snapshot, controls: Controls, verdic
     ok: true,
     reason: actuallyMeets
       ? "The measured rate meets the stated target."
-      : `The measured rate is ${(snapshot.window.goodRate * 100).toFixed(1)}%. The target is ${(controls.target * 100).toFixed(1)}%. The difference is spent budget, not a rounding allowance.`,
+      : `Measured rate ${(snapshot.window.goodRate * 100).toFixed(1)}%; target ${(controls.target * 100).toFixed(1)}%. The difference is spent budget rather than a rounding allowance.`,
   };
 }
 

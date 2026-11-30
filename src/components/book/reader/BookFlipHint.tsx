@@ -53,10 +53,10 @@ export function BookFlipHint({
               <>
                 Press{" "}
                 <kbd className="rounded border border-[color-mix(in_srgb,var(--reader-fg)_14%,transparent)] bg-[color-mix(in_srgb,var(--reader-fg)_4%,transparent)] px-1 py-0.5 font-mono text-[0.65rem]">
-                  ←
+                   from 
                 </kbd>{" "}
                 <kbd className="rounded border border-[color-mix(in_srgb,var(--reader-fg)_14%,transparent)] bg-[color-mix(in_srgb,var(--reader-fg)_4%,transparent)] px-1 py-0.5 font-mono text-[0.65rem]">
-                  →
+                   to 
                 </kbd>{" "}
                 to turn chapters.
               </>
@@ -64,10 +64,10 @@ export function BookFlipHint({
               <>
                 Swipe the page, or{" "}
                 <kbd className="rounded border border-[color-mix(in_srgb,var(--reader-fg)_14%,transparent)] bg-[color-mix(in_srgb,var(--reader-fg)_4%,transparent)] px-1 py-0.5 font-mono text-[0.65rem]">
-                  ←
+                   from 
                 </kbd>{" "}
                 <kbd className="rounded border border-[color-mix(in_srgb,var(--reader-fg)_14%,transparent)] bg-[color-mix(in_srgb,var(--reader-fg)_4%,transparent)] px-1 py-0.5 font-mono text-[0.65rem]">
-                  →
+                   to 
                 </kbd>
                 , to turn.
               </>

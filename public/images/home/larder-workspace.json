@@ -1,0 +1,30 @@
+{
+  "width": 2880,
+  "height": 1800,
+  "targets": [
+    {
+      "id": "shop-error",
+      "x": 784,
+      "y": 1357,
+      "width": 775,
+      "height": 255,
+      "corner": "top-right"
+    },
+    {
+      "id": "amount-mismatch",
+      "x": 1638,
+      "y": 546,
+      "width": 1242,
+      "height": 81,
+      "corner": "top-right"
+    },
+    {
+      "id": "checkout-success",
+      "x": 68,
+      "y": 804,
+      "width": 570,
+      "height": 40,
+      "corner": "top-right"
+    }
+  ]
+}

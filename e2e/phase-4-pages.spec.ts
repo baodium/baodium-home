@@ -42,20 +42,19 @@ test.describe("phase-4 pages", () => {
         ).toHaveCount(0);
         await expect(
           page.getByRole("link", { name: "Read Chapter 1 free" }),
-        ).toBeVisible();
+        ).toHaveCount(2);
         await expect(
           page.getByRole("link", { name: "Try an incident" }),
         ).toBeVisible();
         await expect(
           page.getByRole("link", { name: "See all incidents" }),
         ).toBeVisible();
-        const callouts = page.locator("figure ol li");
+        const callouts = page
+          .locator("section[aria-labelledby='home-labs-heading'] ol li");
         await expect(callouts).toHaveCount(3);
-        await expect(callouts.nth(0)).toContainText(
-          "Incident open: totals are off by a cent",
-        );
+        await expect(callouts.nth(0)).toContainText("couldn't take payment");
         await expect(callouts.nth(1)).toContainText("amount_mismatch");
-        await expect(callouts.nth(2)).toContainText("the failing test");
+        await expect(callouts.nth(2)).toContainText("99.5%");
       }
 
       if (route.path === "/news") {

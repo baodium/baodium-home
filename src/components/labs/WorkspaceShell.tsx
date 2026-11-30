@@ -116,8 +116,11 @@ export function WorkspaceShell({ product, incident }: { product: ProductId; inci
   const [tab, setTab] = useState<ConsoleTab>("overview");
   const [hintStep, setHintStep] = useState(0);
   const [sessionStartedAt, setSessionStartedAt] = useState(() => performance.now());
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const briefRef = useRef<ImperativePanelHandle>(null);
+  const briefDefaultApplied = useRef(false);
   const wide = useMediaMin(1024);
+  const roomy = useMediaMin(1280);
   const guided = useGuided();
   const revealedHints = guided ? current.steps.length : hintStep;
   useSyncExternalStore(runtime?.subscribe ?? noop, runtime?.getVersion ?? zero, zero);
@@ -136,9 +139,17 @@ export function WorkspaceShell({ product, incident }: { product: ProductId; inci
   useEffect(() => {
     const panel = briefRef.current;
     if (!panel) return;
-    if (focus) panel.collapse();
+    if (focus || !roomy) panel.collapse();
     else panel.expand();
-  }, [focus]);
+  }, [focus, roomy]);
+
+  useEffect(() => {
+    if (briefDefaultApplied.current) return;
+    const panel = briefRef.current;
+    if (!panel || !wide) return;
+    briefDefaultApplied.current = true;
+    if (!roomy) panel.collapse();
+  }, [wide, roomy]);
 
   const restart = () => {
     setRestarted(create(product, incident));
@@ -331,9 +342,21 @@ export function WorkspaceShell({ product, incident }: { product: ProductId; inci
     </div>
   );
 
-  const mailto = `mailto:?subject=${encodeURIComponent(`${current.title} · ${def.name} on Baodium`)}&body=${encodeURIComponent(
-    typeof window !== "undefined" ? window.location.href : `https://baodium.com/sre-labs/${def.id}/${current.id}`,
-  )}`;
+  const pageUrl =
+    typeof window !== "undefined"
+      ? window.location.href
+      : `https://baodium.com/labs/incidents/${def.id}/${current.id}`;
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(pageUrl);
+      setCopyState("copied");
+      window.setTimeout(() => setCopyState("idle"), 2000);
+    } catch {
+      setCopyState("failed");
+      window.setTimeout(() => setCopyState("idle"), 2000);
+    }
+  }
 
   return (
     <div className="ws-root pl-root">
@@ -351,8 +374,27 @@ export function WorkspaceShell({ product, incident }: { product: ProductId; inci
               Restart
             </button>
             {wide ? (
-              <button type="button" className="ws-ghost" aria-pressed={focus} onClick={() => setFocus((value) => !value)}>
-                Focus
+              <button
+                type="button"
+                className="ws-ghost"
+                aria-pressed={focus || !roomy ? true : focus}
+                onClick={() => {
+                  if (!roomy) {
+                    const panel = briefRef.current;
+                    if (!panel) return;
+                    if (panel.isCollapsed()) {
+                      panel.expand();
+                      setFocus(false);
+                    } else {
+                      panel.collapse();
+                      setFocus(true);
+                    }
+                    return;
+                  }
+                  setFocus((value) => !value);
+                }}
+              >
+                {roomy ? (focus ? "Show brief" : "Focus") : "Brief"}
               </button>
             ) : null}
             <button type="button" className="ws-ghost" aria-label="Keyboard shortcuts" onClick={() => setHelpOpen(true)}>
@@ -366,14 +408,14 @@ export function WorkspaceShell({ product, incident }: { product: ProductId; inci
             <PanelGroup
               direction="horizontal"
               className="ws-panels"
-              autoSaveId="baodium-workspace-layout-v1"
+              autoSaveId="baodium-workspace-layout-v2"
             >
               <Panel
                 ref={briefRef}
                 id="brief"
                 order={1}
-                defaultSize={25}
-                minSize={16}
+                defaultSize={21}
+                minSize={18}
                 collapsible
                 collapsedSize={0}
                 className="ws-pane ws-pane-brief"
@@ -384,15 +426,15 @@ export function WorkspaceShell({ product, incident }: { product: ProductId; inci
               <Panel
                 id="product"
                 order={2}
-                defaultSize={31}
-                minSize={20}
+                defaultSize={39}
+                minSize={39}
                 className="ws-pane ws-pane-product pl-product-pane"
                 data-testid="product-pane"
               >
                 {app}
               </Panel>
               <PanelResizeHandle className="ws-resize" aria-label="Resize tools panel" />
-              <Panel id="tools" order={3} defaultSize={44} minSize={28} className="ws-pane ws-pane-tools">
+              <Panel id="tools" order={3} defaultSize={40} minSize={29} className="ws-pane ws-pane-tools">
                 {runtime ? (
                   <OpsConsole key={generation} runtime={runtime} config={config} tab={tab} onTabChange={setTab} />
                 ) : (
@@ -404,8 +446,16 @@ export function WorkspaceShell({ product, incident }: { product: ProductId; inci
         ) : (
           <div className="ws-narrow">
             <div className="ws-narrow-notice">
-              <p>This workspace needs a wider screen (at least 1024 px) for the product and tools panes.</p>
-              <a href={mailto}>Send me the link</a>
+              <p>
+                The workspace needs a screen at least 1024 px wide. Open this page on a laptop or desktop.
+              </p>
+              <button type="button" className="ws-ghost" onClick={() => void copyLink()}>
+                {copyState === "copied"
+                  ? "Link copied"
+                  : copyState === "failed"
+                    ? "Copy failed"
+                    : "Copy link"}
+              </button>
             </div>
             {brief}
           </div>

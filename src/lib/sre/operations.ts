@@ -118,7 +118,7 @@ export function stepOperations(state: OperationsState): OperationsState {
       if (desired > controls.replicas)
         events.push({
           t,
-          message: `Autoscaler: ${controls.replicas} → ${desired} replicas; observed utilization ${Math.round(cpu * 100)}%.`,
+          message: `Autoscaler: ${controls.replicas}  to  ${desired} replicas; observed utilization ${Math.round(cpu * 100)}%.`,
         });
       controls.replicas = desired;
     }

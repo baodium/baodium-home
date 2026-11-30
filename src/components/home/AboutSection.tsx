@@ -1,3 +1,4 @@
+import { Container } from "@/components/ui/Container";
 import { Link } from "@/components/ui/Link";
 import { authorFacts, news } from "../../../content/registry";
 import { homeCopy } from "../../../content/copy/home";
@@ -9,50 +10,56 @@ export function AboutSection() {
   return (
     <section
       aria-labelledby="home-about-heading"
-      className="mx-auto max-w-[var(--content-max)] px-[var(--gutter-mobile)] py-[var(--space-24)] md:px-[var(--gutter)]"
+      className="py-[var(--space-16)] md:py-[var(--space-24)]"
     >
-      <h2
-        id="home-about-heading"
-        className="text-[length:var(--text-2xl)] font-semibold leading-[var(--leading-2xl)] text-text"
-      >
-        {homeCopy.aboutHeading}
-      </h2>
-      <ul className="mt-[var(--space-8)] max-w-[40rem] space-y-[var(--space-4)] text-[length:var(--text-base)] leading-[var(--leading-base)] text-text-2">
-        <li>
-          <span className="font-medium text-text">{authorFacts.role}</span>
-        </li>
-        <li>
-          <Link href={authorFacts.dissertationUrl} external trailingIcon>
-            {authorFacts.phd}
-          </Link>
-        </li>
-        <li>{authorFacts.cosmosAward}</li>
-        <li>
-          {authorFacts.oauScholarship}
-          {oau ? (
-            <>
-              .{" "}
-              <Link href={oau.href} external trailingIcon>
-                {oau.source}
-              </Link>
-            </>
+      <Container>
+        <h2
+          id="home-about-heading"
+          className="text-[length:var(--text-2xl)] font-semibold leading-[var(--leading-2xl)] text-text"
+        >
+          {homeCopy.aboutHeading}
+        </h2>
+        <dl className="mt-[var(--space-8)] max-w-[40rem] space-y-[var(--space-4)] text-[length:var(--text-base)] leading-[var(--leading-base)]">
+          <div>
+            <dt className="font-medium text-text">{homeCopy.aboutRoleLabel}</dt>
+            <dd className="mt-[var(--space-1)] text-text-2">{authorFacts.role}</dd>
+          </div>
+          <div>
+            <dt className="font-medium text-text">{homeCopy.aboutEducationLabel}</dt>
+            <dd className="mt-[var(--space-1)] text-text-2">
+              <Link href={authorFacts.dissertationUrl}>{authorFacts.phd}</Link>
+            </dd>
+          </div>
+          <div>
+            <dt className="font-medium text-text">{homeCopy.aboutRecognitionLabel}</dt>
+            <dd className="mt-[var(--space-1)] text-text-2">{homeCopy.aboutRecognition}</dd>
+          </div>
+          <div>
+            <dt className="font-medium text-text">{homeCopy.aboutGivingLabel}</dt>
+            <dd className="mt-[var(--space-1)] text-text-2">
+              {authorFacts.oauScholarship}
+              {oau ? (
+                <>
+                  {" "}
+                  (
+                  <Link href={oau.href}>{homeCopy.aboutScholarshipLink}</Link>)
+                </>
+              ) : null}
+            </dd>
+          </div>
+          {cosmosPress ? (
+            <div>
+              <dt className="font-medium text-text">{homeCopy.aboutPressLabel}</dt>
+              <dd className="mt-[var(--space-1)] text-text-2">
+                <Link href={cosmosPress.href}>{homeCopy.aboutPress}</Link>
+              </dd>
+            </div>
           ) : null}
-        </li>
-      </ul>
-      {cosmosPress ? (
-        <p className="mt-[var(--space-8)] text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-text-3">
-          <Link href={cosmosPress.href} external>
-            {cosmosPress.source}
-          </Link>
-          {", "}
-          {cosmosPress.dateLabel}
+        </dl>
+        <p className="mt-[var(--space-6)]">
+          <Link href={homeCopy.aboutMoreHref}>{homeCopy.aboutMoreLabel}</Link>
         </p>
-      ) : null}
-      <p className="mt-[var(--space-6)]">
-        <Link href={homeCopy.aboutMoreHref} trailingIcon>
-          {homeCopy.aboutMoreLabel}
-        </Link>
-      </p>
+      </Container>
     </section>
   );
 }

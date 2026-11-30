@@ -153,8 +153,9 @@ export const registryData = {
       summary:
         "Play start is slow, and the dashboard doesn't show the manifest fetch. Use the trace to find it and the log line to confirm it.",
       modes: ["Guided", "Practice", "Challenge"],
+      sharedTechnique: "trace reading",
       relatedIncidentText:
-        "Uses the same trace reading as: Films stall on ordinary connections (Northlight)",
+        "Uses the same trace reading as: Checkout became slow (Larder)",
       topic: "Observability",
       difficulty: "Beginner",
       minutes: 10,
@@ -166,8 +167,6 @@ export const registryData = {
       summary:
         "Define a good message send, set 99.5 percent, and watch the misses spend the budget.",
       modes: ["Guided", "Practice", "Challenge"],
-      relatedIncidentText:
-        "Uses the same SLO math as: Checkout became slow (Larder)",
       topic: "Service levels",
       difficulty: "Beginner",
       minutes: 12,
@@ -179,8 +178,6 @@ export const registryData = {
       summary:
         "An integrator call is good only when the gateway succeeds in time. Set 99.5 percent and watch slow 200s spend the budget.",
       modes: ["Guided", "Practice", "Challenge"],
-      relatedIncidentText:
-        "Uses the same latency-as-miss rule as: Checkout fails for some carts (Larder)",
       topic: "Service levels",
       difficulty: "Beginner",
       minutes: 12,
@@ -190,10 +187,8 @@ export const registryData = {
       id: "alert",
       title: "Decide which search failures page on-call",
       summary:
-        "Compare a busy host, a short spike, a sustained search failure, and missing telemetry.",
+        "Search API: page when query burn stays above 14.4 for 5s; ignore Index CPU alone and 12s spikes.",
       modes: ["Guided", "Practice", "Challenge"],
-      relatedIncidentText:
-        "Uses the same burn-rate paging as: Some neighbors are sent back to sign-in (Porch)",
       topic: "Alerting",
       difficulty: "Intermediate",
       minutes: 15,
@@ -203,10 +198,8 @@ export const registryData = {
       id: "analytics",
       title: "Alert on ingest failures and missing telemetry",
       summary:
-        "Compare a busy host, a short spike, sustained ingest failures, and missing pipeline telemetry.",
+        "Ingest pipeline: page on customer-facing batch burn; warehouse host load and silent metric gaps stay secondary.",
       modes: ["Guided", "Practice", "Challenge"],
-      relatedIncidentText:
-        "Uses the same customer-facing burn paging as: Films resume from an old position on another device (Northlight)",
       topic: "Alerting",
       difficulty: "Intermediate",
       minutes: 15,
@@ -218,6 +211,7 @@ export const registryData = {
       summary:
         "A card provider holds each charge longer. Retries ask for another slot, and new charges wait. Recover the path.",
       modes: ["Guided", "Practice", "Challenge"],
+      sharedTechnique: "retry containment",
       relatedIncidentText:
         "Uses the same retry containment as: Some customers were charged twice (Larder)",
       topic: "Resilience",
@@ -231,6 +225,7 @@ export const registryData = {
       summary:
         "Cache misses hit origin faster than edge workers finish them. Compare a fixed crew with a utilization rule on the same surge.",
       modes: ["Guided", "Practice", "Challenge"],
+      sharedTechnique: "miss-surge recovery",
       relatedIncidentText:
         "Uses the same miss-surge recovery as: Films take seconds to start and some fail (Northlight)",
       topic: "Capacity",
@@ -244,6 +239,7 @@ export const registryData = {
       summary:
         "Send a fraction of sign-ins to a bad release, watch the failures, and take that share back.",
       modes: ["Guided", "Practice", "Challenge"],
+      sharedTechnique: "canary rollback",
       relatedIncidentText:
         "Uses the same canary rollback reading as: Some neighbors are sent back to sign-in (Porch)",
       topic: "Deployments",

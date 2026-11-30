@@ -132,7 +132,7 @@ export function BookPassageNotes({ slug }: { slug: string }) {
         save();
       }}
     >
-      <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-[var(--reader-muted)]">
+      <p className="font-mono text-[0.62rem] text-[var(--reader-muted)]">
         Save on this device
       </p>
       <p className="mt-2 line-clamp-3 font-serif text-sm italic leading-snug">{draft.quote}</p>
@@ -170,7 +170,7 @@ export function BookNotesList({ slug }: { slug: string }) {
 
   return (
     <div className="border-t border-[color-mix(in_srgb,var(--reader-fg)_10%,transparent)] px-4 py-4">
-      <p className="px-1 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-[var(--reader-muted)]">
+      <p className="px-1 font-mono text-[0.72rem] text-[var(--reader-muted)]">
         Notes on this device
       </p>
       {notes.length === 0 ? (

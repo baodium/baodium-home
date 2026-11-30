@@ -109,7 +109,7 @@ export function CourseWalkthrough({ lesson }: { lesson: CourseLesson }) {
       </div>
       <div className="course-workspace-controls">
         <button type="button" disabled={!loaded || step === 0} onClick={() => changeStep(step - 1)}>Previous task</button>
-        <button type="button" disabled={!loaded || step === lesson.steps.length} onClick={() => changeStep(step + 1)}>Next task →</button>
+        <button type="button" disabled={!loaded || step === lesson.steps.length} onClick={() => changeStep(step + 1)}>Next task  to </button>
       </div>
     </section>
   );

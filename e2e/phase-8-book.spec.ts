@@ -15,7 +15,12 @@ async function shot(page: import("@playwright/test").Page, name: string) {
 test("book overview uses real cover and chapter 1 figure", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/system-design");
-  await expect(page.locator('img[src*="book-hero"]')).toHaveCount(0);
+  await expect(page.locator('img[src*="book-hero"]')).toHaveCount(1);
+  await expect(
+    page.getByRole("img", {
+      name: /Adewale Obadimu introducing Practical System Design/i,
+    }),
+  ).toBeVisible();
   await expect(
     page.getByRole("img", { name: /Cover of Practical System Design/i }),
   ).toBeVisible();

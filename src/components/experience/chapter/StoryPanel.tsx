@@ -36,6 +36,7 @@ export function StoryPanel({
   onJump,
   index = 0,
   total = 0,
+  showStepDots = true,
   backDisabled,
   nextLabel,
 }: {
@@ -53,6 +54,8 @@ export function StoryPanel({
   /** Used only for the step-tab dots; the page header owns "Step N of M" (C1). */
   index?: number;
   total?: number;
+  /** Hide when numbering would disagree with the page progress model (F7). */
+  showStepDots?: boolean;
   backDisabled: boolean;
   nextLabel: string;
 }) {
@@ -144,18 +147,22 @@ export function StoryPanel({
       ) : null}
       </div>
       <div className="lesson-step-nav">
-        <div className="lesson-step-dots" role="tablist" aria-label="Lesson">
-          {Array.from({ length: total }, (_, itemIndex) => (
-            <button
-              key={itemIndex}
-              type="button"
-              role="tab"
-              aria-selected={itemIndex === index}
-              aria-label={`Step ${itemIndex + 1}`}
-              onClick={() => onJump(itemIndex)}
-            />
-          ))}
-        </div>
+        {showStepDots ? (
+          <div className="lesson-step-dots" role="tablist" aria-label="Lesson">
+            {Array.from({ length: total }, (_, itemIndex) => (
+              <button
+                key={itemIndex}
+                type="button"
+                role="tab"
+                aria-selected={itemIndex === index}
+                aria-label={`Beat ${itemIndex + 1}`}
+                onClick={() => onJump(itemIndex)}
+              />
+            ))}
+          </div>
+        ) : (
+          <div />
+        )}
         <button type="button" onClick={onBack} disabled={backDisabled}>
           Back
         </button>

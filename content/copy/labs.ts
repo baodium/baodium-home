@@ -3,7 +3,6 @@ import {
   exerciseCount,
   incidentCount,
   lessonCount,
-  localLabCount,
 } from "../counts";
 
 export const labsCopy = {
@@ -21,10 +20,10 @@ export const labsCopy = {
   larderOpenIncidentLabel: "Incident open: totals are off by a cent",
 
   headerMediaAlt:
-    "Larder checkout-errors workspace in the failing state: shop error, amount_mismatch in Logs, and a failing test",
-  headerMediaSrc: "/home/larder-workspace-failing@2x.png",
-  headerMediaWidth: 2720,
-  headerMediaHeight: 1700,
+    "Larder checkout-errors workspace crop: shop payment error and Logs panel with amount_mismatch",
+  headerMediaSrc: "/images/labs/larder-workspace-hero.png",
+  headerMediaWidth: 2100,
+  headerMediaHeight: 1100,
 
   columns: {
     incident: "Incident",
@@ -80,30 +79,30 @@ export function labsFormatCards() {
     {
       href: "/labs/lessons",
       title: "Lessons",
-      body: `${lessonCount} short browser lessons, each on one reliability technique, from finding a slow call to writing an alert and rolling back a bad release.`,
+      countLabel: `${lessonCount} lessons`,
+      body: "Short browser lessons on one reliability technique each, from reading a trace to rolling back a canary release.",
       action: "Browse the lessons",
-      count: lessonCount,
     },
     {
       href: "/labs/exercises",
       title: "Exercises",
-      body: `${exerciseCount} SRE tooling functions in Go, TypeScript, or Python, each with Write, Complete, and Debug modes where those variants exist.`,
+      countLabel: `${exerciseCount} functions`,
+      body: "Functions from SRE tooling, tested in your browser in Go, TypeScript or Python.",
       action: "Open the exercises",
-      count: exerciseCount,
     },
     {
       href: "/labs/book",
       title: "Book labs",
-      body: `${bookLabCount} labs from the book, including the recommendation service's 40-connection pool reaching its limit and a payment charged twice after a client timeout.`,
+      countLabel: `${bookLabCount} labs`,
+      body: "Interactive versions of the book's incidents, including a 40-connection pool reaching its limit and a payment charged twice after a client timeout.",
       action: "Open the book labs",
-      count: bookLabCount,
     },
     {
       href: "/labs/local",
       title: "Local lab",
-      body: `${localLabCount} Docker or Codespaces stack: Express and FastAPI with Prometheus, Grafana, OpenTelemetry and Jaeger.`,
+      countLabel: null,
+      body: "Express and FastAPI services with Prometheus, Grafana, OpenTelemetry and Jaeger, run with Docker or Codespaces.",
       action: "Set up the local lab",
-      count: localLabCount,
     },
   ] as const;
 }

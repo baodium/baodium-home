@@ -48,7 +48,7 @@ export function LabIntro({
           {situation}
         </p>
         <div>
-          <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+          <p className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
             Your objective
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-[color:var(--exp-fg)]">
@@ -56,11 +56,11 @@ export function LabIntro({
           </p>
         </div>
         <p className="text-sm leading-relaxed text-[color:var(--exp-muted)]">{terms}</p>
-        <p className="font-mono text-[0.72rem] leading-relaxed tracking-[0.02em] text-[color:var(--exp-amber-text)]">
+        <p className="font-mono text-[0.72rem] leading-relaxed text-[color:var(--exp-amber-text)]">
           {explore}
         </p>
         <div className="border-t border-[color:var(--exp-line)] pt-4">
-          <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+          <p className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
             Getting started
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-[color:var(--exp-fg)]/90">

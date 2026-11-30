@@ -291,7 +291,7 @@ export function CodingWorkspace({
     <div className="coding-ide" data-layout={layout}>
       <div className="coding-ide-chrome" role="toolbar" aria-label="Workspace layout">
         <Link href="/labs/exercises" className="coding-ide-back">
-          ← All exercises
+           from  All exercises
         </Link>
         <div>
           <button

@@ -309,7 +309,7 @@ export function BookChapterView({
                   goingNext ? "items-end text-right" : "items-start text-left"
                 }`}
               >
-                <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-cinnabar">
+                <p className="font-mono text-[0.65rem] text-cinnabar">
                   <span className="mr-2 inline-block min-w-[1.6rem]">
                     {chapterNumberLabel(preview.slug)}
                   </span>
@@ -349,7 +349,7 @@ export function BookChapterView({
               <>
               <header className="mb-12 flex flex-wrap items-end justify-between gap-8 border-b border-[color-mix(in_srgb,var(--reader-fg)_8%,transparent)] pb-8">
                 <div className="min-w-0 max-w-xl flex-1">
-                  <p className="font-mono text-sm uppercase tracking-[0.16em] text-cinnabar">
+                  <p className="font-mono text-sm text-cinnabar">
                     <span className="mr-2 inline-block min-w-[1.6rem]">
                       {chapterNumberLabel(chapter.slug)}
                     </span>
@@ -373,7 +373,7 @@ export function BookChapterView({
                     className="mt-12 rounded-[var(--radius-lg)] border border-[color-mix(in_srgb,var(--reader-fg)_12%,transparent)] bg-[color-mix(in_srgb,var(--reader-fg)_3.5%,var(--reader-page))] px-5 py-5"
                     data-no-flip=""
                   >
-                    <p className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-cinnabar">
+                    <p className="font-mono text-[0.65rem] text-cinnabar">
                       Lab
                     </p>
                     <h2 className="mt-2 font-serif text-xl leading-snug tracking-[-0.02em]">
@@ -389,7 +389,7 @@ export function BookChapterView({
                       className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--cinnabar)_45%,transparent)] bg-[color-mix(in_srgb,var(--cinnabar)_10%,transparent)] px-5 text-sm font-medium text-cinnabar transition-colors hover:bg-[color-mix(in_srgb,var(--cinnabar)_18%,transparent)]"
                     >
                       Open the lab
-                      <span aria-hidden="true">→</span>
+                      <span aria-hidden="true"> to </span>
                     </Link>
                   </aside>
                 ) : null}

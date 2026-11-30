@@ -12,7 +12,7 @@ type RunInput = {
 
 export function runTypeScript(input: RunInput, onReady: () => void) {
   return runWorker("/workers/sre-typescript.mjs", true, input, onReady, {
-    load: "TypeScript could not load within 20 seconds. Check your connection and retry. Your draft is saved on this device.",
+    load: "TypeScript could not load within 20 seconds. Check your connection and retry; your draft is saved on this device.",
     run: "Execution stopped after 3 seconds. Check for an infinite loop or an unnecessarily expensive algorithm.",
     start:
       "TypeScript could not start. Check your connection to the compiler CDN and retry.",
@@ -21,9 +21,9 @@ export function runTypeScript(input: RunInput, onReady: () => void) {
 
 export function runGo(input: RunInput, onReady: () => void) {
   return runWorker("/workers/sre-go.js", false, input, onReady, {
-    load: "The Go runtime could not load within 30 seconds. Check your connection and retry. Your draft is saved on this device.",
+    load: "The Go runtime could not load within 30 seconds. Check your connection and retry; your draft is saved on this device.",
     run: "Execution stopped after 3 seconds. Check for an infinite loop or an unnecessarily expensive algorithm.",
-    start: "Go could not start in this browser. Retry, or switch to TypeScript or Python.",
+    start: "Go could not start in this browser; retry, or switch to TypeScript or Python.",
   });
 }
 
@@ -100,7 +100,7 @@ function runWorker(
         const results = parseWorkerResults(data.results, input.cases);
         if (!results) {
           fail(
-            "The runner returned an invalid result. Retry with a regular function implementation.",
+            "The runner returned an invalid result; retry with a regular function implementation.",
           );
           return;
         }

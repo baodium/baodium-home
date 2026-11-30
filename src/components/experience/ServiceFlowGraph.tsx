@@ -220,6 +220,7 @@ export function ServiceFlowGraph({
         preventScrolling={false}
         deleteKeyCode={null}
         proOptions={{ hideAttribution: false }}
+        attributionPosition="bottom-right"
         colorMode="system"
         fitView
         fitViewOptions={{ padding: 0.22, duration: 0 }}
@@ -227,7 +228,7 @@ export function ServiceFlowGraph({
         maxZoom={1.35}
       >
         <FitGraph reducedMotion={reducedMotion} />
-        <Controls showInteractive={false} position="bottom-right" />
+        <Controls showInteractive={false} position="bottom-left" />
       </ReactFlow>
     </div>
   );

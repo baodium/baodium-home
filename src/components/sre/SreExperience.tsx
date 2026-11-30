@@ -280,7 +280,7 @@ export function SreExperience({ lab }: { lab: SreLabId }) {
           <>
             {mode === "guided" ? (
               <div className="exp-panel">
-                <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+                <p className="font-mono text-[0.68rem] text-[color:var(--exp-faint)]">
                   Step {step + 1} of {guided.total}
                 </p>
                 <div className="step-meter" aria-hidden="true">
@@ -409,7 +409,7 @@ function PracticeRail({
   return (
     <div className="exp-panel space-y-4">
       <div>
-        <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+        <p className="font-mono text-[0.68rem] text-[color:var(--exp-faint)]">
           Your objective
         </p>
         <p className="mt-1 text-sm leading-relaxed text-[color:var(--exp-fg)]">
@@ -417,7 +417,7 @@ function PracticeRail({
         </p>
       </div>
       <div>
-        <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+        <p className="font-mono text-[0.68rem] text-[color:var(--exp-faint)]">
           Getting started
         </p>
         <p className="mt-1 text-sm leading-relaxed text-[color:var(--exp-muted)]">

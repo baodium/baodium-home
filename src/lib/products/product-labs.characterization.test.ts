@@ -1,7 +1,7 @@
 /**
  * Characterization of product lab engines.
  * Ported from scripts/verify-product-labs.ts — no engine semantics changed.
- * Shape: fixed seed (constructor) → broken window → unhealthy → known fix → healthy.
+ * Shape: fixed seed (constructor)  to  broken window  to  unhealthy  to  known fix  to  healthy.
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";

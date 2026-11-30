@@ -70,7 +70,7 @@ export default function DevUiPage() {
           </h2>
           <div className="flex flex-wrap gap-6">
             <Link href="/labs">Inline link</Link>
-            <Link href="/labs" trailingIcon>
+            <Link href="/labs">
               With trailing icon
             </Link>
           </div>

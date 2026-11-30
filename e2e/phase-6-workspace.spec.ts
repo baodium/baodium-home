@@ -53,15 +53,21 @@ test.describe("Phase 6 workspace shell", () => {
     const brief = page.locator(".ws-pane-brief");
     await expect(brief.getByText(/Objective/i)).toBeVisible();
     await page.getByRole("button", { name: "Focus" }).click();
-    await expect(page.getByRole("button", { name: "Focus" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: "Show brief" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expect
       .poll(async () => {
         const box = await brief.boundingBox();
         return box?.width ?? 0;
       })
       .toBeLessThan(8);
-    await page.getByRole("button", { name: "Focus" }).click();
-    await expect(page.getByRole("button", { name: "Focus" })).toHaveAttribute("aria-pressed", "false");
+    await page.getByRole("button", { name: "Show brief" }).click();
+    await expect(page.getByRole("button", { name: "Focus" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
     await expect(brief.getByText(/Objective/i)).toBeVisible();
     await expect
       .poll(async () => {
@@ -71,11 +77,11 @@ test.describe("Phase 6 workspace shell", () => {
       .toBeGreaterThan(100);
   });
 
-  test("below 1024 px shows brief and mailto, not three panes", async ({ page }) => {
+  test("below 1024 px shows brief and copy-link, not three panes", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/sre-labs/larder/checkout-errors");
-    await expect(page.getByText(/needs a wider screen/i)).toBeVisible();
-    await expect(page.getByRole("link", { name: "Send me the link" })).toBeVisible();
+    await expect(page.getByText(/needs a screen at least 1024/i)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Copy link" })).toBeVisible();
     await expect(page.locator('[data-testid="product-pane"]')).toHaveCount(0);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });

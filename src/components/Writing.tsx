@@ -46,7 +46,7 @@ export function Writing() {
                 href={piece.href}
                 className="group relative grid gap-x-6 gap-y-3 py-8 md:grid-cols-12 md:items-center md:py-10"
               >
-                <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted md:col-span-2">
+                <span className="font-mono text-xs text-muted md:col-span-2">
                   {formatDate(piece.date)}
                 </span>
                 <span className="md:col-span-8">

@@ -1,62 +1,36 @@
 import Link from "next/link";
 import { site } from "@/data/site";
+import { Container } from "@/components/ui/Container";
+import { Link as UiLink } from "@/components/ui/Link";
 
 const siteLinks = [
   { label: "Home", href: "/" },
-  { label: "Book", href: "/system-design" },
+  { label: "Book", href: "/book" },
   { label: "Projects", href: "/projects" },
   { label: "News", href: "/news" },
   { label: "About", href: "/about" },
 ];
 
-const labLinks = [
-  { label: "Labs", href: "/labs" },
+const practiceLinks = [
+  { label: "Incidents", href: "/labs" },
   { label: "Lessons", href: "/labs/lessons" },
   { label: "Exercises", href: "/labs/exercises" },
   { label: "Book labs", href: "/labs/book" },
+  { label: "Local lab", href: "/labs/local" },
 ];
 
 const contactLinks = [
-  { label: site.emailLabel, href: site.email, external: true },
-  ...(site.linkedin
-    ? [{ label: "LinkedIn", href: site.linkedin, external: true }]
-    : []),
-  ...(site.github
-    ? [{ label: "GitHub", href: site.github, external: true }]
-    : []),
+  { label: site.emailLabel, href: site.email },
+  ...(site.linkedin ? [{ label: "LinkedIn", href: site.linkedin }] : []),
+  ...(site.github ? [{ label: "GitHub", href: site.github }] : []),
 ];
-
-function FooterLink({
-  href,
-  label,
-  external,
-}: {
-  href: string;
-  label: string;
-  external?: boolean;
-}) {
-  const className =
-    "text-text-2 transition-colors hover:text-text focus-visible:shadow-[var(--focus)] rounded-[var(--radius-sm)]";
-  if (external) {
-    return (
-      <a href={href} className={className}>
-        {label}
-      </a>
-    );
-  }
-  return (
-    <Link href={href} className={className}>
-      {label}
-    </Link>
-  );
-}
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-border bg-bg text-text">
-      <div className="mx-auto grid w-full max-w-[var(--content-max)] gap-8 px-[var(--gutter-mobile)] py-10 md:grid-cols-3 md:px-[var(--gutter)]">
+      <Container className="grid gap-8 py-10 md:grid-cols-3">
         <div>
           <p className="mb-3 text-[length:var(--text-sm)] font-semibold leading-[var(--leading-sm)]">
             Site
@@ -64,19 +38,29 @@ export function Footer() {
           <ul className="space-y-2 text-[length:var(--text-sm)] leading-[var(--leading-sm)]">
             {siteLinks.map((link) => (
               <li key={link.href}>
-                <FooterLink {...link} />
+                <Link
+                  href={link.href}
+                  className="rounded-[var(--radius-sm)] text-text-2 transition-colors hover:text-text focus-visible:shadow-[var(--focus)]"
+                >
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>
         </div>
         <div>
           <p className="mb-3 text-[length:var(--text-sm)] font-semibold leading-[var(--leading-sm)]">
-            Labs
+            Practice
           </p>
           <ul className="space-y-2 text-[length:var(--text-sm)] leading-[var(--leading-sm)]">
-            {labLinks.map((link) => (
+            {practiceLinks.map((link) => (
               <li key={link.href}>
-                <FooterLink {...link} />
+                <Link
+                  href={link.href}
+                  className="rounded-[var(--radius-sm)] text-text-2 transition-colors hover:text-text focus-visible:shadow-[var(--focus)]"
+                >
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>
@@ -88,16 +72,20 @@ export function Footer() {
           <ul className="space-y-2 text-[length:var(--text-sm)] leading-[var(--leading-sm)]">
             {contactLinks.map((link) => (
               <li key={link.href}>
-                <FooterLink {...link} external />
+                <UiLink href={link.href} className="text-text-2 hover:text-text">
+                  {link.label}
+                </UiLink>
               </li>
             ))}
           </ul>
         </div>
-      </div>
+      </Container>
       <div className="border-t border-border">
-        <p className="mx-auto max-w-[var(--content-max)] px-[var(--gutter-mobile)] py-4 text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-text-3 md:px-[var(--gutter)]">
-          © {year} Baodium
-        </p>
+        <Container className="py-4">
+          <p className="text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-text-3">
+            © {year} Baodium
+          </p>
+        </Container>
       </div>
     </footer>
   );

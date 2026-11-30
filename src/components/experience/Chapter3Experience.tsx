@@ -168,7 +168,7 @@ export function Chapter3Experience() {
                 disabled: !openModes && mode === "guided",
                 title: openModes
                   ? "In Practice, the controls stay open after you have seen the incident once."
-                  : "Choose the identity on the retry first.",
+                  : "Finish Guided mode before Practice opens.",
               },
               {
                 id: "challenge",
@@ -176,7 +176,7 @@ export function Chapter3Experience() {
                 disabled: !openModes && mode === "guided",
                 title: openModes
                   ? "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers."
-                  : "Choose the identity on the retry first.",
+                  : "Finish Practice before Challenge opens.",
               },
             ]}
           />
@@ -247,7 +247,7 @@ export function Chapter3Experience() {
             {mode === "guided" ? (
               <section className="exp-panel" aria-label={step.title}>
                 <p className="text-[1.05rem] font-semibold text-[color:var(--exp-fg)]">
-                  Step {stepIndex + 1} of {chapter3Steps.length}
+                  Step {stepIndex + 1} of {chapter3Steps.length}: {step.title}
                 </p>
                 <h2 className="lesson-rail-title">{step.title}</h2>
                 <p className="mt-2 text-[1.02rem] leading-relaxed text-[color:var(--exp-fg)]">{step.body}</p>
@@ -393,7 +393,7 @@ function Ledger({ read }: { read: IdempotencyReadout }) {
       </p>
       <table className="mt-4 w-full min-w-[36rem] text-left text-sm">
         <caption className="sr-only">Recent checkouts from this run</caption>
-        <thead className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[color:var(--exp-faint)]">
+        <thead className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
           <tr>
             <th className="py-2 pr-3 font-normal">Checkout</th>
             <th className="py-2 pr-3 font-normal">Operation</th>
