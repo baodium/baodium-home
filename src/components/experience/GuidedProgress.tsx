@@ -7,10 +7,13 @@ export function GuidedProgress({
   steps,
   stepId,
   mode,
+  showCount = true,
 }: {
   steps: { id: GuidedStepId; title: string; letter: string }[];
   stepId: GuidedStepId;
   mode: LabMode;
+  /** When false, only the step tabs render (C1: one Step N of M on the page). */
+  showCount?: boolean;
 }) {
   const guided = steps;
   const idx = guided.findIndex((s) => s.id === stepId);
@@ -37,13 +40,15 @@ export function GuidedProgress({
           );
         })}
       </div>
-      <p className="book-step-count">
-        {mode === "practice"
-          ? "Practice. The controls stay open."
-          : mode === "challenge"
-            ? "Challenge. The prompt does not name the fix."
-            : `Step ${activeIdx + 1} of ${total}: ${guided[activeIdx]?.title ?? ""}`}
-      </p>
+      {showCount ? (
+        <p className="book-step-count">
+          {mode === "practice"
+            ? "Practice. The controls stay open."
+            : mode === "challenge"
+              ? "Challenge. The prompt does not name the fix."
+              : `Step ${activeIdx + 1} of ${total}: ${guided[activeIdx]?.title ?? ""}`}
+        </p>
+      ) : null}
     </div>
   );
 }

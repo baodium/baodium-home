@@ -4,7 +4,7 @@
 - [verify: Interview Coach — confirm follow-up questions and notes behavior on interview.baodium.com]
 - [verify: UpTo — how many networks beyond Instagram, LinkedIn, and X? replace "other networks" with that number]
 - [verify: Local lab — what does a checkpoint check? Add one sentence to the Labs projects blurb after owner answers]
-- [verify: E2 near-duplicate lessons — slo vs api and alert vs analytics: keep distinct for Phase 7, or merge? Owner decision]
+- [verify: E2 near-duplicate lessons — Phase 7 default: retitled (no Phase 2 merge decision); slo/api and alert/analytics kept distinct]
 - [verify: incident minutes — minutes in content/data/registry-data.ts are estimates; confirm per incident]
 
 ## §5 required rewrites

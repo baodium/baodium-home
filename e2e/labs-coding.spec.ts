@@ -22,15 +22,35 @@ test("labs domain redirects to apex while the main homepage stays separate", asy
   expect(await home.text()).toContain("Read Chapter 1 free");
 });
 
-test("coding roadmap filters and links to real exercises", async ({ page }) => {
-  await page.goto("/sre-labs/coding");
-  await expect(page.locator(".coding-roadmap-group li")).toHaveCount(36);
+test("coding roadmap lists distinct functions with mode and language switches", async ({
+  page,
+}) => {
+  await page.goto("/labs/exercises");
+  await expect(page.locator(".coding-roadmap-group li")).toHaveCount(20);
   await page.getByLabel("Find an exercise").fill("token");
   await expect(page.locator(".coding-roadmap-group li")).toHaveCount(1);
   await page.getByRole("link", { name: /A token bucket/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "A token bucket",
   );
+  await expect(
+    page.getByRole("group", { name: "Exercise mode" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Write", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("group", { name: "Practice language" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Go", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "TypeScript", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Python", exact: true }),
+  ).toBeVisible();
 });
 
 test("real Python executes examples and full checks, saves drafts and reports edits", async ({
@@ -80,7 +100,7 @@ test("real Python executes examples and full checks, saves drafts and reports ed
   await expect(
     page.getByRole("textbox", { name: "Python solution editor" }),
   ).toHaveValue(problem.starter);
-  await page.goto("/sre-labs/coding");
+  await page.goto("/labs/exercises");
   await page.getByLabel("Progress", { exact: true }).selectOption("Passed");
   await expect(page.locator(".coding-roadmap-group li")).toHaveCount(1);
 });

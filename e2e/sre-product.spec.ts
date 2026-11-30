@@ -29,14 +29,17 @@ test("homepage shows the author, book and labs CTAs without banned hero chrome",
 test("guided lessons list all eight lessons and link each to a product incident", async ({
   page,
 }) => {
-  await page.goto("/sre-labs");
+  await page.goto("/labs/lessons");
   await expect(page.locator(".guided-list > li")).toHaveCount(8);
   await expect(page.locator(".guided-progress")).toContainText(
     "No lessons passed on this device yet.",
   );
   await expect(page.locator(".guided-related")).toHaveCount(8);
+  await expect(
+    page.locator(".guided-related a").filter({ hasText: /Uses the same/ }),
+  ).toHaveCount(8);
   await page
-    .locator(".guided-related a[href='/sre-labs/northlight/cache-key']")
+    .locator(".guided-related a[href='/labs/incidents/northlight/cache-key']")
     .click();
   await expect(page).toHaveURL(/\/labs\/incidents\/northlight\/cache-key$/);
   await page.goto("/sre-labs/instrument");

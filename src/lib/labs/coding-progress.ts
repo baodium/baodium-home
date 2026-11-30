@@ -1,10 +1,16 @@
 import { readStored, writeStored } from "@/lib/storage";
+import { markOpened, markPassed } from "@/lib/progress";
 import { isRecord } from "@/lib/strict";
 import type { PracticeLanguage } from "./languages";
 const KEY = "baodium-coding-progress-v1";
 const EVENT = "baodium-coding-progress";
 const LANGUAGE_KEY = "baodium-coding-language";
 const LANGUAGE_EVENT = "baodium-coding-language";
+
+/** Shared progress id for a distinct function (brief §4.4). */
+export function exerciseProgressId(entrypoint: string): string {
+  return `exercise:${entrypoint}`;
+}
 export type CodingProgress = Record<
   string,
   {
@@ -90,12 +96,14 @@ export function recordCodingRun(
   total: number,
   fullSuite: boolean,
   language: PracticeLanguage = "python",
+  entrypoint?: string,
 ) {
   const previous = loadCodingProgress();
   const key = progressKey(id, language);
   const prior = previous[key];
+  const suitePassed = fullSuite && passed === total && total > 0;
   const row =
-    fullSuite && passed === total && total > 0
+    suitePassed
       ? { status: "passed" as const, passed, total, updatedAt: Date.now() }
       : prior?.status === "passed"
         ? prior
@@ -107,6 +115,10 @@ export function recordCodingRun(
           };
   writeStored(KEY, JSON.stringify({ ...previous, [key]: row }));
   window.dispatchEvent(new Event(EVENT));
+  if (entrypoint) {
+    if (suitePassed) markPassed(exerciseProgressId(entrypoint));
+    else markOpened(exerciseProgressId(entrypoint));
+  }
 }
 export const draftKey = (id: string, language: PracticeLanguage = "python") =>
   language === "python"

@@ -140,7 +140,7 @@ export function selectPedagogyLesson(
       eyebrow: "What’s happening",
       title: "The tail is the wait for a connection",
       seeing: `End-to-end p99 is about ${p99ms.toFixed(0)} ms. Acquire p99 is about ${acqP99ms.toFixed(0)} ms. The query is not what moved.`,
-      why: "In this incident the query stays near baseline. Acquire wait is the line that stretches.",
+      why: "When all 40 connections are in use, acquire wait rises while query time stays flat.",
       next: "Open Ops metrics. Check acquire.wait.p99 and pool.pending before blaming the SQL text.",
       prod: "Page on latency burn + pool.pending, not only CPU. ConnectionTimeout approaching = imminent errors.",
       tone: "warn",

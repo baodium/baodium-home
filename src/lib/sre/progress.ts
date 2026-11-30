@@ -1,6 +1,12 @@
 import { readStored, writeStored } from "@/lib/storage";
+import { markOpened, markPassed } from "@/lib/progress";
 import { SRE_LESSONS, type SreLabKey, type SreMode } from "@/lib/sre/catalog";
 import { isRecord } from "@/lib/strict";
+
+/** Shared progress id for a lesson (brief §4.4). */
+export function lessonProgressId(id: SreLabKey): string {
+  return `lesson:${id}`;
+}
 
 const KEY = "baodium-sre-progress-v1";
 const EVENT = "baodium-sre-progress";
@@ -68,11 +74,13 @@ export function recordSreProgress(
 ) {
   const previous = loadSreProgress();
   const modes = previous[id]?.completedModes ?? [];
+  const completedModes =
+    mode && !modes.includes(mode) ? [...modes, mode] : modes;
   const next: SreProgress = {
     ...previous,
     [id]: {
       opened: true,
-      completedModes: mode && !modes.includes(mode) ? [...modes, mode] : modes,
+      completedModes,
       updatedAt: Date.now(),
       evidence: evidence ?? previous[id]?.evidence,
     },
@@ -81,4 +89,7 @@ export function recordSreProgress(
   cache = next;
   writeStored(KEY, cachedRaw);
   window.dispatchEvent(new Event(EVENT));
+  // Bridge onto the shared progress model (Not started / In progress / Passed).
+  if (completedModes.length > 0) markPassed(lessonProgressId(id));
+  else markOpened(lessonProgressId(id));
 }

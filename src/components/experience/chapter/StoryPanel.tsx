@@ -34,8 +34,8 @@ export function StoryPanel({
   onBack,
   onNext,
   onJump,
-  index,
-  total,
+  index = 0,
+  total = 0,
   backDisabled,
   nextLabel,
 }: {
@@ -50,8 +50,9 @@ export function StoryPanel({
   onBack: () => void;
   onNext: () => void;
   onJump: (index: number) => void;
-  index: number;
-  total: number;
+  /** Used only for the step-tab dots; the page header owns "Step N of M" (C1). */
+  index?: number;
+  total?: number;
   backDisabled: boolean;
   nextLabel: string;
 }) {
@@ -77,7 +78,6 @@ export function StoryPanel({
       >
       {beat ? (
         <>
-          <p className="lesson-step-count">{index + 1} of {total}</p>
           <p className="book-story-label">{beat.label}</p>
           <h2 className="lab-title">{beat.title}</h2>
           <div className="book-story-body">

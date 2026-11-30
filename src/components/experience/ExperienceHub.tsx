@@ -19,11 +19,9 @@ import { usePrefersReducedMotion } from "@/lib/motion-prefs";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 function progressLabel(chapter: ChapterRecord, mark: DirectoryMark | undefined, reading: boolean) {
-  if (mark?.finished && chapter.labKind === "full") return "Finished";
-  if (mark?.finished) return "Lab finished";
-  if (mark?.opened) return "Opened";
-  if (reading) return "Reading";
-  return null;
+  if (mark?.finished) return "Passed";
+  if (mark?.opened || reading) return "In progress";
+  return "Not started";
 }
 
 export function ExperienceHub() {

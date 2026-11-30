@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
+import { exerciseCount } from "../../../../content/counts";
 import { site } from "@/data/site";
 import { LabsShell } from "@/components/labs/LabsShell";
 import { CodingRoadmap } from "@/components/labs/CodingRoadmap";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { codingSummaries, CODING_CATEGORIES } from "@/lib/labs/coding";
+import { codingFunctions, CODING_CATEGORIES } from "@/lib/labs/coding";
 
 export const metadata: Metadata = {
   title: "Exercises",
-  description:
-    "SRE tooling functions in Go, TypeScript, or Python. The same checks run in the browser, and a stage moves only when the full suite passes.",
+  description: `${exerciseCount} SRE tooling functions in Go, TypeScript, or Python. Each function has Write, Complete, and Debug modes where available. The same checks run in the browser.`,
   alternates: { canonical: `${site.url}/labs/exercises` },
 };
 
 export default function CodingPage() {
+  const functions = codingFunctions();
   return (
     <LabsShell>
       <header className="coding-roadmap-hero">
@@ -23,13 +24,10 @@ export default function CodingPage() {
             { label: "Exercises" },
           ]}
           title="Exercises"
-          description="Write reliability functions in Go, TypeScript, or Python. Each exercise is one function from the tooling around a production service. The same tests run in your browser in each language, and an exercise counts once its full suite passes."
+          description={`Write reliability functions in Go, TypeScript, or Python. The list shows ${exerciseCount} distinct functions. Each function page has Write / Complete / Debug and a language switch. Progress counts once per function.`}
         />
       </header>
-      <CodingRoadmap
-        problems={codingSummaries()}
-        categories={CODING_CATEGORIES}
-      />
+      <CodingRoadmap functions={functions} categories={CODING_CATEGORIES} />
     </LabsShell>
   );
 }

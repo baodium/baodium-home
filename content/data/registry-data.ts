@@ -154,11 +154,11 @@ export const registryData = {
         "Play start is slow, and the dashboard doesn't show the manifest fetch. Use the trace to find it and the log line to confirm it.",
       modes: ["Guided", "Practice", "Challenge"],
       relatedIncidentText:
-        "Related incident: Northlight films that stall — same technique of reading a trace for the slow outbound call.",
+        "Uses the same trace reading as: Films stall on ordinary connections (Northlight)",
       topic: "Observability",
       difficulty: "Beginner",
       minutes: 10,
-      href: "/sre-labs/instrument",
+      href: "/labs/lessons/instrument",
     },
     {
       id: "slo",
@@ -167,11 +167,11 @@ export const registryData = {
         "Define a good message send, set 99.5 percent, and watch the misses spend the budget.",
       modes: ["Guided", "Practice", "Challenge"],
       relatedIncidentText:
-        "Related incident: Larder checkout latency — count slow successes against the same kind of latency line.",
+        "Uses the same SLO math as: Checkout became slow (Larder)",
       topic: "Service levels",
       difficulty: "Beginner",
       minutes: 12,
-      href: "/sre-labs/slo",
+      href: "/labs/lessons/slo",
     },
     {
       id: "api",
@@ -180,11 +180,11 @@ export const registryData = {
         "An integrator call is good only when the gateway succeeds in time. Set 99.5 percent and watch slow 200s spend the budget.",
       modes: ["Guided", "Practice", "Challenge"],
       relatedIncidentText:
-        "Related incident: Larder checkout fails — treat a late success as a miss when the contract includes latency.",
+        "Uses the same latency-as-miss rule as: Checkout fails for some carts (Larder)",
       topic: "Service levels",
       difficulty: "Beginner",
       minutes: 12,
-      href: "/sre-labs/api",
+      href: "/labs/lessons/api",
     },
     {
       id: "alert",
@@ -193,11 +193,11 @@ export const registryData = {
         "Compare a busy host, a short spike, a sustained search failure, and missing telemetry.",
       modes: ["Guided", "Practice", "Challenge"],
       relatedIncidentText:
-        "Related incident: Porch sign-in canary — page on customer impact and burn rate rather than host busy alone.",
+        "Uses the same burn-rate paging as: Some neighbors are sent back to sign-in (Porch)",
       topic: "Alerting",
       difficulty: "Intermediate",
       minutes: 15,
-      href: "/sre-labs/alert",
+      href: "/labs/lessons/alert",
     },
     {
       id: "analytics",
@@ -206,11 +206,11 @@ export const registryData = {
         "Compare a busy host, a short spike, sustained ingest failures, and missing pipeline telemetry.",
       modes: ["Guided", "Practice", "Challenge"],
       relatedIncidentText:
-        "Related incident: Northlight resume lag — page on customer-facing burn rather than a busy warehouse host alone.",
+        "Uses the same customer-facing burn paging as: Films resume from an old position on another device (Northlight)",
       topic: "Alerting",
       difficulty: "Intermediate",
       minutes: 15,
-      href: "/sre-labs/analytics",
+      href: "/labs/lessons/analytics",
     },
     {
       id: "cascade",
@@ -219,11 +219,11 @@ export const registryData = {
         "A card provider holds each charge longer. Retries ask for another slot, and new charges wait. Recover the path.",
       modes: ["Guided", "Practice", "Challenge"],
       relatedIncidentText:
-        "Related incident: Larder double charge — contain retry amplification with traces and measured outcomes.",
+        "Uses the same retry containment as: Some customers were charged twice (Larder)",
       topic: "Resilience",
       difficulty: "Intermediate",
       minutes: 20,
-      href: "/sre-labs/cascade",
+      href: "/labs/lessons/cascade",
     },
     {
       id: "capacity",
@@ -232,11 +232,11 @@ export const registryData = {
         "Cache misses hit origin faster than edge workers finish them. Compare a fixed crew with a utilization rule on the same surge.",
       modes: ["Guided", "Practice", "Challenge"],
       relatedIncidentText:
-        "Related incident: Northlight cache-key miss storm — recover request success without cutting offered load.",
+        "Uses the same miss-surge recovery as: Films take seconds to start and some fail (Northlight)",
       topic: "Capacity",
       difficulty: "Intermediate",
       minutes: 15,
-      href: "/sre-labs/capacity",
+      href: "/labs/lessons/capacity",
     },
     {
       id: "deployment",
@@ -245,11 +245,11 @@ export const registryData = {
         "Send a fraction of sign-ins to a bad release, watch the failures, and take that share back.",
       modes: ["Guided", "Practice", "Challenge"],
       relatedIncidentText:
-        "Related incident: Porch sign-in — read how customer failures scale with the share on the bad release.",
+        "Uses the same canary rollback reading as: Some neighbors are sent back to sign-in (Porch)",
       topic: "Deployments",
       difficulty: "Intermediate",
       minutes: 12,
-      href: "/sre-labs/deployment",
+      href: "/labs/lessons/deployment",
     },
   ],
 
@@ -445,7 +445,7 @@ export const registryData = {
         "A recommendations feature flag fills the 40-connection database pool, and the product page starts timing out.",
       edition: "free",
       lab: {
-        href: "/system-design/experience/chapter-1",
+        href: "/labs/book/chapter-1",
         subtitle: "Recommendations, a feature flag, and a 40-slot pool",
       },
     },
@@ -457,7 +457,7 @@ export const registryData = {
         "Checkout holds a database connection while it builds its payload, and the pool reaches its limit under ordinary load.",
       edition: "free",
       lab: {
-        href: "/system-design/experience/chapter-2",
+        href: "/labs/book/chapter-2",
         subtitle: "Build the payload before the connection is acquired",
       },
     },
@@ -469,7 +469,7 @@ export const registryData = {
         "The payment provider answers after the client has given up, and the retry charges the card a second time.",
       edition: "free",
       lab: {
-        href: "/system-design/experience/chapter-3",
+        href: "/labs/book/chapter-3",
         subtitle: "One charge when the provider answers after the client has given up",
       },
     },
@@ -481,7 +481,7 @@ export const registryData = {
         "A slow fraud check holds every checkout request until the whole service stops answering.",
       edition: "free",
       lab: {
-        href: "/system-design/experience/chapter-4",
+        href: "/labs/book/chapter-4",
         subtitle: "A child deadline and a permit on the fraud call",
       },
     },
@@ -493,7 +493,7 @@ export const registryData = {
         "When product metadata falls out of the cache, every page view reads the catalog at the same moment.",
       edition: "free",
       lab: {
-        href: "/system-design/experience/chapter-5",
+        href: "/labs/book/chapter-5",
         subtitle: "One catalog read when product metadata misses",
       },
     },
@@ -513,7 +513,7 @@ export const registryData = {
         "A customer saves a new address, and the next page, read from a replica, still shows the old one.",
       edition: "free",
       lab: {
-        href: "/system-design/experience/chapter-7",
+        href: "/labs/book/chapter-7",
         subtitle: "choose_read_target for the address just saved",
       },
     },
@@ -557,7 +557,7 @@ export const registryData = {
         "A consumer stops between taking a message and finishing it, and the order is lost or handled twice.",
       edition: "full",
       lab: {
-        href: "/system-design/experience/chapter-12",
+        href: "/labs/book/chapter-12",
         subtitle: "Claim the message, then commit the offset",
       },
     },
@@ -577,7 +577,7 @@ export const registryData = {
         "One European catalog instance goes down, and the connection pools on the others reach their limits.",
       edition: "full",
       lab: {
-        href: "/system-design/experience/chapter-14",
+        href: "/labs/book/chapter-14",
         subtitle: "European Catalog pools when one instance is down",
       },
     },
