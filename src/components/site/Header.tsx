@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Container } from "@/components/ui/Container";
 
 const links = [
-  { id: "book", label: "Book", href: "/system-design" },
+  { id: "book", label: "Book", href: "/book" },
   { id: "labs", label: "Labs", href: "/labs" },
   { id: "projects", label: "Projects", href: "/projects" },
   { id: "news", label: "News", href: "/news" },
@@ -27,7 +28,14 @@ function activeId(pathname: string): string | null {
   ) {
     return "labs";
   }
-  if (pathname === "/system-design" || pathname.startsWith("/system-design/")) return "book";
+  if (
+    pathname === "/system-design" ||
+    pathname.startsWith("/system-design/") ||
+    pathname === "/book" ||
+    pathname.startsWith("/book/")
+  ) {
+    return "book";
+  }
   return null;
 }
 
@@ -93,7 +101,7 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-[var(--header-height)] border-b border-border bg-surface text-text">
-      <div className="mx-auto flex h-full w-full max-w-[var(--content-max)] items-center justify-between gap-4 px-[var(--gutter-mobile)] md:px-[var(--gutter)]">
+      <Container className="flex h-full items-center justify-between gap-4">
         <Wordmark />
 
         <nav aria-label="Primary" className="hidden md:block">
@@ -105,7 +113,7 @@ export function Header() {
                   <Link
                     href={link.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`relative inline-flex h-10 items-center px-3 text-[length:var(--text-sm)] leading-[var(--leading-sm)] focus-visible:shadow-[var(--focus)] ${
+                    className={`relative inline-flex h-11 min-w-11 items-center px-3 text-[length:var(--text-sm)] leading-[var(--leading-sm)] focus-visible:shadow-[var(--focus)] ${
                       isActive
                         ? "font-medium text-text after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-accent"
                         : "text-text-2 hover:text-text"
@@ -122,7 +130,7 @@ export function Header() {
         <button
           type="button"
           ref={toggleRef}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] text-text md:hidden focus-visible:shadow-[var(--focus)] hover:bg-surface-2"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] text-text md:hidden focus-visible:shadow-[var(--focus)] hover:bg-surface-2"
           aria-expanded={open}
           aria-controls={menuId}
           aria-label={open ? "Close menu" : "Menu"}
@@ -134,7 +142,7 @@ export function Header() {
             <Menu size={20} strokeWidth={1.75} aria-hidden="true" />
           )}
         </button>
-      </div>
+      </Container>
 
       {open ? (
         <nav
@@ -143,27 +151,30 @@ export function Header() {
           aria-label="Mobile"
           className="border-b border-border bg-surface md:hidden"
         >
-          <ul className="mx-auto max-w-[var(--content-max)] px-[var(--gutter-mobile)] py-2">
-            {links.map((link) => {
-              const isActive = active === link.id;
-              return (
-                <li key={link.id}>
-                  <Link
-                    href={link.href}
-                    aria-current={isActive ? "page" : undefined}
-                    onClick={() => {
-                      setOpen(false);
-                    }}
-                    className={`flex min-h-12 items-center border-b border-border px-1 text-[length:var(--text-base)] leading-[var(--leading-base)] last:border-b-0 focus-visible:shadow-[var(--focus)] ${
-                      isActive ? "font-medium text-text" : "text-text-2"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <Container className="py-2">
+            <ul>
+              {links.map((link) => {
+                const isActive = active === link.id;
+                return (
+                  <li key={link.id}>
+                    <Link
+                      href={link.href}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={() => {
+                        setOpen(false);
+                        toggleRef.current?.focus();
+                      }}
+                      className={`flex min-h-11 items-center border-b border-border px-1 text-[length:var(--text-base)] leading-[var(--leading-base)] last:border-b-0 focus-visible:shadow-[var(--focus)] ${
+                        isActive ? "font-medium text-text" : "text-text-2"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </Container>
         </nav>
       ) : null}
     </header>
