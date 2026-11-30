@@ -7,8 +7,6 @@ type LinkProps = Omit<ComponentProps<typeof NextLink>, "children"> & {
   children: ReactNode;
   /** Force external treatment. When omitted, inferred from the URL host. */
   external?: boolean;
-  /** @deprecated External icons are automatic for off-site URLs (F4). */
-  trailingIcon?: boolean;
   className?: string;
 };
 
@@ -38,7 +36,6 @@ export function isExternalHref(href: string, siteHost = new URL(site.url).host):
 export function Link({
   children,
   external,
-  trailingIcon: _trailingIcon,
   className = "",
   ...props
 }: LinkProps) {

@@ -146,7 +146,7 @@ export function ConnectionPoolGrid({
         </svg>
 
         <div className="min-w-0 flex-1">
-          <p className="exp-kicker !">Waiters</p>
+          <p className="exp-kicker">Waiters</p>
           {waiters.length === 0 ? (
             <p className="mt-2 text-sm text-[color:var(--exp-muted)]">Queue empty.</p>
           ) : (

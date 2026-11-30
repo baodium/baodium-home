@@ -66,7 +66,7 @@ export function ProjectsSection() {
                   {project.description}
                 </p>
                 <p className="mt-[var(--space-4)]">
-                  <Link href={project.url} external trailingIcon>
+                  <Link href={project.url} external>
                     {project.name}
                   </Link>
                 </p>

@@ -21,7 +21,7 @@ export function AboutPageView() {
             <span className="font-medium text-text">{authorFacts.role}</span>
           </li>
           <li>
-            <Link href={authorFacts.dissertationUrl} external trailingIcon>
+            <Link href={authorFacts.dissertationUrl} external>
               {authorFacts.phd}
             </Link>
           </li>
@@ -31,7 +31,7 @@ export function AboutPageView() {
             {oau ? (
               <>
                 .{" "}
-                <Link href={oau.href} external trailingIcon>
+                <Link href={oau.href} external>
                   {oau.source}
                 </Link>
               </>
@@ -54,7 +54,7 @@ export function AboutPageView() {
               {cosmosPress.blurb}
             </p>
             <p className="mt-[var(--space-4)] text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-text-3">
-              <Link href={cosmosPress.href} external trailingIcon>
+              <Link href={cosmosPress.href} external>
                 {cosmosPress.source}
               </Link>
               {", "}
