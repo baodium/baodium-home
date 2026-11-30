@@ -1,0 +1,15 @@
+Lumen 1.9.1 download channel
+===============================
+
+Install:
+  curl -fsSL https://raw.githubusercontent.com/baodium/baodium-home/main/public/lumen/install.sh | bash
+
+Update (keeps AI key):
+  cd ~/lumen-portable && ./lumen update
+
+Direct downloads:
+  https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.1/Install-Lumen.command
+  https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.1/lumen-portable.tar.gz
+  https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.1/Lumen.dmg
+  https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.1/Lumen-mac.zip
+
