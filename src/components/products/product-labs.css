@@ -12,8 +12,10 @@
   --pl-good: #2e7d4f;
   --pl-blue: #4a63b5;
   --pl-mono: var(--font-lab-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --pl-nav-offset: 5.5rem;
   min-height: 100dvh;
-  padding-top: 5.5rem;
+  padding-top: var(--pl-nav-offset);
+  scroll-padding-top: var(--pl-nav-offset);
   background: var(--pl-paper);
   color: var(--pl-ink);
   font-family: var(--font-geist), system-ui, sans-serif;
