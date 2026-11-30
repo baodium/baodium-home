@@ -48,13 +48,14 @@ export function BookContents({ chapters }: { chapters: BookChapterMeta[] }) {
 
           <figure className="mt-10">
             <Image
-              src="/book/figures/ch01_1.png"
+              src="/images/book/chapter-1-service-path.svg"
               alt="Chapter 1 figure. Product Page calls Catalog and Recommendation through a shared connection pool."
-              width={1667}
-              height={682}
+              width={960}
+              height={420}
               sizes="(max-width: 768px) 100vw, 68ch"
-              className="block h-auto w-full rounded-[0.35rem] border border-[color-mix(in_srgb,var(--reader-fg)_10%,transparent)]"
+              className="block h-auto w-full rounded-[0.35rem] border border-[color-mix(in_srgb,var(--reader-fg)_10%,transparent)] bg-[var(--paper)]"
               priority
+              unoptimized
             />
             <figcaption className="mt-3 text-sm leading-relaxed text-[var(--reader-muted)]">
               Chapter 1: the product page, Catalog, Recommendation, and the pool on that path.
