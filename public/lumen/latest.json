@@ -2,8 +2,8 @@
   "name": "lumen",
   "version": "1.9.1",
   "tag": "lumen-v1.9.1",
-  "publishedAt": "2026-11-30T17:14:25.202Z",
-  "updateBase": "https://raw.githubusercontent.com/baodium/baodium-home/main/public/lumen",
+  "publishedAt": "2026-11-30T17:16:04.130Z",
+  "updateBase": "https://raw.githubusercontent.com/baodium/baodium-home/refs/heads/main/public/lumen",
   "releaseBase": "https://github.com/baodium/baodium-home/releases/download",
   "installerUrl": "https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.1/Install-Lumen.command",
   "installerSha256": "f84bac506b1e59d254b2d400746dea980e1597b8481b12fd97d3e41ceb6369a5",
@@ -12,7 +12,8 @@
   "zipUrl": "https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.1/Lumen-mac.zip",
   "dmgUrl": "https://github.com/baodium/baodium-home/releases/download/lumen-v1.9.1/Lumen.dmg",
   "notes": [
-    "Install: curl -fsSL https://raw.githubusercontent.com/baodium/baodium-home/main/public/lumen/install.sh | bash",
+    "Install: curl -fsSL https://raw.githubusercontent.com/baodium/baodium-home/refs/heads/main/public/lumen/install.sh | bash",
+    "Mirror:  curl -fsSL https://cdn.jsdelivr.net/gh/baodium/baodium-home@main/public/lumen/install.sh | bash",
     "Update:  cd ~/lumen-portable && ./lumen update"
   ]
 }

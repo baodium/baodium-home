@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Lumen one-line installer (curl | bash)
-#   curl -fsSL https://raw.githubusercontent.com/baodium/baodium-home/main/public/lumen/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/baodium/baodium-home/refs/heads/main/public/lumen/install.sh | bash
 set -euo pipefail
 
-BASE="${LUMEN_UPDATE_BASE:-https://raw.githubusercontent.com/baodium/baodium-home/main/public/lumen}"
+PRIMARY="${LUMEN_UPDATE_BASE:-https://raw.githubusercontent.com/baodium/baodium-home/refs/heads/main/public/lumen}"
+FALLBACK="${LUMEN_UPDATE_FALLBACK:-https://cdn.jsdelivr.net/gh/baodium/baodium-home@main/public/lumen}"
 RELEASE_BASE="${LUMEN_RELEASE_BASE:-https://github.com/baodium/baodium-home/releases/download}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -13,10 +14,16 @@ echo "  Lumen installer (curl)"
 echo "  ─────────────────────"
 
 MANIFEST="$TMP/latest.json"
-if ! curl -fsSL "$BASE/latest.json" -o "$MANIFEST"; then
-  echo "  ERROR: could not download $BASE/latest.json"
-  echo "  Check your network, or set LUMEN_UPDATE_BASE to a mirror."
-  exit 1
+BASE="$PRIMARY"
+if ! curl -fsSL "$PRIMARY/latest.json" -o "$MANIFEST"; then
+  echo "  Primary channel failed — trying jsDelivr mirror…"
+  BASE="$FALLBACK"
+  if ! curl -fsSL "$FALLBACK/latest.json" -o "$MANIFEST"; then
+    echo "  ERROR: could not download latest.json from:"
+    echo "    $PRIMARY"
+    echo "    $FALLBACK"
+    exit 1
+  fi
 fi
 
 VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$MANIFEST" 2>/dev/null \

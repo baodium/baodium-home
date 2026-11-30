@@ -2,7 +2,7 @@ Lumen 1.9.1 download channel
 ===============================
 
 Install:
-  curl -fsSL https://raw.githubusercontent.com/baodium/baodium-home/main/public/lumen/install.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/baodium/baodium-home/refs/heads/main/public/lumen/install.sh | bash
 
 Update (keeps AI key):
   cd ~/lumen-portable && ./lumen update
