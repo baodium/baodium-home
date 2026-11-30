@@ -2,17 +2,16 @@ import type { Metadata } from "next";
 import { AboutPageView } from "@/components/about/AboutPageView";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
-import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { aboutCopy } from "../../../content/copy/about";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: `${site.credit}. Site reliability engineer. Baodium is his home for products and technical publishing.`,
+  title: aboutCopy.kicker,
+  description: aboutCopy.metadataDescription,
   alternates: { canonical: `${site.url}/about` },
   openGraph: {
-    title: `About · ${site.credit}`,
-    description:
-      "Adewale Obadimu is a site reliability engineer. Baodium is his home for products and technical publishing.",
+    title: `${aboutCopy.kicker} · ${aboutCopy.h1}`,
+    description: aboutCopy.metadataDescription,
     url: `${site.url}/about`,
   },
 };
@@ -22,9 +21,6 @@ export default function AboutPage() {
     <>
       <Header />
       <main id="main" className="site-main relative">
-        <div className="px-[var(--gutter-mobile)] pt-4 md:px-[var(--gutter)]">
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About" }]} />
-        </div>
         <AboutPageView />
       </main>
       <Footer />

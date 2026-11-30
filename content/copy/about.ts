@@ -8,5 +8,6 @@ export const aboutCopy = {
   dissertationUrl: authorFacts.dissertationUrl,
   cosmosAward: authorFacts.cosmosAward,
   oauScholarship: authorFacts.oauScholarship,
+  contactHeading: "Contact",
   metadataDescription: `${authorFacts.name}, ${authorFacts.role}. ${authorFacts.phd}. Baodium is his home for products and technical publishing.`,
 } as const;

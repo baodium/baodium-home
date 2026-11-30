@@ -9,4 +9,30 @@ export const homeCopy = {
   primaryHref: "/book",
   secondaryCta: "Try an incident",
   secondaryHref: "/sre-labs/larder/checkout-errors",
+
+  /** Brief §4.1.2 link labels — not invented. */
+  bookReadOnline: "Read online",
+  bookAmazon: "Amazon",
+  chapterFree: "Free",
+  chapterFull: "Full edition",
+
+  /** Brief §4.1 section titles. */
+  labsHeading: "Labs",
+  projectsHeading: "Projects",
+  aboutHeading: "About",
+  openIncidentsSingular: "open incident",
+  openIncidentsPlural: "open incidents",
+
+  /** Brief §4.1.3. */
+  labsSeeAll: "See all incidents",
+  labsSeeAllHref: "/labs",
+  labsCaptureAlt:
+    "Larder checkout-errors workspace in the failing state: shop error, amount_mismatch in Logs, and a failing test",
+  labsCaptureSrc: "/home/larder-workspace-failing@2x.png",
+  labsCaptureWidth: 2720,
+  labsCaptureHeight: 1700,
+
+  /** Brief §4.1.5 — link to /about. */
+  aboutMoreHref: "/about",
+  aboutMoreLabel: "About",
 } as const;

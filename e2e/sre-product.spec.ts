@@ -2,24 +2,25 @@ import { expect, test } from "@playwright/test";
 
 test.use({ reducedMotion: "reduce" });
 
-test("homepage preserves the portrait introduction and direct reading links", async ({
+test("homepage shows the author, book and labs CTAs without banned hero chrome", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(
-    page.getByRole("region", { name: "Introduction" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    /Adewale Obadimu/i,
+  );
   await expect(
     page.getByRole("link", { name: "Read Chapter 1 free", exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Try an incident", exact: true }),
   ).toBeVisible();
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollHeight <= innerHeight + 1,
-    ),
-  ).toBe(true);
+  await expect(
+    page.getByRole("link", { name: "See all incidents", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/01 Engineer|02 Philanthropist|03 Author/i),
+  ).toHaveCount(0);
   await expect(
     page.getByText("Understand the systems.", { exact: false }),
   ).toHaveCount(0);
