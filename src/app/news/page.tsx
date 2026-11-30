@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
+import { Container } from "@/components/ui/Container";
 import { Link } from "@/components/ui/Link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { newsCopy } from "../../../content/copy/news";
@@ -36,9 +37,9 @@ export default function NewsPage() {
       <Header />
       <main
         id="main"
-        className="site-main min-h-[100dvh] bg-bg px-[var(--gutter-mobile)] pb-[var(--space-24)] text-text md:px-[var(--gutter)]"
+        className="site-main min-h-[100dvh] bg-bg pb-[var(--space-24)] text-text"
       >
-        <div className="mx-auto max-w-[var(--content-max)] pt-[var(--space-8)]">
+        <Container className="pt-[var(--space-8)]">
           <PageHeader
             breadcrumbs={[{ label: "Home", href: "/" }, { label: newsCopy.h1 }]}
             title={newsCopy.h1}
@@ -74,7 +75,7 @@ export default function NewsPage() {
               </section>
             ))}
           </div>
-        </div>
+        </Container>
       </main>
       <Footer />
     </>
