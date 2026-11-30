@@ -49,7 +49,7 @@ export const chapter2Sim: LabSim = {
     const stable = holdTime(prev, "stable", calm, dt, 6);
 
     const narration = predicted > POOL + 0.2
-      ? `Average demand is ${predicted.toFixed(1)} connections and the pool allows ${POOL}. Pending acquisitions are ${pending.toFixed(0)}, and acquire time is the wait, not the query.`
+      ? `Average demand is ${predicted.toFixed(1)} connections and the pool allows ${POOL}. Pending acquisitions are ${pending.toFixed(0)}, and acquire time is the wait rather than the query.`
       : pending > 2
         ? `The pool can finish ${finishPerSec.toFixed(0)} lookups a second. Pending acquisitions are draining from ${pending.toFixed(0)}.`
         : `Little's Law gives ${predicted.toFixed(1)} busy connections: ${lookups.toFixed(0)} lookups a second times ${occupancyMs.toFixed(0)} ms. The chapter's 400 by 70 ms estimate is 28 of 40.`;
@@ -333,7 +333,7 @@ export const chapter7Sim: LabSim = {
       challengeDetail: read.address === "new"
         ? `The saved address came from the ${read.where}.`
         : read.where === "unavailable"
-          ? "The read is unavailable. The old address was not returned."
+          ? "The read is unavailable and the old address was not returned."
           : "The read returned the old address.",
       memory: { stable: stable.value },
     });

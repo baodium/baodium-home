@@ -33,7 +33,7 @@ export function BookChapterNav({
             </span>
             Flip back
             <span className="ml-auto hidden font-mono normal-case tracking-normal text-[0.72rem] sm:inline">
-              ←
+               from 
             </span>
           </span>
           <span className="mt-2 flex items-baseline gap-2.5">
@@ -62,7 +62,7 @@ export function BookChapterNav({
           />
           <span className="flex items-center justify-end gap-2 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[var(--reader-muted)]">
             <span className="mr-auto hidden font-mono normal-case tracking-normal text-[0.72rem] sm:inline">
-              →
+               to 
             </span>
             Flip ahead
             <span aria-hidden="true" className="text-base leading-none">

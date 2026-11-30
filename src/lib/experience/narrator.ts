@@ -4,7 +4,7 @@ import type { EngineSnapshot } from "@/lib/experience/types";
 export type NarratorTone = "calm" | "warn" | "recover";
 
 export type NarratorFrame = {
-  /** Plain-English chain: Flag at 25% → … → waiters growing */
+  /** Plain-English chain: Flag at 25%  to  …  to  waiters growing */
   chain: string;
   /** Short segments for richer UI (optional rendering). */
   segments: string[];
@@ -83,10 +83,10 @@ export function narrateChapter1(snap: EngineSnapshot): NarratorFrame {
   let goodLooksLike: string;
   if (controls.featureDisabledForNew) {
     goodLooksLike =
-      "New recommendation calls have stopped. Connections already held finish or time out. The query stays near 70 ms.";
+      "New recommendation calls have stopped while connections already held finish or time out. The query stays near 70 ms.";
   } else if (read.waiting > 0) {
     goodLooksLike =
-      "Busy stays at 40. Pending is the queue for a connection. The flag stops new recommendation calls. A timeout only ends a wait that already started.";
+      "Busy stays at 40. Pending is the queue for a connection; the flag stops new recommendation calls. A timeout only ends a wait that already started.";
   } else if (read.utilization >= 0.85) {
     goodLooksLike =
       "The pool is nearly full. The next rise in exposure is what creates pending acquisitions.";
@@ -99,7 +99,7 @@ export function narrateChapter1(snap: EngineSnapshot): NarratorFrame {
   }
 
   return {
-    chain: segments.join(" → "),
+    chain: segments.join("  to  "),
     segments,
     tone,
     goodLooksLike,

@@ -31,7 +31,7 @@ export function LiveNarrator({ snap }: { snap: EngineSnapshot }) {
             {i > 0 ? (
               <span className="text-[color:var(--exp-faint)]" aria-hidden="true">
                 {" "}
-                →{" "}
+                 to {" "}
               </span>
             ) : null}
             {seg}

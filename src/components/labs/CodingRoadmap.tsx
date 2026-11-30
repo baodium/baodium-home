@@ -112,7 +112,7 @@ export function CodingRoadmap({
           {complete === functions.length
             ? "Review an exercise"
             : "Continue practice"}{" "}
-          →
+           to 
         </Link>
       </div>
       <div className="coding-languages" role="group" aria-label="Practice language">

@@ -329,7 +329,7 @@ function Waterfall({ trace, back }: { trace: Trace; back: () => void }) {
     <div className="pl-waterfall">
       <div className="pl-toolbar">
         <button type="button" className="pl-ghost" onClick={back}>
-          ← All traces
+           from  All traces
         </button>
         <p>
           <strong>{trace.name}</strong> at {clock(trace.t)}, {trace.duration >= 1000 ? `${(trace.duration / 1000).toFixed(2)} s` : `${Math.round(trace.duration)} ms`}

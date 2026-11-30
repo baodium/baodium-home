@@ -71,10 +71,10 @@ test("chapter-1 locked modes use aria-disabled and lock tooltips", async ({
   await expect(challenge).toHaveAttribute("aria-disabled", "true");
   await expect(practice).toHaveAttribute(
     "title",
-    "Finish Guided mode to unlock Practice.",
+    "Finish Guided mode before Practice opens.",
   );
   await expect(challenge).toHaveAttribute(
     "title",
-    "Finish Practice to unlock Challenge.",
+    "Finish Practice before Challenge opens.",
   );
 });

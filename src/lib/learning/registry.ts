@@ -232,7 +232,7 @@ export const CHAPTERS: ChapterRecord[] = [
     slug: "chapter-14",
     number: 14,
     title: "Designing From Production Experience",
-    shortTitle: "Production experience",
+    shortTitle: "Production practice",
     bookHref: "/system-design/chapter-14",
     labHref: "/labs/book/chapter-14",
     labKind: "short",

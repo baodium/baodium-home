@@ -5,8 +5,8 @@ import { ServiceFlowGraph } from "@/components/experience/ServiceFlowGraph";
 
 /**
  * Live service graph.
- * Baseline: Client → Product Page → Catalog.
- * Personalized: Product Page → Recommendation → shared 40-conn pool → DB.
+ * Baseline: Client  to  Product Page  to  Catalog.
+ * Personalized: Product Page  to  Recommendation  to  shared 40-conn pool  to  DB.
  */
 export function RequestPath({
   snap,

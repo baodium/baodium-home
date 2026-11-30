@@ -47,7 +47,7 @@ export default function CourseOverview() {
           <div>
             <strong>What runs</strong>
             <p>
-              Express checkout → FastAPI payment. Prometheus scrapes metrics.
+              Express checkout  to  FastAPI payment. Prometheus scrapes metrics.
               Grafana queries them. OpenTelemetry exports spans to Jaeger. Both
               services write structured JSON logs.
             </p>

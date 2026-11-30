@@ -389,7 +389,7 @@ export function BookChapterView({
                       className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--cinnabar)_45%,transparent)] bg-[color-mix(in_srgb,var(--cinnabar)_10%,transparent)] px-5 text-sm font-medium text-cinnabar transition-colors hover:bg-[color-mix(in_srgb,var(--cinnabar)_18%,transparent)]"
                     >
                       Open the lab
-                      <span aria-hidden="true">→</span>
+                      <span aria-hidden="true"> to </span>
                     </Link>
                   </aside>
                 ) : null}

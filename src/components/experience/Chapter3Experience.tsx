@@ -168,7 +168,7 @@ export function Chapter3Experience() {
                 disabled: !openModes && mode === "guided",
                 title: openModes
                   ? "In Practice, the controls stay open after you have seen the incident once."
-                  : "Finish Guided mode to unlock Practice.",
+                  : "Finish Guided mode before Practice opens.",
               },
               {
                 id: "challenge",
@@ -176,7 +176,7 @@ export function Chapter3Experience() {
                 disabled: !openModes && mode === "guided",
                 title: openModes
                   ? "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers."
-                  : "Finish Practice to unlock Challenge.",
+                  : "Finish Practice before Challenge opens.",
               },
             ]}
           />

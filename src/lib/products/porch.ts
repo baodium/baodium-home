@@ -85,7 +85,7 @@ export const POSTS: Post[] = [
   { id: "p_0377", author: "june", createdAt: ts("07:55:00"), body: "Ravenswood community garden is collecting bulbs for next spring. Drop-off box by the shed through December.", thanks: 8, replies: 0, topic: "Events" },
   { id: "p_0376", author: "theo", createdAt: ts("07:55:00"), body: "Lost: a navy mitten with a fox on it, toddler size, somewhere between Winchester and the Damen station.", thanks: 6, replies: 3, topic: "Lost and found" },
   { id: "p_0370", author: "hal", createdAt: ts("07:31:18"), body: "Alley pickup on our block moved to Thursdays for the holidays, per the ward office.", thanks: 5, replies: 1 },
-  { id: "p_0366", author: "ines", createdAt: ts("07:02:51"), body: "We’re hiring a morning baker, four days a week. Experience helps, early mornings are required.", thanks: 3, replies: 2 },
+  { id: "p_0366", author: "ines", createdAt: ts("07:02:51"), body: "We’re hiring a morning baker, four days a week. Prior bakery work helps; early mornings are required.", thanks: 3, replies: 2 },
   { id: "p_0361", author: "marcus", createdAt: ts("06:48:09"), body: "Heads up: the Montrose bridge path is icy under the overpass.", thanks: 14, replies: 0, topic: "Safety" },
 ];
 
@@ -239,7 +239,7 @@ export type PartitionStat = { partition: number; consumer: string; waiting: numb
 const SCRIPTED: { at: [number, number, number]; id: string; author: string; body: string; topic?: Post["topic"] }[] = [
   { at: [10, 33, 0], id: "p_0437", author: "ward47", body: "Leaf pickup ends December 5. Bags at the curb by 7 AM on your regular day.", topic: "Safety" },
   { at: [10, 39, 5], id: "p_0440", author: "priya", body: "Found: a set of keys on a red lanyard outside Sulzer library. They’re at the front desk.", topic: "Lost and found" },
-  { at: [10, 41, 20], id: "p_0443", author: "hal", body: "Strong gas smell at Leland and Hermitage. Peoples Gas is on the way. Please keep kids and dogs off the block until they clear it.", topic: "Safety" },
+  { at: [10, 41, 20], id: "p_0443", author: "hal", body: "Strong gas smell at Leland and Hermitage; Peoples Gas is on the way. Please keep kids and dogs off the block until they clear it.", topic: "Safety" },
   { at: [10, 42, 30], id: "p_0444", author: "june", body: "Is anyone else smelling gas near Hermitage? We’ve closed the windows.", topic: "Safety" },
   { at: [10, 44, 10], id: "p_0446", author: "marcus", body: "The line at the Lincoln Ave bakery is around the block. Worth it." },
 ];

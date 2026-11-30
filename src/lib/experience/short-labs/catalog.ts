@@ -31,7 +31,7 @@ export const SHORT_LABS: ShortLab[] = [
       },
       {
         term: "Occupancy",
-        explain: "How long one lookup keeps its connection. Query time always counts. Payload time counts only when the connection is already assigned.",
+        explain: "How long one lookup keeps its connection; query time always counts. Payload time counts only when the connection is already assigned.",
       },
       {
         term: "Pending acquisitions",
@@ -148,7 +148,7 @@ with pool.acquire() as conn:
     stages: [
       { id: "fit", letter: "A", title: "Finish inside the deadline", body: "With the starting times, the provider should finish inside the child deadline and leave nothing running afterward.", gate: "inside" },
       { id: "slow", letter: "B", title: "Slow the provider", body: "Raise provider work until checkout has returned while the provider is still running.", gate: "overrun" },
-      { id: "stop", letter: "C", title: "Stop the provider with the caller", body: "Pass cancellation with the deadline. Leftover provider work should fall to zero.", gate: "stopped" },
+      { id: "stop", letter: "C", title: "Stop the provider with the caller", body: "Pass cancellation with the deadline so leftover provider work falls to zero.", gate: "stopped" },
       { id: "defer", letter: "D", title: "Refuse the permit", body: "Turn the permit off. The provider should not be called, and leftover provider work should stay at zero.", gate: "deferred" },
     ],
     graphLabel: "Checkout calls Fraud Service, which then calls the external provider.",
@@ -234,7 +234,7 @@ def evaluate_risk(assessment, request, permit, deadline):
       { id: "permit", kind: "toggle", label: "Source permit available", explain: "On, try_acquire returns a permit and the loader may read Catalog. Off, the loader returns TemporarilyUnavailable(source_read_limit)." },
     ],
     stages: [
-      { id: "warm", letter: "A", title: "Read a fresh entry", body: "Leave the entry fresh. Catalog reads should stay at zero.", gate: "warm" },
+      { id: "warm", letter: "A", title: "Read a fresh entry", body: "Leave the entry fresh so catalog reads stay at zero.", gate: "warm" },
       { id: "miss", letter: "B", title: "Miss without a shared loader", body: "Mark the entry missed and leave each reader to load alone. Catalog reads should rise to the reader count.", gate: "stampede" },
       { id: "share", letter: "C", title: "Share one loader", body: "Share one loader for the key. Catalog should fall to a single read for the miss.", gate: "coalesced" },
       { id: "limit", letter: "D", title: "Refuse the source permit", body: "Take the source permit away. Catalog should stay at zero, and readers should receive source_read_limit.", gate: "limited" },
@@ -294,7 +294,7 @@ def get_metadata(key, request):
     durationMin: 8,
     h1: "The next read still returns the old address",
     situation: [
-      "A customer saves a shipping address. The primary commits the write. The replicas apply the log later, so a read that follows the write can still see the old row.",
+      "A customer saves a shipping address and the primary commits the write. The replicas apply the log later, so a read that follows the write can still see the old row.",
       "choose_read_target keeps a replica only when it is available, the lag sample is current, and the policy accepts it. If none qualify and primary fallback is allowed, the read goes to the primary. Otherwise the read raises ReadTemporarilyUnavailable. The router does not relax the freshness requirement when the replicas are behind.",
     ],
     objective: "After the address is saved, the next read returns that address, or fails as unavailable. The old address must not come back.",
@@ -309,7 +309,7 @@ def get_metadata(key, request):
     keepInMind:
       "A replica can be up and still be the wrong place to read a row you just wrote. Busy primary capacity is not a reason to serve that stale replica.",
     challengeSituation:
-      "A customer saved a new address. The replicas have not replayed that write. The next read is still aimed at a replica.",
+      "A customer saved a new address before the replicas replayed that write. The next read is still aimed at a replica.",
     challengeObjective: "The next read shows the address that was just saved.",
     challengeSuccess: "The saved address is what the read returns.",
     metrics: [
@@ -356,7 +356,7 @@ def get_metadata(key, request):
     },
     chart: {
       title: "This read",
-      caption: "Saved-address shown and primary share are both percents of this one read, not of the whole fleet.",
+      caption: "Saved-address shown and primary share are both percents of this one read rather than of the whole fleet.",
       yUnit: "%",
       series: [
         { key: "sawPct", label: "Saved address", swatch: signal },
@@ -434,7 +434,7 @@ def get_metadata(key, request):
       { id: "scale", letter: "C", title: "Match consumers to partitions", body: "Add consumers and shorten the handler until consume is ahead of produce and age is under 4 seconds. A consumer past the partition count sits idle.", gate: "scaled" },
       { id: "once", letter: "D", title: "Make the redelivery safe", body: "Claim the message_id, and commit the offset only after the task exists. Second tasks and lost tasks should both stay at zero.", gate: "safe" },
     ],
-    graphLabel: "The API writes the outbox. The relay appends order-events. notification-task-creator consumes it.",
+    graphLabel: "The API writes the outbox and the relay appends order-events. notification-task-creator consumes it.",
     graph: {
       nodes: [
         { id: "api", label: "API", x: 0, y: 80, sourceRight: true },
@@ -490,9 +490,9 @@ def get_metadata(key, request):
       "The planning case adds 25 percent more reads and uses 18 milliseconds, which is 32.4 connections. At 70 percent utilization that is about 47 across the region. The configuration opens four instances with 20 connections each, 80 in total, so one instance can be down without treating an idle connection on one instance as available to another.",
     ],
     objective:
-      "With one Catalog instance down, the remaining pools still cover the planning demand of 32.4 connections. Treat 17.3 as the regional average, not as the size of one pool.",
+      "With one Catalog instance down, the remaining pools still cover the planning demand of 32.4 connections. Treat 17.3 as the regional average rather than as the size of one pool.",
     terms: [
-      { term: "Regional average", explain: "1,440 × 0.012 is about 17.3 connections across the region, not the pool size of one instance." },
+      { term: "Regional average", explain: "1,440 × 0.012 is about 17.3 connections across the region rather than the pool size of one instance." },
       { term: "Planning case", explain: "1,440 × 1.25 × 0.018 = 32.4 connections. The 70 percent target of that figure is about 47, rounded up from 46." },
       { term: "Surviving pools", explain: "Four instances of 20 open 80. With one instance down, three instances open 60. A connection idle on one instance cannot serve a waiter on another." },
     ],
@@ -500,7 +500,7 @@ def get_metadata(key, request):
     gettingStarted:
       "Read the 17.3 regional average first. Then apply the planning case and compare it with four pools of 20. Take one instance down and check that the remaining pools still cover 32.4.",
     keepInMind:
-      "A pool that covers the planning demand still leaves payment retries keyed by the operation identifier. The region is metadata on that attempt, not the key the provider uses for idempotency.",
+      "A pool that covers the planning demand still leaves payment retries keyed by the operation identifier. The region is metadata on that attempt rather than the key the provider uses for idempotency.",
     challengeSituation:
       "European Catalog is in the planning case: 1,440 reads a second, 25 percent more traffic, and 18 ms occupancy. One of the four instances is down. Each instance is allowed 8 connections.",
     challengeObjective:
@@ -516,7 +516,7 @@ def get_metadata(key, request):
       { id: "readsPerSec", kind: "range", label: "Reads per second", explain: "The launch estimate is 1,440 European Catalog reads a second.", min: 400, max: 2000, step: 20, unit: "/s" },
       { id: "occupancyMs", kind: "range", label: "Occupancy", explain: "Mean time a connection is held. The measured class is 12 ms. The planning case uses 18 ms.", min: 5, max: 40, step: 1, unit: "ms" },
       { id: "extraPct", kind: "range", label: "Extra reads", explain: "Percent added for the planning case. The chapter uses 25 percent.", min: 0, max: 50, step: 5, unit: "%" },
-      { id: "instances", kind: "range", label: "Instances", explain: "How many Catalog instances open a pool. The configuration uses four.", min: 1, max: 6, step: 1, unit: "" },
+      { id: "instances", kind: "range", label: "Instances", explain: "How many Catalog instances open a pool; the configuration uses four.", min: 1, max: 6, step: 1, unit: "" },
       { id: "perInstance", kind: "range", label: "Connections per instance", explain: "The local pool size. The configuration uses 20.", min: 4, max: 40, step: 1, unit: "" },
       { id: "instanceDown", kind: "toggle", label: "One instance is down", explain: "On, the surviving pools are one instance fewer. A free connection on a living instance does not move to the missing one." },
     ],

@@ -34,12 +34,12 @@ export type LarderItem = {
 };
 
 export const LARDER_ITEMS: LarderItem[] = [
-  { sku: "olive-oil", name: "Arbequina olive oil", size: "500 ml", origin: "Jaén, Spain", priceCents: 1895, shelf: "Pantry", note: "November harvest, cold extracted. Green apple and almond." },
+  { sku: "olive-oil", name: "Arbequina olive oil", size: "500 ml", origin: "Jaén, Spain", priceCents: 1895, shelf: "Pantry", note: "November harvest, cold extracted, with green apple and almond." },
   { sku: "sea-salt", name: "Flaky sea salt", size: "250 g", origin: "Brittany, France", priceCents: 435, shelf: "Pantry", note: "Hand-raked pyramids for finishing." },
   { sku: "honey", name: "Wildflower honey", size: "340 g", origin: "Door County, Wisconsin", priceCents: 1250, shelf: "Pantry", note: "Raw and unfiltered from a late-summer pull." },
   { sku: "rigatoni", name: "Bronze-cut rigatoni", size: "500 g", origin: "Gragnano, Italy", priceCents: 575, shelf: "Pantry", note: "Slow-dried, rough enough to hold a sauce." },
   { sku: "chili-crisp", name: "Chili crisp", size: "200 g", origin: "Queens, New York", priceCents: 995, shelf: "Pantry", note: "Fried shallot, Sichuan pepper, and garlic." },
-  { sku: "coffee", name: "Huila coffee, whole bean", size: "340 g", origin: "Huila, Colombia", priceCents: 1680, shelf: "Coffee and tea", note: "Roasted on Mondays. Panela and red fruit." },
+  { sku: "coffee", name: "Huila coffee, whole bean", size: "340 g", origin: "Huila, Colombia", priceCents: 1680, shelf: "Coffee and tea", note: "Roasted on Mondays, with panela and red fruit." },
   { sku: "sardines", name: "Sardines in olive oil", size: "120 g tin", origin: "Matosinhos, Portugal", priceCents: 645, shelf: "Tinned", note: "Packed by hand the day they land." },
   { sku: "sencha", name: "First-flush sencha", size: "80 g tin", origin: "Shizuoka, Japan", priceCents: 1420, shelf: "Coffee and tea", note: "Steamed lightly. Brew at 70 °C." },
 ];
@@ -117,7 +117,7 @@ export const LARDER_INCIDENTS: IncidentDef[] = [
     ],
     review: {
       cause:
-        "Release 142 switched the storefront to the catalog API’s dollar prices and did the arithmetic in floating point. A total such as $29.25 is held as 29.249999…, and Math.floor turned it into 2924 cents. Payments computes the same order in integer cents, gets 2925, and declines the charge as a mismatch.",
+        "Release 142 switched the storefront to the catalog API’s dollar prices and did the arithmetic in floating point. A total such as $29.25 is held as about 29.249999 in floating point, and Math.floor turned it into 2924 cents. Payments computes the same order in integer cents, gets 2925, and declines the charge as a mismatch.",
       fix:
         "Price the order in integer cents from start to finish: multiply priceCents by quantity, round the discount once to the nearest cent, and add shipping in cents. Release 141 could not be restored because its price endpoint was switched off at 10:40.",
       practice:
@@ -141,7 +141,7 @@ export const LARDER_INCIDENTS: IncidentDef[] = [
       from: "Daniel Reyes",
       role: "Support lead, #support",
       at: "10:44",
-      body: "Chat is getting “is the site down?” from people with bigger baskets. The Pay button spins for a few seconds. Two customers gave up and left. Small orders seem fine.",
+      body: "Chat is getting “is the site down?” from people with bigger baskets. The Pay button spins for a few seconds. Two customers gave up and left while small orders seem fine.",
     },
     objective:
       "Find where checkout time goes on large orders and bring the p95 back under 800 ms. A rollback and a code fix are both open to you. The incident closes when the p95 holds under 800 ms and your own five-product order confirms in under a second.",
@@ -791,7 +791,7 @@ export class LarderRuntime extends LabRuntime {
           id: "declines",
           title: "Payment declines by reason",
           unit: "/min",
-          help: "Charges payments refused, per minute. card_declined is the customer’s bank saying no. amount_mismatch is payments refusing an amount it did not expect.",
+          help: "Charges payments refused per minute; card_declined is the customer’s bank saying no. amount_mismatch is payments refusing an amount it did not expect.",
           series: [
             { label: "amount_mismatch", points: rate("checkout.error.amount_mismatch"), tone: "bad" },
             { label: "card_declined", points: rate("checkout.error.card_declined"), tone: "muted" },
