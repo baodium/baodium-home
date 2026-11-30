@@ -23,6 +23,7 @@ export function ChapterPlate({
         fill
         sizes={sizes}
         priority={priority}
+        unoptimized={figure.src.endsWith(".svg")}
         className="object-contain p-2.5"
       />
     </div>

@@ -7,8 +7,8 @@ export type ChapterFigure = {
 
 const FIGURES: Record<string, ChapterFigure> = {
   "chapter-1": {
-    src: "/book/figures/ch01_2.png",
-    alt: "Chapter 1 figure. Product Page calls Catalog and Recommendation, and the pool sits on that path.",
+    src: "/images/book/chapter-1-service-path.svg",
+    alt: "Chapter 1 figure. Product Page calls Catalog and Recommendation through a shared connection pool.",
   },
   "chapter-2": {
     src: "/book/figures/ch02_boundaries.png",
