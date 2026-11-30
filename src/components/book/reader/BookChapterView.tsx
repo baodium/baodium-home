@@ -358,16 +358,6 @@ export function BookChapterView({
                   <h1 className="mt-4 font-serif text-[clamp(2.1rem,4vw,3rem)] leading-[1.05] tracking-[-0.03em]">
                     {chapter.title}
                   </h1>
-                  {labHref ? (
-                    <Link
-                      href={labHref}
-                      className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--cinnabar)_45%,transparent)] bg-[color-mix(in_srgb,var(--cinnabar)_10%,transparent)] px-4 text-sm font-medium text-cinnabar transition-colors hover:bg-[color-mix(in_srgb,var(--cinnabar)_18%,transparent)]"
-                      data-no-flip=""
-                    >
-                      {labAction}
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  ) : null}
                 </div>
                 <ChapterPlate
                   chapter={chapter.slug}
@@ -375,15 +365,42 @@ export function BookChapterView({
                   className="h-28 w-40 shrink-0 sm:h-32 sm:w-48"
                 />
               </header>
-              <ChapterContent html={chapter.html} chapterSlug={chapter.slug} />
-              <BookPassageNotes slug={chapter.slug} />
-              <BookFeedback
-                chapterTitle={chapter.title}
-                chapterSlug={chapter.slug}
-                suppressToast={flipHintOpen}
-              />
-              {showEdition ? <FullEditionPanel atEnd /> : null}
-              <BookChapterNav prev={prev} next={next} />
+              <div className="mx-auto w-full max-w-[68ch]">
+                <ChapterContent html={chapter.html} chapterSlug={chapter.slug} />
+                <BookPassageNotes slug={chapter.slug} />
+                {labHref ? (
+                  <aside
+                    className="mt-12 rounded-[var(--radius-lg)] border border-[color-mix(in_srgb,var(--reader-fg)_12%,transparent)] bg-[color-mix(in_srgb,var(--reader-fg)_3.5%,var(--reader-page))] px-5 py-5"
+                    data-no-flip=""
+                  >
+                    <p className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-cinnabar">
+                      Lab
+                    </p>
+                    <h2 className="mt-2 font-serif text-xl leading-snug tracking-[-0.02em]">
+                      Try this incident
+                    </h2>
+                    {labAction ? (
+                      <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--reader-muted)]">
+                        {labAction}
+                      </p>
+                    ) : null}
+                    <Link
+                      href={labHref}
+                      className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--cinnabar)_45%,transparent)] bg-[color-mix(in_srgb,var(--cinnabar)_10%,transparent)] px-5 text-sm font-medium text-cinnabar transition-colors hover:bg-[color-mix(in_srgb,var(--cinnabar)_18%,transparent)]"
+                    >
+                      Open the lab
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </aside>
+                ) : null}
+                <BookFeedback
+                  chapterTitle={chapter.title}
+                  chapterSlug={chapter.slug}
+                  suppressToast={flipHintOpen}
+                />
+                {showEdition ? <FullEditionPanel atEnd /> : null}
+                <BookChapterNav prev={prev} next={next} />
+              </div>
               </>
               )}
             </div>

@@ -491,54 +491,39 @@ html[data-reader-theme="dark"] .book-reader {
 
 html[data-reader-theme="paper"],
 html[data-reader-theme="paper"] .book-reader {
-  --reader-bg: #e4d9c6;
-  --reader-chrome: #dbd0bb;
-  --reader-page: #f6edd9;
+  --reader-bg: #e8e2d4;
+  --reader-chrome: #dfd8c8;
+  --reader-page: var(--paper);
   --reader-fg: #2b221d;
   --reader-muted: rgba(43, 34, 29, 0.74);
-  --reader-desk: #ddd2bc;
+  --reader-desk: #e4ddd0;
 }
 
 html[data-reader-scale="sm"],
 html[data-reader-scale="sm"] .book-reader {
-  --reader-font-size: 1.02rem;
+  --reader-font-size: 17px;
 }
 html[data-reader-scale="md"],
 html[data-reader-scale="md"] .book-reader {
-  --reader-font-size: 1.12rem;
+  --reader-font-size: 19px;
 }
 html[data-reader-scale="lg"],
 html[data-reader-scale="lg"] .book-reader {
-  --reader-font-size: 1.22rem;
+  --reader-font-size: 21px;
 }
 
+/* Reading column caps at 68ch (§4.5). Measure prefs only tighten within that. */
 html[data-reader-measure="narrow"],
 html[data-reader-measure="narrow"] .book-reader {
-  --reader-measure: 34rem;
+  --reader-measure: 58ch;
 }
 html[data-reader-measure="comfortable"],
 html[data-reader-measure="comfortable"] .book-reader {
-  --reader-measure: 40rem;
+  --reader-measure: 68ch;
 }
 html[data-reader-measure="wide"],
 html[data-reader-measure="wide"] .book-reader {
-  --reader-measure: 46rem;
-}
-
-/* Desktop lines stay wider than a phone, and a little shorter than 64rem. */
-@media (min-width: 1100px) {
-  html[data-reader-measure="narrow"],
-  html[data-reader-measure="narrow"] .book-reader {
-    --reader-measure: 46rem;
-  }
-  html[data-reader-measure="comfortable"],
-  html[data-reader-measure="comfortable"] .book-reader {
-    --reader-measure: 52rem;
-  }
-  html[data-reader-measure="wide"],
-  html[data-reader-measure="wide"] .book-reader {
-    --reader-measure: 58rem;
-  }
+  --reader-measure: 68ch;
 }
 
 .site-pill {
@@ -548,24 +533,25 @@ html[data-reader-measure="wide"] .book-reader {
 }
 
 .book-reader {
-  /* Fallbacks before client theme attribute hydrates — light/white page default */
+  /* Fallbacks before client theme attribute hydrates — paper / Newsreader (§4.5) */
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif: var(--font-lab-serif), Georgia, "Times New Roman", serif;
-  font-family: var(--font-lab-serif), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-lab-serif), "Newsreader", Georgia, "Times New Roman", serif;
+  font-family: var(--font-lab-serif), "Newsreader", Georgia, "Times New Roman", serif;
   font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
-  --reader-bg: #c9c8c3;
-  --reader-chrome: #c2c1bc;
-  --reader-page: #ffffff;
-  --reader-fg: #121110;
-  --reader-muted: rgba(18, 17, 16, 0.72);
-  --reader-font-size: 1.12rem;
-  --reader-measure: 40rem;
-  --reader-desk: #c8c7c1;
+  --reader-bg: #e8e2d4;
+  --reader-chrome: #dfd8c8;
+  --reader-page: var(--paper);
+  --reader-fg: #2b221d;
+  --reader-muted: rgba(43, 34, 29, 0.74);
+  --reader-font-size: 19px;
+  --reader-measure: 68ch;
+  --reader-desk: #e4ddd0;
   position: relative;
   isolation: isolate;
   overflow-x: clip;
-  font-size: var(--reader-font-size, 1.12rem);
+  font-size: var(--reader-font-size, 19px);
+  line-height: 1.6;
   background: var(--reader-desk);
   color: var(--reader-fg);
 }
@@ -598,12 +584,6 @@ html[data-reader-measure="wide"] .book-reader {
 @media (min-width: 1024px) {
   .book-reader-stage {
     border-left: 0;
-  }
-}
-
-@media (min-width: 1100px) {
-  .book-reader {
-    --reader-measure: 52rem;
   }
 }
 
@@ -742,8 +722,10 @@ html[data-reader-theme="dark"] .book-reader-atmosphere {
 }
 
 .book-prose {
-  font-family: var(--font-lab-serif), Georgia, "Times New Roman", serif;
-  line-height: 1.78;
+  max-width: 68ch;
+  font-family: var(--font-lab-serif), "Newsreader", Georgia, "Times New Roman", serif;
+  font-size: var(--reader-font-size, 19px);
+  line-height: 1.6;
   color: var(--reader-fg);
 }
 
@@ -869,7 +851,7 @@ html[data-reader-theme="dark"] .book-interactive-concept {
 .book-prose h2,
 .book-prose h3,
 .book-prose h4 {
-  font-family: var(--font-lab-serif), Georgia, "Times New Roman", serif;
+  font-family: var(--font-lab-serif), "Newsreader", Georgia, "Times New Roman", serif;
   font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
 }
 

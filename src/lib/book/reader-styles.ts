@@ -20,9 +20,9 @@ export type ReaderPrefs = {
   tocCollapsed?: boolean;
 };
 
-/** Light = white page (default). Paper stays optional cream. */
+/** Paper is the default reading surface (§4.5). Light/dark remain available in settings. */
 export const defaultReaderPrefs: ReaderPrefs = {
-  theme: "light",
+  theme: "paper",
   fontScale: "md",
   measure: "comfortable",
   tocCollapsed: false,
