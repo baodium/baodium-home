@@ -36,7 +36,7 @@ const MORE = [
   {
     href: "/system-design/experience",
     title: "Labs from the book",
-    body: `${CHAPTERS.filter((chapter) => chapter.labKind !== "book").length} labs on the incidents in the book’s chapters, among them the recommendation pool that runs dry and the payment charged twice after a timeout.`,
+    body: `${CHAPTERS.filter((chapter) => chapter.labKind !== "book").length} labs on the incidents in the book’s chapters, among them the recommendation pool that hits its 40-connection limit and the payment charged twice after a timeout.`,
     action: "Open the chapter labs",
   },
 ];

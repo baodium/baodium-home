@@ -154,8 +154,8 @@ export function OpsMetricsPanel({
           </div>
           <p className="mt-2 text-xs leading-relaxed text-[color:var(--exp-muted)]">
             {snap.slo.breached
-              ? "The tail is the wait for a connection. The query stays near its baseline. Check acquire.wait.p99 and pool.pending."
-              : "When the pool fills, watch acquire.wait.p99. That wait is the line that moved in the incident."}
+              ? "The tail is the wait for a connection. Query time stays near its baseline. Check acquire.wait.p99 and pool.pending."
+              : "When the pool fills, watch acquire.wait.p99. That wait rose in the incident."}
           </p>
         </motion.div>
       </AnimatePresence>

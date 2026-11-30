@@ -26,7 +26,7 @@ export const SLO_CRITERIA: CriterionDef[] = [
   {
     id: "acquire",
     label: "Acquire wait",
-    rule: `Finish with acquire wait under ${ACQUIRE_BAR_MS} ms. The query stays at ${QUERY_MS} ms.`,
+    rule: `Finish with acquire wait under ${ACQUIRE_BAR_MS} ms. Query time stays at ${QUERY_MS} ms.`,
   },
   {
     id: "pending",
@@ -36,7 +36,7 @@ export const SLO_CRITERIA: CriterionDef[] = [
   {
     id: "pool",
     label: "Pool size",
-    rule: `The pool stays at ${POOL} connections. A larger pool is not the response.`,
+    rule: `Keep the pool at ${POOL} connections. A larger pool is not the response.`,
   },
 ];
 
@@ -103,7 +103,7 @@ export const TAIL_CRITERIA: CriterionDef[] = [
   {
     id: "query",
     label: "Query",
-    rule: `The query stays at ${TAIL_QUERY_MS} ms for the ${TAIL_DURATION_S}s run.`,
+    rule: `Query time stays at ${TAIL_QUERY_MS} ms for the ${TAIL_DURATION_S}s run.`,
   },
   {
     id: "samples",

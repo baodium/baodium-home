@@ -140,7 +140,7 @@ export function selectPedagogyLesson(
       eyebrow: "What’s happening",
       title: "The tail is the wait for a connection",
       seeing: `End-to-end p99 is about ${p99ms.toFixed(0)} ms. Acquire p99 is about ${acqP99ms.toFixed(0)} ms. The query is not what moved.`,
-      why: "In this incident the query stays near baseline. Acquire wait is the line that stretches.",
+      why: "In this incident query time stays near baseline while acquire wait lengthens.",
       next: "Open Ops metrics. Check acquire.wait.p99 and pool.pending before blaming the SQL text.",
       prod: "Page on latency burn + pool.pending, not only CPU. ConnectionTimeout approaching = imminent errors.",
       tone: "warn",
@@ -163,7 +163,7 @@ export function selectPedagogyLesson(
     return {
       id: "tail-spread",
       eyebrow: "What’s happening",
-      title: "The query stays near baseline while acquire wait stretches",
+      title: "Query time stays near baseline while acquire wait lengthens",
       seeing: `p50 ≈ ${p50ms.toFixed(0)} ms while p99 ≈ ${p99ms.toFixed(0)} ms. a ${spread.toFixed(0)} ms spread from wait + long holds.`,
       why: "Queueing delay hits a fraction of requests hardest. The median can look fine while the tail already shows contention.",
       next: "Select a waiting request to see wait vs hold timing. Compare baseline vs recs path latency.",
@@ -194,7 +194,7 @@ export function selectPedagogyLesson(
         r.phase === "waiting"
           ? `${r.id} arrived when all ${snap.poolSize} connections were busy. It waits beside the grid.`
           : `${r.id} holds a Recommendation pool slot for the database lookup.`,
-      why: "Correct code still consumes a shared resource. The highlight in the code panel is the line that owns the hold.",
+      why: "Correct code still consumes a shared resource. The highlight in the code panel is the statement that holds the connection.",
       prod: "Instrument checkout→checkin as hold time. Query duration alone understates W.",
       tone: "insight",
     };
@@ -232,7 +232,7 @@ export function selectPedagogyLesson(
         eyebrow: "",
         title: "Same page, one extra lookup",
         seeing: "Toggle the storefront. Recommendations appear only on the proposed path.",
-        why: "The product change looks small in the UI. The cost lives in an extra synchronous DB hold on the request path.",
+        why: "The product change looks small in the UI. The change adds an extra synchronous DB hold on the request path.",
         next: "Toggle the preview, then continue.",
         tone: "calm",
       };
@@ -242,7 +242,7 @@ export function selectPedagogyLesson(
         eyebrow: "",
         title: "Deploy the flag before anyone calls Recommendation",
         seeing:
-          "Product Page can call Recommendation only when the flag exposes the user. The shared pool lives in Recommendation, not on Product Page.",
+          "Product Page can call Recommendation only when the flag exposes the user. The shared pool is on Recommendation, not on Product Page.",
         why: "With a feature flag, you stop new demand without rolling the code back.",
         next: "Deploy at 0% exposure.",
         tone: "calm",

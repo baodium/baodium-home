@@ -277,7 +277,7 @@ export async function continueWatching(req, db, accounts) {
 
 export const PROGRESS_DB_DOC = `# Progress database
 
-Playback progress lives in Postgres. The player saves the viewer's
+Playback progress is stored in Postgres. The player saves the viewer's
 position every 10 seconds while a film plays, and once more when the
 viewer leaves the player.
 

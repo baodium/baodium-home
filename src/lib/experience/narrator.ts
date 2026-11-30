@@ -83,7 +83,7 @@ export function narrateChapter1(snap: EngineSnapshot): NarratorFrame {
   let goodLooksLike: string;
   if (controls.featureDisabledForNew) {
     goodLooksLike =
-      "New recommendation calls have stopped. Connections already held finish or time out. The query stays near 70 ms.";
+      "New recommendation calls have stopped. Connections already held finish or time out. Query time stays near 70 ms.";
   } else if (read.waiting > 0) {
     goodLooksLike =
       "Busy stays at 40. Pending is the queue for a connection. The flag stops new recommendation calls. A timeout only ends a wait that already started.";
@@ -95,7 +95,7 @@ export function narrateChapter1(snap: EngineSnapshot): NarratorFrame {
       "The code is live and the cohort is empty. Raise exposure when you want product pages to call Recommendation.";
   } else {
     goodLooksLike =
-      "Arrivals times the hold should stay under 40. The query stays near its baseline. Acquire wait is the line that moves when the pool fills.";
+      "Arrivals times the hold should stay under 40. Query time stays near its baseline. Acquire wait rises when the pool fills.";
   }
 
   return {

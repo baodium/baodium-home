@@ -341,7 +341,7 @@ export function SloWatchGame({
   const technologies = useMemo(() => catalog?.technologies ?? ["Feature flags", "Connection pools", "Acquire wait"], []);
   const takeaway =
     catalog?.takeaway ??
-    "Turning the flag off for new traffic stops fresh recommendation calls. The query stays near 70 ms, and acquire wait is the line that tracked the queue for a connection.";
+    "Turning the flag off for new traffic stops fresh recommendation calls. Query time stays near 70 ms while acquire wait tracks the queue for a connection.";
 
   const criteria = useMemo(
     () =>

@@ -858,7 +858,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                         <p className="text-[color:var(--exp-fg)]">
                           Correct code still waits on a shared finite pool. Disabling the flag stops
                           new recommendation calls. Holds already taken finish or time out. The
-                          query stays near its baseline.
+                          query time stays near its baseline.
                         </p>
                       </div>
                       <ul className="mt-1 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">

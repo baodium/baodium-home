@@ -133,7 +133,7 @@ with pool.acquire() as conn:
     challengeSuccess: "The caller is inside its remaining time and leftover provider work is 0 ms.",
     metrics: [
       { id: "callerMs", label: "Caller time", unit: "ms", explain: "How long checkout waits before it returns.", digits: 0 },
-      { id: "orphanMs", label: "Provider still running", unit: "ms", explain: "Provider work that continues after checkout has returned.", digits: 0 },
+      { id: "orphanMs", label: "Provider still running", unit: "ms", explain: "Provider work continuing after checkout has returned.", digits: 0 },
       { id: "childMs", label: "Child deadline", unit: "ms", explain: "min(1000, time left minus the reserve).", digits: 0 },
       { id: "remainingMs", label: "Time left", unit: "ms", explain: "What checkout still has for this call.", digits: 0 },
       { id: "admitted", label: "Call admitted", unit: "", explain: "1 when the deadline can start and a permit was acquired. 0 when the assessment is deferred.", digits: 0 },
@@ -165,7 +165,7 @@ with pool.acquire() as conn:
     },
     chart: {
       title: "Caller time and provider work left running",
-      caption: "Caller time should stay inside the time checkout has left. The second line is provider work that continues after that.",
+      caption: "Caller time should stay inside the time checkout has left. The second line is provider work continuing after checkout returns.",
       yUnit: "ms",
       series: [
         { key: "callerMs", label: "Caller", swatch: signal },
@@ -500,7 +500,7 @@ def get_metadata(key, request):
     gettingStarted:
       "Read the 17.3 regional average first. Then apply the planning case and compare it with four pools of 20. Take one instance down and check that the remaining pools still cover 32.4.",
     keepInMind:
-      "A pool that covers the planning demand still leaves payment retries keyed by the operation identifier. The region is metadata on that attempt, not the key the provider uses for idempotency.",
+      "A pool sized for the planning demand still leaves payment retries keyed by the operation identifier. The region is metadata on that attempt, not the key the provider uses for idempotency.",
     challengeSituation:
       "European Catalog is in the planning case: 1,440 reads a second, 25 percent more traffic, and 18 ms occupancy. One of the four instances is down. Each instance is allowed 8 connections.",
     challengeObjective:

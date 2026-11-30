@@ -29,7 +29,7 @@ export function GuidedLessons({ related }: { related: Partial<Record<SreLabKey, 
         <p className="hub-intro">
           Each lesson takes ten to twenty minutes and works through one idea, such as an error budget, a paging rule, or a canary release, on a single request path in your
           browser. Guided mode walks you through it, Practice leaves the steps to you, and Challenge starts with the problem already under way. Each lesson also points to the
-          product incident where the same idea decides the outcome.
+          product incident that uses the same technique.
         </p>
       </section>
 

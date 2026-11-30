@@ -45,7 +45,7 @@ import {
 const catalog = getPlayGame("tail-latency");
 
 const idleSnap: TailSnap = emptyTailSnap(
-  "The query hold stays at 70 ms. Acquire p95 is the line that moves with the offered lookup rate.",
+  "The query hold stays at 70 ms. Acquire p95 rises and falls with the offered lookup rate.",
 );
 
 function toneFor(met: boolean | null): CriterionTone {
@@ -161,7 +161,7 @@ export function TailLatencyGame() {
     ["Acquire p95", "Query time", "Little's Law", "The 40-connection pool"], []);
   const takeaway =
     catalog?.takeaway ??
-    "The query stays near its baseline. Acquire p95 is the tail the pass bar measures.";
+    "Query time stays near its baseline. The pass bar measures acquire p95.";
 
   const live = phase === "running" || phase === "won" || phase === "lost";
 

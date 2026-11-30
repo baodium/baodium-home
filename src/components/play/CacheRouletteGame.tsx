@@ -237,7 +237,7 @@ export function CacheRouletteGame() {
             </p>
             <p>
               Readers that do not share a loader each call catalog_db.fetch_metadata.
-              The loader that does run still needs source_reads.try_acquire before it may read Catalog.
+              A running loader still needs source_reads.try_acquire before it may read Catalog.
             </p>
           </>
         ),

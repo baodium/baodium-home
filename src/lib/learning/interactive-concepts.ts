@@ -22,7 +22,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     chapterSlug: "chapter-1",
     afterSectionId: "diagnosing-connection-pool-saturation",
     concept: "The 40-connection pool",
-    lead: "The readout on this page is the lab: 40 connections assigned, pending acquisitions, acquire time, and a query that stays near its baseline.",
+    lead: "The readout on this page is the lab: 40 connections assigned, pending acquisitions, acquire time, and query time near its baseline.",
     targets: [
       {
         kind: "lab",
@@ -58,13 +58,13 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     chapterSlug: "chapter-2",
     afterSectionId: "concurrency-and-connection-occupancy",
     concept: "Acquire time",
-    lead: "Occupancy is the time a connection is held. The tail that moves under load is the wait to acquire one.",
+    lead: "Occupancy is the time a connection is held. Under load, acquire wait is what rises.",
     targets: [
       {
         kind: "drill",
         href: "/play/tail-latency",
         label: "Tail Latency",
-        detail: "Acquire p95 against a query that stays at 70 ms",
+        detail: "Acquire p95 against query time held at 70 ms",
       },
     ],
   },
@@ -117,8 +117,8 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     id: "ch4-cancel",
     chapterSlug: "chapter-4",
     afterSectionId: "cancellation-and-work-that-continues",
-    concept: "Work that continues",
-    lead: "A provider that does not see cancellation keeps running after checkout has returned.",
+    concept: "Work continuing after return",
+    lead: "Without cancellation, the provider keeps running after checkout has returned.",
     targets: [
       {
         kind: "drill",

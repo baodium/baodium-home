@@ -490,7 +490,7 @@ export function CascadeGame() {
               <div className="mt-1 grid gap-4 sm:grid-cols-2">
                 <PlayMeter
                   label="Still running"
-                  tip="Provider work that continues after checkout returns."
+                  tip="Provider work continuing after checkout returns."
                   value={orphanMs}
                   max={Math.max(controls.providerMs, 100)}
                   format={(n) => `${n.toFixed(0)} ms`}

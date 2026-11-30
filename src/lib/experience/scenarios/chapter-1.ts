@@ -22,7 +22,7 @@ export const chapter1Scenario: ChapterScenario = {
     "Each Recommendation instance allows 40 connections. Home page, checkout, and product-page personalization share that pool. Product Page does not hold the connection.",
     "Baseline path: Client → Product Page → Catalog, no pool slot. Personalized: Product Page → Recommendation → pool → database. The incident’s mean occupancy was about 70 ms, with acquire p99 near 600 ms while all 40 connections were assigned.",
     "Feature flag uses stable user hashing. A change reaches new arrivals after a short propagation delay. In-flight holds continue.",
-    "Disabling the flag stops new recommendation calls. Requests already waiting for a connection still finish or time out. The query stays near its baseline. Acquire time is the queue.",
+    "Disabling the flag stops new recommendation calls. Requests already waiting for a connection still finish or time out. Query time stays near its baseline. Acquire time is the queue.",
     "A later design capped each Product Page instance at 16 in-flight recommendation calls. This lab stays on the incident above, not that limiter.",
   ],
   codeLines: CHAPTER1_SOURCE.split("\n"),
@@ -31,7 +31,7 @@ export const chapter1Scenario: ChapterScenario = {
       id: "inspect",
       letter: "A",
       title: "The flag is off, and the pool is idle",
-      body: "Run get_product_page. Catalog is fetched on Product Page and does not take a connection. With the flag off, the handler does not call Recommendation, so the page has no recommendation row and the pool stays idle. The row appears when the flag lets a request through and the call is still in the listing. Comment out that call and the pool is not asked for a slot.",
+      body: "Run get_product_page. Catalog is fetched on Product Page and does not take a connection. With the flag off, the handler does not call Recommendation, so the page has no recommendation row and the pool stays idle. The row appears when the request passes the flag check and the call is still in the listing. Comment out that call and the pool is not asked for a slot.",
       require: "toggle_preview",
     },
     {
@@ -92,7 +92,7 @@ export const chapter1Scenario: ChapterScenario = {
     pause_exposure:
       "You paused exposure at {exposure}%. The rollout stopped raising the cohort. Traffic kept arriving at that mix, so anyone hashed into the {exposure}% still hit Recommendation and the shared pool. Waiters {waiterOutcome}. Pausing does not cut the arrival rate and does not end in-flight holds. Disabling the flag is what stops new recommendation calls.",
     disable_feature:
-      "You disabled recommendations for new traffic. New product pages stayed on Catalog and stopped calling Recommendation. Requests already holding a connection kept it until they finished or timed out. Disable does not cancel that work. Waiting drained as those holds completed. The shared resource is the 40-connection pool inside Recommendation, the same pool the home page and checkout use. Pending falls. The query was already near baseline. Acquire wait is the line that comes down.",
+      "You disabled recommendations for new traffic. New product pages stayed on Catalog and stopped calling Recommendation. Requests already holding a connection kept it until they finished or timed out. Disable does not cancel that work. Waiting drained as those holds completed. The shared resource is the 40-connection pool inside Recommendation, the same pool the home page and checkout use. Pending falls. The query was already near baseline. Acquire wait falls as the queue drains.",
     investigate:
       "You chose to keep investigating while pressure continued. Active connections stayed capped at 40. Pending grew because the arrival rate times the hold exceeded the pool. Correct code still waited because every exposed request acquired from Recommendation’s finite pool. Without pausing or disabling, new recommendation traffic kept competing with in-flight work. Acquire wait stays high. A timeout only ends a wait that already started.",
   },

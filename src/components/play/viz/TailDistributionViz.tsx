@@ -8,7 +8,7 @@ const W = 640;
 const H = 228;
 const PAD = { t: 18, r: 16, b: 32, l: 36 };
 
-/** Acquire-time histogram. The query is a fixed mark, not a bar that moves. */
+/** Acquire-time histogram. The query is a fixed mark; acquire wait is the varying bar. */
 export function TailDistributionViz({
   samples,
   queryMs = QUERY_MS,
@@ -42,7 +42,7 @@ export function TailDistributionViz({
             Acquire time
           </p>
           <p className="mt-1 text-sm text-[color:var(--drill-muted)]">
-            Each bar is a recent wait for a connection. The query stays at {queryMs.toFixed(0)} ms.
+            Each bar is a recent wait for a connection. Query time stays at {queryMs.toFixed(0)} ms.
           </p>
         </div>
         <p className="font-mono text-[0.72rem] tabular-nums text-[color:var(--drill-fg)]">

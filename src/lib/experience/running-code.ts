@@ -607,7 +607,7 @@ export function sloProgram(input: {
     {
       label: "Recommendation",
       detail: input.flagOff
-        ? "New calls are stopped. The pool stays at 40."
+        ? "New calls are stopped. The pool remains at 40 connections."
         : `${input.arrivals.toFixed(0)} lookups/s. Pool ${input.poolPct.toFixed(0)}%.`,
     },
     { label: "Acquire", detail: `Pending ${input.pending.toFixed(0)}. Headroom ${input.headroom.toFixed(0)}% of the 600 ms tail.` },
