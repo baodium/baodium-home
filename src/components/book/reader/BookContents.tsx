@@ -6,9 +6,7 @@ import { book } from "@/data/writing";
 import { chapterNumberLabel } from "@/lib/book/chapter-label";
 import { isFullEditionSlug } from "@/lib/book/edition";
 import { BookResume } from "@/components/book/reader/BookResume";
-import { ChapterPlate } from "@/components/learning/ChapterPlate";
-import { figureForChapter } from "@/lib/learning/chapter-figures";
-import { CHAPTERS, getChapter, labActionLabel } from "@/lib/learning/registry";
+import { getChapter, labActionLabel } from "@/lib/learning/registry";
 import { withReturnToReading } from "@/lib/learning/interactive-concepts";
 
 export function BookContents({ chapters }: { chapters: BookChapterMeta[] }) {
@@ -16,23 +14,23 @@ export function BookContents({ chapters }: { chapters: BookChapterMeta[] }) {
   const ch1 = getChapter("chapter-1");
   const labHref = ch1?.labHref
     ? withReturnToReading(ch1.labHref, "chapter-1", "diagnosing-connection-pool-saturation")
-    : "/system-design/experience/chapter-1";
+    : "/labs/book/chapter-1";
 
   return (
-    <div className="book-contents-wrap mx-auto w-full max-w-[calc(var(--reader-measure)+3rem)] pt-2 md:pt-3">
+    <div className="book-contents-wrap mx-auto w-full max-w-[68ch] pt-2 md:pt-3">
       <div className="book-page relative overflow-hidden rounded-[1.15rem] px-5 py-9 sm:px-9 sm:py-11 md:px-12">
         <div aria-hidden="true" className="book-page-gutter" />
         <div aria-hidden="true" className="book-page-grain" />
         <div className="relative z-[1]">
           <BookResume chapters={chapters} />
-          <div className="flex items-end gap-5">
-            <div className="w-24 shrink-0 overflow-hidden rounded-[2px_6px_6px_2px] shadow-[0_16px_30px_-18px_rgba(70,40,20,0.55)] md:w-32">
+          <div className="grid items-end gap-6 sm:grid-cols-[7.5rem_minmax(0,1fr)] md:grid-cols-[9rem_minmax(0,1fr)]">
+            <div className="w-28 overflow-hidden rounded-[2px_6px_6px_2px] shadow-[0_16px_30px_-18px_rgba(70,40,20,0.55)] sm:w-full">
               <Image
                 src={book.cover}
                 alt={`Cover of ${book.title} by ${book.author}`}
                 width={994}
                 height={1500}
-                sizes="(max-width: 768px) 96px, 128px"
+                sizes="(max-width: 640px) 112px, 144px"
                 priority
                 className="block h-auto w-full"
               />
@@ -47,6 +45,21 @@ export function BookContents({ chapters }: { chapters: BookChapterMeta[] }) {
               <p className="mt-2 text-sm text-[var(--reader-muted)]">{book.author}</p>
             </div>
           </div>
+
+          <figure className="mt-10">
+            <Image
+              src="/book/figures/ch01_1.png"
+              alt="Chapter 1 figure. Product Page calls Catalog and Recommendation through a shared connection pool."
+              width={1667}
+              height={682}
+              sizes="(max-width: 768px) 100vw, 68ch"
+              className="block h-auto w-full rounded-[0.35rem] border border-[color-mix(in_srgb,var(--reader-fg)_10%,transparent)]"
+              priority
+            />
+            <figcaption className="mt-3 text-sm leading-relaxed text-[var(--reader-muted)]">
+              Chapter 1: the product page, Catalog, Recommendation, and the pool on that path.
+            </figcaption>
+          </figure>
 
           <p className="mt-10 text-lg leading-relaxed text-[var(--reader-muted)]">
             Fourteen production incidents, and the design decisions behind reliable systems.
@@ -73,7 +86,7 @@ export function BookContents({ chapters }: { chapters: BookChapterMeta[] }) {
               <FlaskConical className="h-4 w-4" aria-hidden="true" />
               {ch1 ? labActionLabel(ch1) : "The product page and the pool"}
             </Link>
-            <Link href="/system-design/experience" className="inline-flex min-h-12 items-center gap-2 px-3 text-sm text-[var(--reader-muted)] underline underline-offset-4">All chapter labs</Link>
+            <Link href="/labs/book" className="inline-flex min-h-12 items-center gap-2 px-3 text-sm text-[var(--reader-muted)] underline underline-offset-4">All chapter labs</Link>
             <a
               href={book.href}
               target="_blank"
@@ -90,53 +103,49 @@ export function BookContents({ chapters }: { chapters: BookChapterMeta[] }) {
             <h2 className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-[var(--reader-muted)]">
               Table of contents
             </h2>
-            <ol className="mt-4 space-y-1.5 font-serif text-lg">
+            <ol className="mt-4 space-y-3 font-serif text-lg">
               {chapters.map((chapter) => {
                 const lab = getChapter(chapter.slug);
                 const locked = isFullEditionSlug(chapter.slug);
+                const summary = lab?.statusLine ?? "";
+                const action = lab ? labActionLabel(lab) : null;
                 return (
                   <li
                     key={chapter.slug}
-                    className="grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-center gap-3 rounded-lg py-2 sm:grid-cols-[2.4rem_4.75rem_minmax(0,1fr)_auto]"
+                    className="grid grid-cols-[2.4rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1 border-b border-[color-mix(in_srgb,var(--reader-fg)_6%,transparent)] py-3 last:border-b-0"
                   >
-                    <span className="font-mono text-xs tracking-[0.08em] text-[var(--reader-muted)]">
+                    <span className="pt-1 font-mono text-xs tracking-[0.08em] text-[var(--reader-muted)]">
                       {chapterNumberLabel(chapter.slug)}
                     </span>
-                    {figureForChapter(chapter.slug) ? (
-                      <ChapterPlate
-                        chapter={chapter.slug}
-                        sizes="76px"
-                        className="hidden h-12 w-[4.75rem] sm:block"
-                      />
-                    ) : (
-                      <span className="hidden sm:block" aria-hidden="true" />
-                    )}
-                    <Link
-                      href={`/system-design/${chapter.slug}`}
-                      prefetch
-                      transitionTypes={["nav-forward"]}
-                      className="min-w-0 transition-colors hover:text-cinnabar"
-                      aria-label={locked ? `${chapter.title}, full edition` : undefined}
-                    >
-                      <span className="block">{chapter.title}</span>
-                      {lab ? <span className="mt-1 block font-sans text-[13px] leading-relaxed text-[var(--reader-muted)]">{chapterDescription(chapter.slug)}</span> : null}
-                    </Link>
-                    {locked ? (
-                      <span className="font-mono text-[0.72rem] text-[var(--reader-muted)]">
-                        Full edition
-                      </span>
-                    ) : lab?.labHref && labActionLabel(lab) ? (
+                    <div className="min-w-0">
                       <Link
-                        href={lab.labHref}
-                        className="max-w-[14rem] text-right font-mono text-[0.72rem] leading-snug text-[var(--reader-muted)] transition-colors hover:text-cinnabar"
+                        href={`/system-design/${chapter.slug}`}
+                        prefetch
+                        transitionTypes={["nav-forward"]}
+                        className="transition-colors hover:text-cinnabar"
+                        aria-label={locked ? `${chapter.title}, full edition` : undefined}
                       >
-                        {labActionLabel(lab)}
+                        <span className="block leading-snug">{chapter.title}</span>
                       </Link>
-                    ) : (
-                      <span className="font-mono text-[0.72rem] text-[var(--reader-muted)]">
-                        {lab ? "Book" : ""}
-                      </span>
-                    )}
+                      {summary ? (
+                        <p className="mt-1 font-sans text-[13px] leading-relaxed text-[var(--reader-muted)]">
+                          {summary}
+                        </p>
+                      ) : null}
+                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.72rem] text-[var(--reader-muted)]">
+                        <span className="uppercase tracking-[0.12em]">
+                          {locked ? "Full edition" : "Free"}
+                        </span>
+                        {!locked && lab?.labHref && action ? (
+                          <Link
+                            href={lab.labHref}
+                            className="text-[var(--reader-muted)] transition-colors hover:text-cinnabar"
+                          >
+                            Lab: {action}
+                          </Link>
+                        ) : null}
+                      </div>
+                    </div>
                   </li>
                 );
               })}
@@ -160,25 +169,4 @@ export function BookContents({ chapters }: { chapters: BookChapterMeta[] }) {
       </div>
     </div>
   );
-}
-
-const CHAPTER_DESCRIPTIONS = [
-  "Follow a feature rollout into connection-pool contention, and learn what actually bounds demand.",
-  "Separate arrival rate, work in progress and request duration before choosing a capacity limit.",
-  "Reason about retries, idempotency and ambiguous outcomes when a timed-out operation may have committed.",
-  "Carry deadlines and cancellation across service boundaries to contain cascading failure.",
-  "Trade freshness against latency and load, and reason about behavior when cached data misses.",
-  "Make deployment artifacts reproducible and understand the boundaries containers provide.",
-  "Choose replication, partitioning and sharding strategies around ownership and failure behavior.",
-  "Use metrics, logs and traces to explain the health of a request path.",
-  "Set admission limits so one failure cannot take the shared pool.",
-  "Treat rollouts as controlled experiments with observable evidence and a recovery path.",
-  "Find service boundaries by examining state, ownership and the cost of coordination.",
-  "Reason about asynchronous processing, delivery semantics, lag and backpressure.",
-  "Operate machine-learning systems with attention to data, model behavior and production feedback.",
-  "Bring the tradeoffs together and build a design from explicit production constraints.",
-];
-function chapterDescription(slug: string) {
-  const chapter = CHAPTERS.find((item) => item.slug === slug);
-  return chapter ? CHAPTER_DESCRIPTIONS[chapter.number - 1] : "";
 }

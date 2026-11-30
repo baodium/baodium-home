@@ -13,6 +13,7 @@ import { BookNotesList } from "@/components/book/reader/BookPassageNotes";
 import { chapterNumberLabel } from "@/lib/book/chapter-label";
 import { isFullEditionSlug } from "@/lib/book/edition";
 import { flipTransitionTypes } from "@/lib/book/flip-navigate";
+import { getChapter, labActionLabel } from "@/lib/learning/registry";
 
 function subscribeLg(onChange: () => void) {
   const media = window.matchMedia("(min-width: 1024px)");
@@ -111,28 +112,10 @@ export function BookSidebar({ chapters }: { chapters: BookChapterMeta[] }) {
             </button>
           </div>
         </div>
-        <div
-          className={`flex flex-wrap gap-x-5 gap-y-2 border-b border-[color-mix(in_srgb,var(--reader-fg)_10%,transparent)] px-5 pb-5 text-base ${
-            collapsed ? "lg:hidden" : ""
-          }`}
-        >
-          <Link href="/" className="text-[var(--reader-muted)] hover:text-[var(--reader-fg)]" onClick={() => setSidebarOpen(false)}>
-            Home
-          </Link>
-          <Link href="/system-design" className="text-[var(--reader-muted)] hover:text-[var(--reader-fg)]" onClick={() => setSidebarOpen(false)}>
-            Book
-          </Link>
-          <Link href="/labs" className="text-[var(--reader-muted)] hover:text-[var(--reader-fg)]" onClick={() => setSidebarOpen(false)}>
-            Labs
-          </Link>
-          <Link href="/projects" className="text-[var(--reader-muted)] hover:text-[var(--reader-fg)]" onClick={() => setSidebarOpen(false)}>
-            Projects
-          </Link>
-        </div>
         <nav
           data-lenis-prevent
           data-lenis-prevent-wheel
-          className={`flex-1 overflow-y-auto pb-6 pt-3 ${collapsed ? "px-1" : "px-3"}`}
+          className={`flex-1 overflow-y-auto border-t border-[color-mix(in_srgb,var(--reader-fg)_10%,transparent)] pb-6 pt-3 ${collapsed ? "px-1" : "px-3"}`}
         >
           <ol className="space-y-1.5 text-base">
             <li>
@@ -162,48 +145,77 @@ export function BookSidebar({ chapters }: { chapters: BookChapterMeta[] }) {
               const active = pathname === href;
               const number = chapterNumberLabel(chapter.slug);
               const locked = isFullEditionSlug(chapter.slug);
+              const lab = getChapter(chapter.slug);
+              const summary = lab?.statusLine ?? "";
+              const action = lab ? labActionLabel(lab) : null;
               const direction: 1 | -1 =
                 activeIndex < 0 ? 1 : to >= activeIndex ? 1 : -1;
               return (
                 <li key={chapter.slug}>
-                  <Link
-                    {...(active ? { ref: activeRef } : {})}
-                    href={href}
-                    prefetch
-                    title={locked ? `${chapter.title}. Full edition` : chapter.title}
-                    {...(locked
-                      ? { "aria-label": `${chapter.title}, full edition` }
-                      : {})}
-                    {...(active
-                      ? {}
-                      : { transitionTypes: flipTransitionTypes(direction) })}
-                    data-active={active ? "true" : "false"}
-                    className={`book-toc-link flex items-baseline gap-3 rounded-lg py-2.5 leading-snug transition-colors hover:bg-[color-mix(in_srgb,var(--reader-fg)_5%,transparent)] ${
-                      collapsed ? "justify-center px-1" : "px-3"
+                  <div
+                    className={`rounded-lg py-2.5 transition-colors hover:bg-[color-mix(in_srgb,var(--reader-fg)_5%,transparent)] ${
+                      collapsed ? "px-1" : "px-3"
                     } ${
                       active
-                        ? "bg-[color-mix(in_srgb,var(--reader-fg)_6%,transparent)] font-medium text-[var(--reader-fg)]"
-                        : "text-[var(--reader-muted)]"
+                        ? "bg-[color-mix(in_srgb,var(--reader-fg)_6%,transparent)]"
+                        : ""
                     }`}
-                    onClick={() => setSidebarOpen(false)}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`w-7 shrink-0 text-center font-mono text-[0.72rem] tracking-[0.06em] ${
-                        active ? "text-cinnabar" : "text-[var(--reader-muted)]"
+                    <Link
+                      {...(active ? { ref: activeRef } : {})}
+                      href={href}
+                      prefetch
+                      title={locked ? `${chapter.title}. Full edition` : chapter.title}
+                      {...(locked
+                        ? { "aria-label": `${chapter.title}, full edition` }
+                        : {})}
+                      {...(active
+                        ? {}
+                        : { transitionTypes: flipTransitionTypes(direction) })}
+                      data-active={active ? "true" : "false"}
+                      className={`book-toc-link flex items-baseline gap-3 leading-snug ${
+                        collapsed ? "justify-center" : ""
+                      } ${
+                        active
+                          ? "font-medium text-[var(--reader-fg)]"
+                          : "text-[var(--reader-muted)]"
                       }`}
+                      onClick={() => setSidebarOpen(false)}
                     >
-                      {number}
-                    </span>
-                    <span className={`min-w-0 ${collapsed ? "sr-only" : ""}`}>
-                      <span className="block">{chapter.title}</span>
-                      {locked ? (
-                        <span className="mt-1 block font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[var(--reader-muted)]">
-                          Full edition
-                        </span>
-                      ) : null}
-                    </span>
-                  </Link>
+                      <span
+                        aria-hidden="true"
+                        className={`w-7 shrink-0 text-center font-mono text-[0.72rem] tracking-[0.06em] ${
+                          active ? "text-cinnabar" : "text-[var(--reader-muted)]"
+                        }`}
+                      >
+                        {number}
+                      </span>
+                      <span className={`min-w-0 ${collapsed ? "sr-only" : ""}`}>
+                        <span className="block">{chapter.title}</span>
+                      </span>
+                    </Link>
+                    {!collapsed ? (
+                      <div className="mt-1.5 pl-10">
+                        {summary ? (
+                          <p className="text-[0.78rem] leading-snug text-[var(--reader-muted)]">
+                            {summary}
+                          </p>
+                        ) : null}
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[var(--reader-muted)]">
+                          <span>{locked ? "Full edition" : "Free"}</span>
+                          {!locked && lab?.labHref && action ? (
+                            <Link
+                              href={lab.labHref}
+                              className="normal-case tracking-normal text-[var(--reader-muted)] transition-colors hover:text-cinnabar"
+                              onClick={() => setSidebarOpen(false)}
+                            >
+                              Lab: {action}
+                            </Link>
+                          ) : null}
+                        </div>
+                      </div>
+                    ) : null}
+                  </div>
                   {!collapsed &&
                   !locked &&
                   active &&
