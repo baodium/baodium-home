@@ -78,7 +78,7 @@
     }
   ],
   "takeaways": [
-    "Acquisition is not execution: requests waited for a connection while the SQL stayed fast.",
+    "Query time stayed near 70 ms while acquire p99 reached about 600 ms.",
     "Exposure is not traffic: '1% of customers' said nothing about lookups reaching one pool of 40.",
     "Optional work must stay optional: bounded permits, a time budget derived from the deadline, and a fallback."
   ],

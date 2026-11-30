@@ -13,13 +13,13 @@ export function Recap({ onOperate, onLiveLab }: { onOperate: () => void; onLiveL
           "What has to be true before an optional recommendation is allowed to slow the page?",
         ]}
         next={{
-          href: "/system-design/experience/chapter-3",
+          href: "/labs/book/chapter-3",
           label: "Chapter 3 lab",
           bridge: `Chapter ${chapter.next_teaser.chapter} stays in the book: ${chapter.next_teaser.text} The next lab you can run is chapter 3. A customer gives up before the card provider answers, and a second try can take the money again.`,
         }}
       />
       <p className="mt-4 text-[1rem] leading-relaxed text-[#6f625a]">
-        <Link href="/system-design/chapter-2">Read chapter 2 in the book</Link>
+        <Link href="/book/chapter-2">Read chapter 2 in the book</Link>
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" className="rounded-lg border border-[#e6ddd2] px-4 py-2.5 text-[0.95rem]" onClick={onOperate}>

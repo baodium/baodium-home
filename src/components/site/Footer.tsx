@@ -11,9 +11,9 @@ const siteLinks = [
 
 const labLinks = [
   { label: "Labs", href: "/labs" },
-  { label: "Lessons", href: "/sre-labs" },
-  { label: "Exercises", href: "/sre-labs/coding" },
-  { label: "Book labs", href: "/system-design/experience" },
+  { label: "Lessons", href: "/labs/lessons" },
+  { label: "Exercises", href: "/labs/exercises" },
+  { label: "Book labs", href: "/labs/book" },
 ];
 
 const contactLinks = [

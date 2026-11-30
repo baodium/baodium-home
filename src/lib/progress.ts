@@ -25,6 +25,7 @@ type ProgressV1 = z.infer<typeof ProgressV1Schema>;
 
 const KEY = "baodium.progress.v1";
 const LEGACY_PRODUCT_KEY = "baodium.product-labs.v1";
+const LEGACY_SRE_KEY = "baodium-sre-progress-v1";
 const EVENT = "baodium-progress";
 
 const EMPTY: ProgressV1 = { version: 1, items: {} };
@@ -57,20 +58,72 @@ function migrateLegacyProductProgress(): ProgressV1["items"] {
   }
 }
 
+/** Migrate lesson progress from the SRE-specific key into lesson:* ids. */
+function migrateLegacySreProgress(): ProgressV1["items"] {
+  const raw = readStored(LEGACY_SRE_KEY);
+  if (!raw) return {};
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (!isRecord(value)) return {};
+    const items: ProgressV1["items"] = {};
+    for (const [id, row] of Object.entries(value)) {
+      if (id === "__proto__" || !isRecord(row)) continue;
+      const modes = Array.isArray(row.completedModes) ? row.completedModes : [];
+      const updatedAt =
+        typeof row.updatedAt === "number" && Number.isFinite(row.updatedAt)
+          ? row.updatedAt
+          : Date.now();
+      if (modes.length > 0) {
+        items[`lesson:${id}`] = { status: "Passed", updatedAt };
+      } else if (row.opened === true) {
+        items[`lesson:${id}`] = { status: "In progress", updatedAt };
+      }
+    }
+    return items;
+  } catch {
+    return {};
+  }
+}
+
+function mergeItems(...maps: ProgressV1["items"][]): ProgressV1["items"] {
+  const items: ProgressV1["items"] = {};
+  for (const map of maps) {
+    for (const [id, row] of Object.entries(map)) {
+      const prior = items[id];
+      if (!prior) {
+        items[id] = row;
+        continue;
+      }
+      // Passed wins; otherwise keep the newer In progress.
+      if (prior.status === "Passed") continue;
+      if (row.status === "Passed" || row.updatedAt >= prior.updatedAt) {
+        items[id] = row;
+      }
+    }
+  }
+  return items;
+}
+
 function parseStored(raw: string | null): ProgressV1 {
+  const legacy = mergeItems(
+    migrateLegacyProductProgress(),
+    migrateLegacySreProgress(),
+  );
   if (!raw) {
-    const migrated = migrateLegacyProductProgress();
-    if (Object.keys(migrated).length === 0) return EMPTY;
-    return { version: 1, items: migrated };
+    if (Object.keys(legacy).length === 0) return EMPTY;
+    return { version: 1, items: legacy };
   }
   try {
     const value: unknown = JSON.parse(raw);
     const parsed = ProgressV1Schema.safeParse(value);
-    if (parsed.success) return parsed.data;
+    if (parsed.success) {
+      return { version: 1, items: mergeItems(legacy, parsed.data.items) };
+    }
   } catch {
     /* fall through */
   }
-  return EMPTY;
+  if (Object.keys(legacy).length === 0) return EMPTY;
+  return { version: 1, items: legacy };
 }
 
 function read(): ProgressV1 {

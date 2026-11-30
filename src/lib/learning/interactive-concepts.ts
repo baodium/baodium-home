@@ -26,7 +26,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/system-design/experience/chapter-1",
+        href: "/labs/book/chapter-1",
         label: "Chapter 1 lab",
         detail: "Recommendation, the flag, and the shared pool",
       },
@@ -47,7 +47,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/system-design/experience/chapter-2",
+        href: "/labs/book/chapter-2",
         label: "Chapter 2 lab",
         detail: "40 connections, 400 lookups a second, 70 ms",
       },
@@ -92,7 +92,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/system-design/experience/chapter-3",
+        href: "/labs/book/chapter-3",
         label: "Chapter 3 lab",
         detail: "Idempotency-Key, one charge, the outbox row",
       },
@@ -107,7 +107,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/system-design/experience/chapter-4",
+        href: "/labs/book/chapter-4",
         label: "Chapter 4 lab",
         detail: "Child deadline, permit, cancellation",
       },
@@ -137,7 +137,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/system-design/experience/chapter-5",
+        href: "/labs/book/chapter-5",
         label: "Chapter 5 lab",
         detail: "One key, one loader, one source permit",
       },
@@ -167,7 +167,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/system-design/experience/chapter-7",
+        href: "/labs/book/chapter-7",
         label: "Chapter 7 lab",
         detail: "Replica, primary fallback, or unavailable",
       },
@@ -182,7 +182,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/system-design/experience/chapter-12",
+        href: "/labs/book/chapter-12",
         label: "Chapter 12 lab",
         detail: "12 partitions, claim, then commit",
       },
@@ -197,7 +197,7 @@ export const INTERACTIVE_CONCEPTS: InteractiveConceptDef[] = [
     targets: [
       {
         kind: "lab",
-        href: "/system-design/experience/chapter-14",
+        href: "/labs/book/chapter-14",
         label: "Chapter 14 lab",
         detail: "17.3, the planning case, four pools of 20",
       },

@@ -23,7 +23,8 @@ function crumbsFor(pathname: string): Crumb[] {
     const lesson = OBSERVABILITY_COURSE.find((item) => item.slug === parts[1]);
     return lesson ? [labs, course, { label: lesson.title }] : [labs, { label: course.label }];
   }
-  if (SRE_LESSONS.some((item) => item.id === parts[0])) return [labs, { label: "Lessons", href: "/sre-labs" }];
+  if (SRE_LESSONS.some((item) => item.id === parts[0]))
+    return [labs, { label: "Lessons", href: "/labs/lessons" }];
   return [labs, { label: "Lessons" }];
 }
 

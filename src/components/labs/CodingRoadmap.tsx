@@ -1,9 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import type { ProblemSummary } from "@/lib/labs/coding";
+import { exerciseCount } from "../../../content/counts";
+import type { CodingFunction } from "@/lib/labs/coding";
 import {
   codingServerSnapshot,
+  exerciseProgressId,
   languageServerSnapshot,
   loadCodingProgress,
   loadPracticeLanguage,
@@ -13,14 +15,25 @@ import {
   subscribePracticeLanguage,
 } from "@/lib/labs/coding-progress";
 import { languageEntrypoint, languageLabel, PRACTICE_LANGUAGES } from "@/lib/labs/languages";
+import {
+  getStatus,
+  useProgressStore,
+  type ProgressStatus,
+} from "@/lib/progress";
 import { at } from "@/lib/strict";
+
+function statusLabel(status: ProgressStatus): string {
+  return status;
+}
+
 export function CodingRoadmap({
-  problems,
+  functions,
   categories,
 }: {
-  problems: ProblemSummary[];
+  functions: CodingFunction[];
   categories: string[];
 }) {
+  const shared = useProgressStore();
   const progress = useSyncExternalStore(
     subscribeCodingProgress,
     loadCodingProgress,
@@ -31,27 +44,48 @@ export function CodingRoadmap({
     loadPracticeLanguage,
     languageServerSnapshot,
   );
-  const passedIn = (id: string) =>
-    progress[progressKey(id, language)]?.status === "passed";
-  const attemptedIn = (id: string) =>
-    progress[progressKey(id, language)]?.status === "attempted";
+  const statusFor = (entrypoint: string): ProgressStatus => {
+    const sharedStatus = getStatus(exerciseProgressId(entrypoint), shared);
+    if (sharedStatus !== "Not started") return sharedStatus;
+    // Fall back to legacy per-language/variant keys for this session.
+    const variants = functions.find((item) => item.entrypoint === entrypoint);
+    if (!variants) return "Not started";
+    const ids = Object.values(variants.variants).map((problem) => problem.id);
+    if (
+      ids.some(
+        (id) => progress[progressKey(id, language)]?.status === "passed",
+      )
+    ) {
+      return "Passed";
+    }
+    if (
+      ids.some(
+        (id) => progress[progressKey(id, language)]?.status === "attempted",
+      )
+    ) {
+      return "In progress";
+    }
+    return "Not started";
+  };
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All topics");
   const [status, setStatus] = useState("All exercises");
-  const complete = problems.filter((problem) => passedIn(problem.id)).length;
+  const complete = functions.filter(
+    (item) => statusFor(item.entrypoint) === "Passed",
+  ).length;
   const next =
-    problems.find((problem) => !passedIn(problem.id)) ??
-    at(problems, 0, "problems");
-  const filtered = problems.filter(
-    (problem) =>
-      `${problem.title} ${problem.category}`
+    functions.find((item) => statusFor(item.entrypoint) !== "Passed") ??
+    at(functions, 0, "functions");
+  const filtered = functions.filter(
+    (item) =>
+      `${item.title} ${item.category}`
         .toLowerCase()
         .includes(query.toLowerCase()) &&
-      (category === "All topics" || category === problem.category) &&
+      (category === "All topics" || category === item.category) &&
       (status === "All exercises" ||
         (status === "Passed"
-          ? passedIn(problem.id)
-          : !passedIn(problem.id))),
+          ? statusFor(item.entrypoint) === "Passed"
+          : statusFor(item.entrypoint) !== "Passed")),
   );
   return (
     <>
@@ -59,20 +93,23 @@ export function CodingRoadmap({
         <div>
           <strong>
             {complete}
-            <span> / {problems.length}</span>
+            <span> / {exerciseCount}</span>
           </strong>
-          <p>Passed in {languageLabel(language)} on this device</p>
+          <p>
+            Passed of {exerciseCount} distinct functions
+            {language ? ` · viewing ${languageLabel(language)}` : ""}
+          </p>
         </div>
         <progress
           aria-label="Coding exercises completed"
           value={complete}
-          max={problems.length}
+          max={exerciseCount}
         />
         <Link
           className="labs-button"
-          href={`/sre-labs/coding/${next.id}?lang=${language}`}
+          href={`/labs/exercises/${next.entrypoint}?lang=${language}`}
         >
-          {complete === problems.length
+          {complete === functions.length
             ? "Review an exercise"
             : "Continue practice"}{" "}
           →
@@ -92,16 +129,20 @@ export function CodingRoadmap({
       </div>
       <ol className="coding-stages" aria-label="Stages in this language">
         {categories.map((group, index) => {
-          const rows = problems.filter((problem) => problem.category === group);
-          const done = rows.filter((problem) => passedIn(problem.id)).length;
+          const rows = functions.filter((item) => item.category === group);
+          const done = rows.filter(
+            (item) => statusFor(item.entrypoint) === "Passed",
+          ).length;
           const current =
             done < rows.length &&
             categories
               .slice(0, index)
-              .every(
-                (earlier) =>
-                  problems.filter((problem) => problem.category === earlier)
-                    .every((problem) => passedIn(problem.id)),
+              .every((earlier) =>
+                functions
+                  .filter((item) => item.category === earlier)
+                  .every(
+                    (item) => statusFor(item.entrypoint) === "Passed",
+                  ),
               );
           return (
             <li
@@ -113,7 +154,7 @@ export function CodingRoadmap({
                 {index + 1}. {group}
               </span>
               <small>
-                {done} of {rows.length} passed in {languageLabel(language)}
+                {done} of {rows.length} passed
               </small>
             </li>
           );
@@ -154,9 +195,9 @@ export function CodingRoadmap({
         </label>
       </div>
       <p className="coding-note" role="status">
-        {filtered.length === problems.length
+        {filtered.length === functions.length
           ? ""
-          : `${filtered.length} of ${problems.length} exercises match.`}
+          : `${filtered.length} of ${functions.length} exercises match.`}
       </p>
       {filtered.length === 0 ? (
         <div className="labs-empty">
@@ -174,7 +215,7 @@ export function CodingRoadmap({
         </div>
       ) : (
         categories.map((group) => {
-          const rows = filtered.filter((problem) => problem.category === group);
+          const rows = filtered.filter((item) => item.category === group);
           return rows.length ? (
             <section className="coding-roadmap-group" key={group}>
               <header>
@@ -182,15 +223,15 @@ export function CodingRoadmap({
                   <h2>{group}</h2>
                   <p>
                     {
-                      problems.filter(
-                        (problem) =>
-                          problem.category === group &&
-                          passedIn(problem.id),
+                      functions.filter(
+                        (item) =>
+                          item.category === group &&
+                          statusFor(item.entrypoint) === "Passed",
                       ).length
                     }{" "}
                     of{" "}
                     {
-                      problems.filter((problem) => problem.category === group)
+                      functions.filter((item) => item.category === group)
                         .length
                     }{" "}
                     passed
@@ -198,33 +239,33 @@ export function CodingRoadmap({
                 </div>
               </header>
               <ol>
-                {rows.map((problem) => (
-                  <li key={problem.id}>
-                    <Link href={`/sre-labs/coding/${problem.id}?lang=${language}`}>
-                      <span
-                        className={`coding-status ${passedIn(problem.id) ? "passed" : ""}`}
-                        aria-label={
-                          passedIn(problem.id)
-                            ? "Full suite passed"
-                            : attemptedIn(problem.id)
-                              ? "Attempted"
-                              : "Not started"
-                        }
+                {rows.map((item) => {
+                  const status = statusFor(item.entrypoint);
+                  return (
+                    <li key={item.entrypoint}>
+                      <Link
+                        href={`/labs/exercises/${item.entrypoint}?lang=${language}`}
                       >
-                        {passedIn(problem.id)
-                          ? "✓"
-                          : attemptedIn(problem.id)
-                            ? "◐"
-                            : "○"}
-                      </span>
-                      <strong>{problem.title}</strong>
-                      <code className="coding-row-meta">
-                        {languageEntrypoint(problem.entrypoint, language)}
-                      </code>
-                      <span aria-hidden="true">↗</span>
-                    </Link>
-                  </li>
-                ))}
+                        <span
+                          className={`coding-status ${status === "Passed" ? "passed" : ""}`}
+                          aria-label={statusLabel(status)}
+                        >
+                          {status === "Passed"
+                            ? "✓"
+                            : status === "In progress"
+                              ? "◐"
+                              : "○"}
+                        </span>
+                        <strong>{item.title}</strong>
+                        <code className="coding-row-meta">
+                          {languageEntrypoint(item.entrypoint, language)}
+                        </code>
+                        <span className="coding-row-status">{status}</span>
+                        <span aria-hidden="true">↗</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ol>
             </section>
           ) : null;

@@ -8,11 +8,13 @@ import { LabPanel, useChapter1LabDone } from "@/components/experience/chapter/La
 import { Recap } from "@/components/experience/chapter/Recap";
 import { Stage } from "@/components/experience/chapter/Stage";
 import { StoryPanel, type PredictionId } from "@/components/experience/chapter/StoryPanel";
-import { LessonPlace } from "@/components/learning/LessonCraft";
-import { LessonSteps } from "@/components/learning/LessonSteps";
+import { chapter1Copy } from "../../../../content/copy/chapter1";
 import { ChapterSimEngine } from "@/lib/experience/ch01/sim";
 import { loadActProgress, saveActProgress } from "@/lib/experience/ch01/progress";
+import { markOpened, markPassed } from "@/lib/progress";
 import { usePrefersReducedMotion } from "@/lib/motion-prefs";
+
+const BOOK_LAB_PROGRESS_ID = "book-lab:chapter-1";
 
 type Step =
   | { kind: "beat"; index: number; act: string }
@@ -96,7 +98,11 @@ function ChapterSession({ killercodaUrl, runnerUrl, labUrl }: ChapterProps) {
     reducedRef.current = reduced;
   }, [playing, speed, view, reduced]);
 
-  useEffect(() => { saveActProgress({ cursor, prediction }); }, [cursor, prediction]);
+  useEffect(() => {
+    saveActProgress({ cursor, prediction });
+    markOpened(BOOK_LAB_PROGRESS_ID);
+    if (cursor >= PATH.length - 1) markPassed(BOOK_LAB_PROGRESS_ID);
+  }, [cursor, prediction]);
 
   useEffect(() => {
     const step = PATH[cursor];
@@ -165,18 +171,25 @@ function ChapterSession({ killercodaUrl, runnerUrl, labUrl }: ChapterProps) {
     }
   };
 
+  const showOuterStep = step.kind !== "operate" && step.kind !== "lab";
+
   return (
     <article className="book-lesson" onKeyDown={onKeyDown}>
       <header className="mx-auto max-w-[1240px] px-6 pb-2 pt-2 sm:px-10">
-        <LessonPlace course="Book labs" index={1} total={2} minutes={20} />
+        <p className="lesson-place">Book labs · About 20 min</p>
         <p className="mt-1 text-[1.05rem] leading-relaxed text-[#3e342c]">
           Chapter {chapter.number}, {chapter.title}.
         </p>
         <h1 className="lab-title mt-3 max-w-[16em] text-[clamp(2.15rem,3.4vw,3.05rem)] leading-[1.22] tracking-[-0.02em] text-[#241c18]">
           The next page waits on a pool of 40
         </h1>
+        {showOuterStep ? (
+          <p className="book-step-count mt-3" aria-live="polite">
+            Step {cursor + 1} of {PATH.length}
+          </p>
+        ) : null}
       </header>
-      <nav className="mx-auto flex max-w-[1240px] flex-wrap gap-2 px-6 pt-4 sm:px-10" aria-label="Acts">
+      <nav className="mx-auto flex max-w-[1240px] flex-wrap gap-2 px-6 pt-4 sm:px-10" aria-label="Steps">
         {chapter.acts.map((act, index) => {
           const current = act.id === actId;
           const done = firstCursor(act.id) < cursor || (act.id === "deeper" && labDone);
@@ -302,14 +315,14 @@ function ChapterSession({ killercodaUrl, runnerUrl, labUrl }: ChapterProps) {
       </div>
       )}
       <div className="mx-auto max-w-[1240px] px-6 pb-12 sm:px-10">
-        <LessonSteps
-          label="After the lesson"
-          beats={[
-            { title: "Query time stayed near 70 ms while acquire p99 reached about 600 ms.", body: "" },
-            { title: "One percent of customers can still fill one pool of 40.", body: "" },
-            { title: "The flag stops new lookups while connections already held still finish.", body: "" },
-          ]}
-        />
+        <section aria-label="Takeaways">
+          <h2 className="lab-title text-xl">What the numbers showed</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-[1.02rem] leading-relaxed text-[#3e342c]">
+            <li>{chapter1Copy.requestsWaited}</li>
+            <li>One percent of customers can still fill one pool of 40.</li>
+            <li>The flag stops new lookups while connections already held still finish.</li>
+          </ul>
+        </section>
       </div>
     </article>
   );
