@@ -53,6 +53,7 @@
     "next": "^16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
+    "react-resizable-panels": "^2.1.9",
     "rehype-katex": "^7.0.1",
     "rehype-parse": "^9.0.1",
     "rehype-stringify": "^10.0.1",
