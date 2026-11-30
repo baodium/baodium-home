@@ -1,0 +1,4 @@
+src/components/book/reader/BookSidebar.tsx:56:        className={`fixed inset-0 z-[60] bg-ink/35 backdrop-blur-[2px] transition-opacity lg:hidden ${
+src/components/book/reader/BookEdgeCues.tsx:26:          className="pointer-events-auto absolute right-1 top-1/2 flex h-14 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--reader-fg)_8%,transparent)] bg-[color-mix(in_srgb,var(--reader-page)_72%,transparent)] text-[var(--reader-muted)] opacity-0 shadow-[0_12px_28px_-18px_rgba(28,22,16,0.45)] backdrop-blur-md transition-[opacity,transform,color] hover:-translate-x-0.5 hover:text-cinnabar group-hover/stage:opacity-100 focus-visible:opacity-100 lg:right-2"
+src/components/book/reader/BookSearch.tsx:51:    <div className="fixed inset-0 z-[60] flex items-start justify-center bg-ink/50 px-4 pt-[12vh] backdrop-blur-sm">
+src/components/motion/AmbientField.tsx:33: * Point nodes and links only; no radial glow washes.

@@ -1,0 +1,128 @@
+
+> baodium@0.1.0 lint
+> eslint
+
+
+/agent/repos/baodium-home/src/components/experience/Chapter1Experience.tsx
+  122:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/components/experience/LatencyBreakdownChart.tsx
+  62:43  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/components/experience/RunningCode.tsx
+  118:35  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  118:53  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  122:24  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  122:42  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/components/experience/ServiceFlowGraph.tsx
+  87:10  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/components/experience/chapter/ChapterExperience.tsx
+  148:32  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/components/labs/WorkspaceShell.tsx
+   43:15  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  108:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/components/play/viz/SloWavesViz.tsx
+  80:16  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/components/products/OpsConsole.tsx
+  228:88  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/components/products/northlight/NorthlightApp.tsx
+   50:36  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+   58:20  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+   83:26  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  478:13  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  486:20  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  510:20  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  512:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  533:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  935:83  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/components/sre/CascadeLab.tsx
+  208:8   warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  211:17  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  343:26  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  353:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/components/sre/CourseWalkthrough.tsx
+  29:22  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/components/sre/SreExperience.tsx
+  1021:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  1129:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  1146:12  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  1289:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  1382:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  1528:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/components/sre/TelemetryBoard.tsx
+  378:18  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  379:35  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/experience/cascade.ts
+  231:40  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  233:16  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  255:24  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  260:20  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  598:16  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  645:18  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  717:23  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  762:10  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/experience/engine.ts
+  379:47  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  404:16  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  623:47  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  638:10  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/experience/idempotency/engine.ts
+  178:19  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  583:16  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/experience/progress.ts
+  34:141  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  35:104  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  36:79   warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/experience/rng.ts
+  23:22  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/experience/scenarios/chapter-1.ts
+  5:12  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/labs/coding-pedagogy.ts
+  40:11  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/labs/languages.ts
+  117:17  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/learning/coding-course.ts
+  127:45  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/play/traffic-surge.ts
+  97:10  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/products/code.ts
+  15:28  warning  Implied eval. Do not use the Function constructor to create functions  @typescript-eslint/no-implied-eval
+
+/agent/repos/baodium-home/src/lib/products/larder.ts
+  698:49  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/products/northlight-resume.ts
+  640:140  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/products/northlight.ts
+  587:63  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/products/porch.ts
+  628:16  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/agent/repos/baodium-home/src/lib/sre/engine.ts
+  432:50  warning  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+✖ 63 problems (0 errors, 63 warnings)
+

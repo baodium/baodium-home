@@ -1,0 +1,202 @@
+[
+  {
+    "url": "http://127.0.0.1:3000/",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1--2026_11_30_06_00_49.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1--2026_11_30_06_00_49.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/about",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-about-2026_11_30_06_01_01.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-about-2026_11_30_06_01_01.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/news",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-news-2026_11_30_06_01_11.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-news-2026_11_30_06_01_11.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/projects",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-projects-2026_11_30_06_01_22.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-projects-2026_11_30_06_01_22.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/labs",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs-2026_11_30_06_01_33.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs-2026_11_30_06_01_33.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/book",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-book-2026_11_30_06_01_44.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-book-2026_11_30_06_01_44.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/book/chapter-1",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-book_chapter_1-2026_11_30_06_01_55.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-book_chapter_1-2026_11_30_06_01_55.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 0.96
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/labs/lessons",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_lessons-2026_11_30_06_02_07.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_lessons-2026_11_30_06_02_07.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/labs/lessons/slo",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_lessons_slo-2026_11_30_06_02_18.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_lessons_slo-2026_11_30_06_02_18.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 0.93
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/labs/exercises",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_exercises-2026_11_30_06_02_29.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_exercises-2026_11_30_06_02_29.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/labs/exercises/status-counts",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_exercises_status_counts-2026_11_30_06_02_40.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_exercises_status_counts-2026_11_30_06_02_40.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 0.96
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/labs/book",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_book-2026_11_30_06_02_50.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_book-2026_11_30_06_02_50.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 0.96
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/labs/book/chapter-1",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_book_chapter_1-2026_11_30_06_03_02.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_book_chapter_1-2026_11_30_06_03_02.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 0.96
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/labs/local",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_local-2026_11_30_06_03_14.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_local-2026_11_30_06_03_14.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/labs/incidents/larder/checkout-errors",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_incidents_larder_checkout_errors-2026_11_30_06_03_25.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_incidents_larder_checkout_errors-2026_11_30_06_03_25.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/labs/incidents/northlight/stalls",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_incidents_northlight_stalls-2026_11_30_06_03_36.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_incidents_northlight_stalls-2026_11_30_06_03_36.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/labs/incidents/porch/signin",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_incidents_porch_signin-2026_11_30_06_03_47.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-labs_incidents_porch_signin-2026_11_30_06_03_47.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/play",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-play-2026_11_30_06_03_57.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-play-2026_11_30_06_03_57.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/play/slo-watch",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-play_slo_watch-2026_11_30_06_04_09.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-play_slo_watch-2026_11_30_06_04_09.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 0.95
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/sre-labs/observability",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-sre_labs_observability-2026_11_30_06_04_20.report.html",
+    "jsonPath": "/agent/repos/baodium-home/artifacts/phase-9/lighthouse/127_0_0_1-sre_labs_observability-2026_11_30_06_04_20.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 0.96
+    }
+  }
+]
