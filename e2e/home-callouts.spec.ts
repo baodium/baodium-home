@@ -55,8 +55,11 @@ test("home labs markers sit on capture targets", async ({ page }) => {
 
   for (let i = 0; i < centres.length; i++) {
     for (let j = i + 1; j < centres.length; j++) {
-      const d = Math.hypot(centres[i].x - centres[j].x, centres[i].y - centres[j].y);
-      expect(d, `${centres[i].id} vs ${centres[j].id}`).toBeGreaterThan(28);
+      const a = centres[i];
+      const b = centres[j];
+      if (!a || !b) continue;
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      expect(d, `${a.id} vs ${b.id}`).toBeGreaterThan(28);
     }
   }
 
