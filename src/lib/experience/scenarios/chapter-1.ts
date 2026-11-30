@@ -22,7 +22,7 @@ export const chapter1Scenario: ChapterScenario = {
     "Each Recommendation instance allows 40 connections. Home page, checkout, and product-page personalization share that pool. Product Page does not hold the connection.",
     "Baseline path: Client → Product Page → Catalog, no pool slot. Personalized: Product Page → Recommendation → pool → database. The incident’s mean occupancy was about 70 ms, with acquire p99 near 600 ms while all 40 connections were assigned.",
     "Feature flag uses stable user hashing. A change reaches new arrivals after a short propagation delay. In-flight holds continue.",
-    "Disabling the flag stops new recommendation calls. Requests already waiting for a connection still finish or time out. The query stays near its baseline. Acquire time is the queue.",
+    "Disabling the flag stops new recommendation calls. Requests already waiting for a connection still finish or time out. The query stays near its baseline. Acquire time is the time a request spends queued for a connection.",
     "A later design capped each Product Page instance at 16 in-flight recommendation calls. This lab stays on the incident above, not that limiter.",
   ],
   codeLines: CHAPTER1_SOURCE.split("\n"),
@@ -31,7 +31,7 @@ export const chapter1Scenario: ChapterScenario = {
       id: "inspect",
       letter: "A",
       title: "The flag is off, and the pool is idle",
-      body: "Run get_product_page. Catalog is fetched on Product Page and does not take a connection. With the flag off, the handler does not call Recommendation, so the page has no recommendation row and the pool stays idle. The row appears when the flag lets a request through and the call is still in the listing. Comment out that call and the pool is not asked for a slot.",
+      body: "Run get_product_page. Catalog is fetched on Product Page and does not take a connection. With the flag off, the handler does not call Recommendation, so the page has no recommendation row and the pool stays idle. The recommendation row appears when the user is inside the flag's rollout and the handler still calls recommendation_service.get. Comment out that call and the request never asks the pool for a connection.",
       require: "toggle_preview",
     },
     {

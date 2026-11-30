@@ -15,7 +15,7 @@ export type SegmentOption<T extends string> = {
 /**
  * Sliding-pill control. One spring, no wash.
  * layoutId must be unique on the page so pills do not cross controls.
- * Locked modes keep the mode name as the label and put instructions in the tooltip (brief §2.7 C3).
+ * Locked modes keep the mode name as the label and put instructions in the tooltip (F7).
  */
 export function Segmented<T extends string>({
   value,
@@ -49,18 +49,22 @@ export function Segmented<T extends string>({
           <button
             key={option.id}
             type="button"
-            disabled={option.disabled}
-            aria-label={
-              locked ? `${option.label}, locked` : option.label
-            }
+            aria-disabled={locked ? "true" : undefined}
+            aria-label={locked ? `${option.label}, locked` : option.label}
             aria-pressed={active}
             aria-describedby={option.title ? `${layoutId}-${option.id}-tip` : undefined}
             title={option.title}
             onClick={() => {
-              if (option.disabled) return;
+              if (locked) return;
               onChange(option.id);
             }}
-            className="seg-btn"
+            onKeyDown={(event) => {
+              if (!locked) return;
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+              }
+            }}
+            className={`seg-btn${locked ? " is-locked" : ""}`}
           >
             {active ? (
               <motion.span
@@ -77,7 +81,7 @@ export function Segmented<T extends string>({
             <span className={`seg-label ${active ? "is-active" : ""}`}>
               {locked ? (
                 <Lock
-                  size={12}
+                  size={14}
                   aria-hidden="true"
                   className="seg-lock"
                 />

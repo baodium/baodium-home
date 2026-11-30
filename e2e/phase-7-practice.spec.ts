@@ -47,13 +47,13 @@ test("chapter 1 book lab has one Step N of M and locked mode chrome", async ({
   const practice = page.getByRole("button", { name: /Practice/ }).first();
   const challenge = page.getByRole("button", { name: /Challenge/ }).first();
   await expect(guided).toBeVisible();
-  await expect(practice).toBeDisabled();
-  await expect(challenge).toBeDisabled();
+  await expect(practice).toHaveAttribute("aria-disabled", "true");
+  await expect(challenge).toHaveAttribute("aria-disabled", "true");
   await expect(practice).toHaveAttribute("aria-label", /locked/i);
   for (const label of await page
-    .locator(".seg-btn:disabled .seg-label")
+    .locator(".seg-btn.is-locked .seg-label")
     .allTextContents()) {
-    expect(label).not.toMatch(/Finish the guided/i);
+    expect(label).not.toMatch(/Finish Guided|Finish Practice/i);
     expect(label).toMatch(/Practice|Challenge/);
   }
   await expect(

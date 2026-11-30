@@ -394,7 +394,7 @@ def get_metadata(key, request):
     h1: "The notification task, created once",
     situation: [
       "Order confirmations are built by process_order_event in the notification-task-creator group. The handler claims the message_id inside a transaction, creates the task only on the first delivery, and commits the next offset after that transaction.",
-      "order-events has 12 partitions, so consumers beyond that count sit idle. Committing the offset before the task exists loses the message on a crash. Skipping the claim lets a redelivery create a second confirmation task.",
+      "order-events has 12 partitions, so consumers beyond that count sit idle. Committing the offset before the task exists loses the message on a crash. Skipping the claim allows a redelivery to create a second confirmation task.",
     ],
     objective: "Hold backlog age under 2 seconds, with no second confirmation task and no lost task.",
     terms: [

@@ -113,7 +113,7 @@ function describeNext(snap: EngineSnapshot, flagOff: boolean): string {
   if (snap.controls.exposurePct <= 0) {
     return "The flag is on and exposure is 0%, so the next page stays on Catalog and takes no connection.";
   }
-  return `The flag admits ${snap.controls.exposurePct}% of users. Those calls take one of ${handler.poolSize} connections inside Recommendation, and the page waits for that call.`;
+  return `The flag admits ${snap.controls.exposurePct}% of users. Those calls take one of ${handler.poolSize} connections inside Recommendation, and the request waits for that call.`;
 }
 
 function describePage(request: SimRequest | null): {

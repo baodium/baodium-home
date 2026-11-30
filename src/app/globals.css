@@ -1678,9 +1678,12 @@ html[data-reader-theme="dark"] .book-interactive-concept {
   padding: 0;
   background: transparent;
   color: var(--text-3, #8a97a8);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1;
   z-index: 2;
+  pointer-events: auto;
+  width: auto;
+  height: auto;
 }
 .service-flow .react-flow__attribution a {
   color: inherit;
@@ -2744,9 +2747,15 @@ html[data-reader-theme="dark"] .book-interactive-concept {
   letter-spacing: 0;
 }
 
-.seg-btn:disabled {
+.seg-btn:disabled,
+.seg-btn.is-locked {
   cursor: not-allowed;
-  opacity: 0.4;
+  /* Keep ≥ 3:1 contrast for locked labels (F7). */
+  opacity: 1;
+}
+
+.seg-btn.is-locked .seg-label {
+  color: color-mix(in srgb, var(--seg-muted) 72%, var(--seg-fg));
 }
 
 .seg-pill {
@@ -2761,7 +2770,7 @@ html[data-reader-theme="dark"] .book-interactive-concept {
   display: inline-block;
   margin-right: 0.35rem;
   vertical-align: -0.1em;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 .seg-label {
   position: relative;

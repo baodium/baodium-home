@@ -639,6 +639,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
           }))}
           stepId={stepId}
           mode={mode}
+          showCount={!embedded}
         />
 
         <div className="flex flex-wrap items-center gap-3">
@@ -668,7 +669,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                 disabled: !decision && mode === "guided",
                 title:
                   !decision && mode === "guided"
-                    ? "Finish the guided decision first."
+                    ? "Finish Guided mode to unlock Practice."
                     : "In Practice, the controls stay open after you have seen the incident once.",
               },
               {
@@ -677,7 +678,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                 disabled: !decision && mode === "guided",
                 title:
                   !decision && mode === "guided"
-                    ? "Finish the guided path first."
+                    ? "Finish Practice to unlock Challenge."
                     : "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers.",
               },
             ]}

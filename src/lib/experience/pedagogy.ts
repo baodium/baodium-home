@@ -242,7 +242,7 @@ export function selectPedagogyLesson(
         eyebrow: "",
         title: "Deploy the flag before anyone calls Recommendation",
         seeing:
-          "Product Page can call Recommendation only when the flag exposes the user. The shared pool lives in Recommendation, not on Product Page.",
+          "Product Page can call Recommendation only when the flag exposes the user. The shared pool is inside Recommendation, not on Product Page.",
         why: "With a feature flag, you stop new demand without rolling the code back.",
         next: "Deploy at 0% exposure.",
         tone: "calm",
