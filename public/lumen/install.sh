@@ -3,8 +3,9 @@
 #   curl -fsSL https://raw.githubusercontent.com/baodium/baodium-home/refs/heads/main/public/lumen/install.sh | bash
 set -euo pipefail
 
-PRIMARY="${LUMEN_UPDATE_BASE:-https://raw.githubusercontent.com/baodium/baodium-home/refs/heads/main/public/lumen}"
-FALLBACK="${LUMEN_UPDATE_FALLBACK:-https://cdn.jsdelivr.net/gh/baodium/baodium-home@main/public/lumen}"
+# jsDelivr is primary (GitHub raw caches aggressively). Override with LUMEN_UPDATE_BASE.
+PRIMARY="${LUMEN_UPDATE_BASE:-https://cdn.jsdelivr.net/gh/baodium/baodium-home@main/public/lumen}"
+FALLBACK="${LUMEN_UPDATE_FALLBACK:-https://raw.githubusercontent.com/baodium/baodium-home/refs/heads/main/public/lumen}"
 RELEASE_BASE="${LUMEN_RELEASE_BASE:-https://github.com/baodium/baodium-home/releases/download}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -16,7 +17,7 @@ echo "  ─────────────────────"
 MANIFEST="$TMP/latest.json"
 BASE="$PRIMARY"
 if ! curl -fsSL "$PRIMARY/latest.json" -o "$MANIFEST"; then
-  echo "  Primary channel failed — trying jsDelivr mirror…"
+  echo "  Primary channel failed — trying GitHub raw…"
   BASE="$FALLBACK"
   if ! curl -fsSL "$FALLBACK/latest.json" -o "$MANIFEST"; then
     echo "  ERROR: could not download latest.json from:"
@@ -24,6 +25,12 @@ if ! curl -fsSL "$PRIMARY/latest.json" -o "$MANIFEST"; then
     echo "    $FALLBACK"
     exit 1
   fi
+fi
+# Prefer the release-attached latest.json when present (always matches the binaries).
+REL_MANIFEST_URL="$(python3 -c 'import json,sys; j=json.load(open(sys.argv[1])); print((j.get("releaseBase") or "")+"/"+(j.get("tag") or "")+"/latest.json")' "$MANIFEST" 2>/dev/null || true)"
+if [[ -n "$REL_MANIFEST_URL" ]] && curl -fsSL "$REL_MANIFEST_URL" -o "$TMP/rel-latest.json"; then
+  mv "$TMP/rel-latest.json" "$MANIFEST"
+  echo "  Manifest: release channel"
 fi
 
 VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$MANIFEST" 2>/dev/null \
