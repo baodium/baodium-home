@@ -19,7 +19,7 @@ export const PRACTICE_LANGUAGES: {
     id: "typescript",
     label: "TypeScript",
     filename: "solution.ts",
-    note: "TypeScript runs in the browser from jsDelivr and progress stays with TypeScript.",
+    note: "TypeScript runs in the browser from jsDelivr. Progress stays with TypeScript.",
   },
   {
     id: "python",

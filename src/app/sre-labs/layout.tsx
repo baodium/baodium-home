@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { site } from "@/data/site";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL("https://labs.baodium.com"),
 };
-
 export default function SreLayout({ children }: { children: ReactNode }) {
   return children;
 }

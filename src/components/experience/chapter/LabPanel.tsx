@@ -62,28 +62,17 @@ function useStoredString(key: string) {
   return useSyncExternalStore(subscribeStore, getSnapshot, serverSnapshot);
 }
 
-function readJson(key: string): unknown {
+function readJson<T>(key: string): T | null {
   const raw = readStored(key);
   if (!raw) return null;
   try {
-    return JSON.parse(raw) as unknown;
+    return JSON.parse(raw) as T;
   } catch {
     return null;
   }
 }
 
-function isSession(value: unknown): value is Session {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
-  const row = value as Record<string, unknown>;
-  return (
-    typeof row.id === "string" &&
-    typeof row.url === "string" &&
-    typeof row.expires_at === "number" &&
-    typeof row.startedAt === "number"
-  );
-}
-
-function writeJson(key: string, value: unknown) {
+function writeJson(key: string, value: unknown | null) {
   try {
     if (value == null) window.localStorage.removeItem(key);
     else window.localStorage.setItem(key, JSON.stringify(value));
@@ -182,8 +171,7 @@ export function LabPanel({
     let cancel = false;
     const base = runnerBase(runnerUrl);
     const boot = async () => {
-      const storedRaw = readJson(SESSION_KEY);
-      const stored = isSession(storedRaw) ? storedRaw : null;
+      const stored = readJson<Session>(SESSION_KEY);
       const fresh = Boolean(stored && stored.expires_at * 1000 > Date.now() && stored.id && stored.url);
       if (fresh && stored) {
         try {
@@ -309,7 +297,7 @@ export function LabPanel({
       if (left <= 0) {
         writeJson(SESSION_KEY, null);
         setSession(null);
-        setNotice("Your lab session ended and your task progress is saved.");
+        setNotice("Your lab session ended. Your task progress is saved.");
         setPhase("idle");
       }
     }, 1000);
@@ -337,7 +325,7 @@ export function LabPanel({
       const current = parseProgress(readStored(PROGRESS_KEY));
       const completed = new Set(current.completed);
       if (Array.isArray(data.completed)) {
-        for (const id of data.completed) completed.add(id);
+        for (const id of data.completed) completed.add(Number(id));
       }
       if (data.type === "task-complete" && data.task != null) completed.add(Number(data.task));
       const lastTask =
@@ -490,10 +478,10 @@ export function LabPanel({
   return (
     <section className="text-[#241c18]" aria-label="The store">
       {notice ? <p className="mb-3 rounded-lg bg-[#f6f1ea] px-3 py-2 text-sm">{notice}</p> : null}
-      {phase === "boot" ? <p className="text-sm text-[#6f625a]">Checking lab availability</p> : null}
+      {phase === "boot" ? <p className="text-sm text-[#6f625a]">Checking lab availability…</p> : null}
       {phase === "idle" ? (
         <div className="rounded-2xl border border-[#e6ddd2] bg-[#fffdf9] p-7 sm:p-8">
-          <p className="font-mono text-[0.75rem] text-[#b4532a]">The store</p>
+          <p className="font-mono text-[0.75rem] uppercase tracking-[0.14em] text-[#b4532a]">The store</p>
           <h2 className="mt-3 font-serif text-[1.7rem] leading-snug tracking-[-0.02em]">A private copy of the store</h2>
           <p className="mt-4 text-lg leading-relaxed text-[#3d322c]">
             The product page calls Recommendation Service. Each lookup borrows one of 40 connections.

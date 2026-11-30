@@ -50,7 +50,6 @@ import {
   pedagogyOf,
   type SreTelemetryLab,
 } from "@/lib/sre/pedagogy";
-import { defined } from "@/lib/strict";
 
 export type SreLabId = SreTelemetryLab;
 type Mode = "guided" | "practice" | "challenge";
@@ -76,7 +75,7 @@ const MODES = [
   {
     id: "challenge" as const,
     label: "Challenge",
-    title: "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers.",
+    title: "Challenge starts mid-incident. The prompt does not name the fix. A pass comes from the numbers.",
   },
 ];
 
@@ -269,7 +268,7 @@ export function SreExperience({ lab }: { lab: SreLabId }) {
                   <>
                     {" "}
                     Completion saved in this browser.{" "}
-                    <Link href="/sre-labs">Back to lessons</Link>
+                    <Link href="/sre-labs">Back to guided lessons →</Link>
                   </>
                 ) : null}
               </motion.p>
@@ -280,7 +279,7 @@ export function SreExperience({ lab }: { lab: SreLabId }) {
           <>
             {mode === "guided" ? (
               <div className="exp-panel">
-                <p className="font-mono text-[0.68rem] text-[color:var(--exp-faint)]">
+                <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
                   Step {step + 1} of {guided.total}
                 </p>
                 <div className="step-meter" aria-hidden="true">
@@ -409,7 +408,7 @@ function PracticeRail({
   return (
     <div className="exp-panel space-y-4">
       <div>
-        <p className="font-mono text-[0.68rem] text-[color:var(--exp-faint)]">
+        <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
           Your objective
         </p>
         <p className="mt-1 text-sm leading-relaxed text-[color:var(--exp-fg)]">
@@ -417,7 +416,7 @@ function PracticeRail({
         </p>
       </div>
       <div>
-        <p className="font-mono text-[0.68rem] text-[color:var(--exp-faint)]">
+        <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
           Getting started
         </p>
         <p className="mt-1 text-sm leading-relaxed text-[color:var(--exp-muted)]">
@@ -631,7 +630,7 @@ function AlertPicker({
       <p className="text-sm leading-relaxed text-[color:var(--exp-muted)]">
         {lab === "analytics"
           ? "Run scenes on the rule board, including late batches. Then name which situation deserves a page under the burn-rate rule."
-          : "Name the situation that deserves a page under the burn-rate rule."}
+          : "Which situation deserves a page under the burn-rate rule?"}
       </p>
       <div className="flex flex-col gap-2">
         {pageRows.map(([id, label]) => (
@@ -1026,7 +1025,7 @@ function apiGuided(input: GuidedInput) {
   const story = serviceStory(input.lab);
   const steps = [
     {
-      title: `${articleLabel(story.noun)} tracks request path latency rather than the host`,
+      title: `${articleLabel(story.noun)} is the journey, not the host`,
       ready: input.controls.journey === "checkout",
       body: (
         <>
@@ -1294,7 +1293,7 @@ function sloGuided(input: GuidedInput) {
   const story = serviceStory(input.lab);
   const steps = [
     {
-      title: `${articleLabel(story.noun)} tracks request path latency rather than the CPU`,
+      title: `${articleLabel(story.noun)} is the journey, not the CPU`,
       ready: input.controls.journey === "checkout",
       body: (
         <>
@@ -1395,7 +1394,7 @@ function alertGuided(input: GuidedInput) {
       body: (
         <p>
           This rule pages when CPU stays over 80%. Run the spike.{" "}
-          {defined(story.plural[0]).toUpperCase() + story.plural.slice(1)} are still
+          {story.plural[0].toUpperCase() + story.plural.slice(1)} are still
           succeeding. The page fires because the host is busy, not because a{" "}
           {story.client.toLowerCase()} is stuck.
         </p>
@@ -1639,7 +1638,7 @@ function objective(lab: SreLabId, mode: Mode): string {
   return mode === "challenge"
     ? `Something paged. From the ${story.product.toLowerCase()} telemetry, decide whether a ${story.client.toLowerCase()} is failing badly enough to wake someone.`
     : lab === "analytics"
-      ? `Choose the burn-rate alert, then name the situation that deserves a page: sustained warehouse rejects rather than a busy warehouse alone.`
+      ? `Choose the burn-rate alert, then name the situation that deserves a page: sustained warehouse rejects, not a busy warehouse alone.`
       : `Choose the burn-rate alert, then name the situation that deserves a page: the sustained ${story.noun} failure.`;
 }
 

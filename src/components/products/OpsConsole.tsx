@@ -14,26 +14,17 @@ const TABS: { id: ConsoleTab; label: string }[] = [
   { id: "logs", label: "Logs" },
   { id: "traces", label: "Traces" },
   { id: "code", label: "Code" },
-  { id: "releases", label: "Releases" },
+  { id: "releases", label: "Releases and config" },
 ];
 
 export function OpsConsole({
   runtime,
   config,
-  tab: controlledTab,
-  onTabChange,
 }: {
   runtime: LabRuntime;
   config?: ReactNode;
-  tab?: ConsoleTab;
-  onTabChange?: (tab: ConsoleTab) => void;
 }) {
-  const [uncontrolledTab, setUncontrolledTab] = useState<ConsoleTab>("overview");
-  const tab = controlledTab ?? uncontrolledTab;
-  const setTab = (next: ConsoleTab) => {
-    onTabChange?.(next);
-    if (controlledTab === undefined) setUncontrolledTab(next);
-  };
+  const [tab, setTab] = useState<ConsoleTab>("overview");
   const [traceId, setTraceId] = useState<string | null>(null);
   const [logQuery, setLogQuery] = useState("");
   const openTrace = (id: string) => {
@@ -111,7 +102,7 @@ function Overview({ runtime, onSearch }: { runtime: LabRuntime; onSearch: (query
             <ul className="pl-events">
               {top.map(([key, count]) => (
                 <li key={key}>
-                  <button type="button" onClick={() => { const code = key.split(": ")[1]?.split(" (")[0]; if (code) onSearch(code); }}>
+                  <button type="button" onClick={() => onSearch(key.split(": ")[1].split(" (")[0])}>
                     {key}
                   </button>
                   <strong>{count}</strong>
@@ -157,7 +148,6 @@ function Logs({
   const rows: LogLine[] = [];
   for (let i = source.length - 1; i >= 0 && rows.length < 250; i--) {
     const line = source[i];
-    if (!line) continue;
     if (line.t > runtime.now) continue;
     if (service !== "all" && line.service !== service) continue;
     if (level === "error" && line.level !== "error") continue;
@@ -232,7 +222,7 @@ function Logs({
           </li>
         ))}
       </ol>
-      {!rows.length ? <p className="pl-empty">No lines match; clear the search or widen the level.</p> : null}
+      {!rows.length ? <p className="pl-empty">No lines match. Clear the search or widen the level.</p> : null}
     </div>
   );
 }
@@ -246,7 +236,6 @@ function Traces({ runtime, selected, select }: { runtime: LabRuntime; selected: 
   const list: Trace[] = [];
   for (let i = traces.length - 1; i >= 0 && list.length < 120; i--) {
     const trace = traces[i];
-    if (!trace) continue;
     if (trace.t > runtime.now) continue;
     if (filter === "errors" && !trace.error) continue;
     if (filter === "slow" && trace.duration < slowAt) continue;
@@ -329,7 +318,7 @@ function Waterfall({ trace, back }: { trace: Trace; back: () => void }) {
     <div className="pl-waterfall">
       <div className="pl-toolbar">
         <button type="button" className="pl-ghost" onClick={back}>
-           from  All traces
+          ← All traces
         </button>
         <p>
           <strong>{trace.name}</strong> at {clock(trace.t)}, {trace.duration >= 1000 ? `${(trace.duration / 1000).toFixed(2)} s` : `${Math.round(trace.duration)} ms`}

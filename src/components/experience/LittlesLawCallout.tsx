@@ -8,7 +8,7 @@ import type { EngineSnapshot } from "@/lib/experience/types";
 
 export function LittlesLawCallout({
   snap,
-  reducedMotion = false,
+  reducedMotion,
 }: {
   snap: EngineSnapshot;
   reducedMotion?: boolean;
@@ -25,7 +25,7 @@ export function LittlesLawCallout({
     <div className="exp-panel h-full">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-serif text-lg text-[color:var(--exp-fg)]">Little&apos;s Law</h3>
-        <p className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
+        <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
           L = λ × W
         </p>
       </div>
@@ -59,12 +59,12 @@ export function LittlesLawCallout({
         demand is ~{read.demand.toFixed(0)} connections ({formatLittles(littles)}). Utilization is {utilPct}%,
         from {read.busy} busy connections out of {read.poolSize}. Utilization stops at 100%.
         {over
-          ? " Offered demand is past the pool, so the extra requests wait. Busy connections stay at 40."
-          : " Offered demand fits in the pool, so waiters should stay near zero."}
+          ? " Offered demand is past the pool. The extra requests wait. Busy connections stay at 40."
+          : " Offered demand fits in the pool. Waiters should stay near zero."}
       </p>
 
       <div className="mt-4">
-        <div className="mb-1.5 flex justify-between font-mono text-[0.6rem] text-[color:var(--exp-faint)]">
+        <div className="mb-1.5 flex justify-between font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[color:var(--exp-faint)]">
           <span>Offered demand</span>
           <span>
             ≈{read.demand.toFixed(0)} / {read.poolSize}
@@ -85,13 +85,13 @@ export function LittlesLawCallout({
             title="Pool capacity (40)"
           />
           <span
-            className="pointer-events-none absolute -top-5 font-mono text-[0.68rem] text-[color:var(--exp-faint)]"
+            className="pointer-events-none absolute -top-5 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-[color:var(--exp-faint)]"
             style={{ left: `${capPct}%`, transform: "translateX(-50%)" }}
           >
             cap 40
           </span>
         </div>
-        <p className="mt-3 font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
+        <p className="mt-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
           Observed busy {read.busy} · demand ≈ {read.demand.toFixed(0)} · simulated
         </p>
         {over ? (
@@ -124,7 +124,7 @@ function Term({
       transition={{ duration: reducedMotion ? 0 : 0.28 }}
       className="rounded-lg border border-[color:var(--exp-line)] bg-[color:var(--exp-chip)] px-2.5 py-1.5"
     >
-      <p className="text-[0.68rem] text-[color:var(--exp-faint)]">
+      <p className="text-[0.68rem] uppercase tracking-[0.1em] text-[color:var(--exp-faint)]">
         {label}
       </p>
       <p

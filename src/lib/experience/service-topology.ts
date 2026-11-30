@@ -1,7 +1,7 @@
 /**
  * Chapter 1 service boundary.
  * Product Page never owns the pool: Recommendation acquires, then the DB.
- * Baseline stays Client  to  Product Page  to  Catalog.
+ * Baseline stays Client → Product Page → Catalog.
  */
 export const SERVICE_EDGES = [
   { id: "client-product", source: "client", target: "product", sourceHandle: "out", targetHandle: "in", kind: "shared" },

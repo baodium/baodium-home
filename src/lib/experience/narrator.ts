@@ -4,7 +4,7 @@ import type { EngineSnapshot } from "@/lib/experience/types";
 export type NarratorTone = "calm" | "warn" | "recover";
 
 export type NarratorFrame = {
-  /** Plain-English chain: Flag at 25%  to  …  to  waiters growing */
+  /** Plain-English chain: Flag at 25% → … → waiters growing */
   chain: string;
   /** Short segments for richer UI (optional rendering). */
   segments: string[];
@@ -83,10 +83,10 @@ export function narrateChapter1(snap: EngineSnapshot): NarratorFrame {
   let goodLooksLike: string;
   if (controls.featureDisabledForNew) {
     goodLooksLike =
-      "New recommendation calls have stopped while connections already held finish or time out. The query stays near 70 ms.";
+      "New recommendation calls have stopped. Connections already held finish or time out. The query stays near 70 ms.";
   } else if (read.waiting > 0) {
     goodLooksLike =
-      "Busy stays at 40. Pending is the queue for a connection; the flag stops new recommendation calls. A timeout only ends a wait that already started.";
+      "Busy stays at 40. Pending is the queue for a connection. The flag stops new recommendation calls. A timeout only ends a wait that already started.";
   } else if (read.utilization >= 0.85) {
     goodLooksLike =
       "The pool is nearly full. The next rise in exposure is what creates pending acquisitions.";
@@ -95,11 +95,11 @@ export function narrateChapter1(snap: EngineSnapshot): NarratorFrame {
       "The code is live and the cohort is empty. Raise exposure when you want product pages to call Recommendation.";
   } else {
     goodLooksLike =
-      "By Little's law, connections in use = arrival rate × mean hold time. Keep that below 40. When all 40 connections are in use, acquire wait rises while query time stays flat.";
+      "Arrivals times the hold should stay under 40. The query stays near its baseline. Acquire wait is the line that moves when the pool fills.";
   }
 
   return {
-    chain: segments.join("  to  "),
+    chain: segments.join(" → "),
     segments,
     tone,
     goodLooksLike,

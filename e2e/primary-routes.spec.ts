@@ -26,19 +26,19 @@ test.describe("primary routes", () => {
     });
   }
 
-  test("nav labels Book / Labs / Projects / News / About", async ({
+  test("nav labels Home / Book / Labs / Projects", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Primary" });
-    for (const label of ["Book", "Labs", "Projects", "News", "About"]) {
+    for (const label of ["Home", "Book", "Labs", "Projects"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
-    for (const label of ["Home", "SRE Labs", "Drills"]) {
+    for (const label of ["SRE Labs", "Drills", "About"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toHaveCount(0);
     }
-    await expect(page.getByRole("link", { name: "Baodium home" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Read Chapter 1 free" })).toHaveCount(2);
+    await expect(page.getByRole("link", { name: "Read the book for free" })).toHaveCount(1);
+    await expect(page.locator("#top").getByRole("link", { name: /Read the book for free/i })).toHaveCount(0);
   });
 });

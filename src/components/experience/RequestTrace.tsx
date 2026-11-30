@@ -7,7 +7,7 @@ import type { SimRequest } from "@/lib/experience/types";
 export function RequestTrace({
   req,
   now,
-  reducedMotion = false,
+  reducedMotion,
 }: {
   req: SimRequest | null;
   now: number;
@@ -37,7 +37,7 @@ export function RequestTrace({
       : req.cacheHit
         ? "Cache hit on the recommendation path. The lookup never acquired a pool slot, so it does not add to W."
         : waitMs > 5
-          ? "Most of this request’s extra latency is acquire wait spent beside the pool rather than inside the query."
+          ? "Most of this request’s extra latency is acquire wait, time spent beside the pool, not inside the query."
           : req.exposed
             ? "The database hold is the recommendation lookup on a shared connection. Catalog time is separate and does not occupy a slot."
             : "Baseline path: Product Page calls Catalog and releases. No recommendation query, no pool slot.";
@@ -46,7 +46,7 @@ export function RequestTrace({
     <div className="exp-panel">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-serif text-lg text-[color:var(--exp-fg)]">Request {req.id}</h3>
-        <p className="font-mono text-[0.65rem] text-[color:var(--exp-muted)]">
+        <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-muted)]">
           {req.phase} · {req.path}
           {req.timedOut ? " · timeout" : ""}
           {req.shed ? " · shed" : ""}
@@ -85,7 +85,7 @@ export function RequestTrace({
 function Metric({ label, value, hot }: { label: string; value: string; hot?: boolean }) {
   return (
     <div>
-      <dt className="font-mono text-[0.6rem] text-[color:var(--exp-faint)]">
+      <dt className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
         {label}
       </dt>
       <dd

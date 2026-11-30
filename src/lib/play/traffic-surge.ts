@@ -177,7 +177,7 @@ export function tickSurge(
     takeaway:
       "Both bars have to clear on the same stage: acquire p95 under 50 ms and rejections under 1 percent. The 400 lookups-per-second stage is the last one that clears both, and that is where the admission limit belongs.",
     debrief: `Limit ${limit.toFixed(0)}/s. Peak acquire p95 ${peakP95.toFixed(0)} ms. Worst rejection ${(worstReject * 100).toFixed(1)} percent.`,
-    before: "At 300 and 400 lookups a second both bars clear. Around 480 about 2 percent are rejected. With 560 lookups, 120 of 560 requests are rejected.",
+    before: "At 300 and 400 lookups a second both bars clear. At 480 about 2 percent are rejected. At 560, 120 of 560 requests are rejected.",
     after: won
       ? "The test stayed on the passing rows of the load-test table."
       : "The test included a stage the chapter already marks as failed.",

@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { AboutPageView } from "@/components/about/AboutPageView";
-import { Footer } from "@/components/site/Footer";
-import { Header } from "@/components/site/Header";
-import { aboutCopy } from "../../../content/copy/about";
+import { Footer } from "@/components/Footer";
+import { Navigation } from "@/components/Navigation";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: aboutCopy.kicker,
-  description: aboutCopy.metadataDescription,
+  title: "About",
+  description: `${site.credit}. engineer, philanthropist, and author. Baodium is his home for products and technical publishing.`,
   alternates: { canonical: `${site.url}/about` },
   openGraph: {
-    title: `${aboutCopy.kicker} · ${aboutCopy.h1}`,
-    description: aboutCopy.metadataDescription,
+    title: `About · ${site.credit}`,
+    description:
+      "Engineer, philanthropist, and author. Baodium is Adewale Obadimu’s home for products and technical publishing.",
     url: `${site.url}/about`,
   },
 };
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <Header />
-      <main id="main" className="site-main relative">
+      <Navigation />
+      <main id="main" className="relative">
         <AboutPageView />
       </main>
       <Footer />

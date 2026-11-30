@@ -34,7 +34,7 @@ export function ProductPreview({
       <div className="exp-storefront mt-4">
         {view.pending ? (
           <div className="px-4 py-4">
-            <p className="font-mono text-[0.72rem] font-semibold text-[color:var(--exp-faint)]">
+            <p className="font-mono text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[color:var(--exp-faint)]">
               get_product_page has not returned
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[color:var(--exp-muted)]">{view.note}</p>
@@ -42,7 +42,7 @@ export function ProductPreview({
         ) : (
           <>
             <div className="border-b border-[color:var(--exp-line)] px-4 py-3">
-              <p className="font-mono text-[0.72rem] font-semibold text-[color:var(--exp-faint)]">
+              <p className="font-mono text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[color:var(--exp-faint)]">
                 {view.recs === "idle" ? "No response yet" : "Returned by build_response"}
               </p>
               {view.hasProduct ? (
@@ -68,7 +68,7 @@ export function ProductPreview({
                   className="exp-recs-rail px-4 py-3"
                   initial={reduced ? false : { opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
-                  {...(reduced ? {} : { exit: { opacity: 0, height: 0 } })}
+                  exit={reduced ? undefined : { opacity: 0, height: 0 }}
                   transition={{ duration: reduced ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <p className="exp-kicker">Recommended for you</p>
@@ -85,7 +85,7 @@ export function ProductPreview({
                   className="border-t border-[color:color-mix(in_srgb,#1a2330_12%,#fff)] px-4 py-3 text-sm leading-relaxed text-[color:var(--exp-muted)]"
                   initial={reduced ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  {...(reduced ? {} : { exit: { opacity: 0 } })}
+                  exit={reduced ? undefined : { opacity: 0 }}
                   transition={{ duration: reduced ? 0 : 0.25 }}
                 >
                   {view.note}
@@ -113,7 +113,7 @@ function describeNext(snap: EngineSnapshot, flagOff: boolean): string {
   if (snap.controls.exposurePct <= 0) {
     return "The flag is on and exposure is 0%, so the next page stays on Catalog and takes no connection.";
   }
-  return `The flag admits ${snap.controls.exposurePct}% of users. Those calls take one of ${handler.poolSize} connections inside Recommendation, and the request waits for that call.`;
+  return `The flag lets ${snap.controls.exposurePct}% of users through. Those calls take one of ${handler.poolSize} connections inside Recommendation, and the page waits for that call.`;
 }
 
 function describePage(request: SimRequest | null): {
@@ -127,7 +127,7 @@ function describePage(request: SimRequest | null): {
       hasProduct: false,
       pending: false,
       recs: "idle",
-      note: "No response yet; run the handler. The page returns only after the calls in the listing finish.",
+      note: "No response yet. Run the handler. The page returns only after the calls in the listing finish.",
     };
   }
   if (request.phase === "waiting") {
@@ -144,7 +144,7 @@ function describePage(request: SimRequest | null): {
       hasProduct: false,
       pending: true,
       recs: "waiting",
-      note: `catalog_service.fetch has the product and the query is on ${slot}. The page stays open until that connection is released.`,
+      note: `catalog_service.fetch has the product. The query is on ${slot}. The page stays open until that connection is released.`,
     };
   }
   if (request.phase === "arriving") {
@@ -152,7 +152,7 @@ function describePage(request: SimRequest | null): {
       hasProduct: false,
       pending: true,
       recs: "waiting",
-      note: "catalog_service.fetch is running without taking a connection.",
+      note: "catalog_service.fetch is running. That lookup does not take a connection.",
     };
   }
   if (request.invokedRecommendation && request.phase === "done") {
@@ -171,13 +171,13 @@ function describePage(request: SimRequest | null): {
       hasProduct: request.fetchedCatalog,
       pending: false,
       recs: "absent",
-      note: "The shed gate skipped recommendation_service.get, so this response took no connection.",
+      note: "The shed gate skipped recommendation_service.get. This response took no connection.",
     };
   }
   return {
     hasProduct: request.fetchedCatalog,
     pending: false,
     recs: "absent",
-    note: "The flag check skipped recommendation_service.get, so this response took no connection.",
+    note: "The flag check skipped recommendation_service.get. This response took no connection.",
   };
 }

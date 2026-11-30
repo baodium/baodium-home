@@ -60,7 +60,7 @@ export function GameResultPanel({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduced ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
     >
-      {shareError ? <p role="alert" className="mb-3 text-sm text-[color:var(--drill-accent-text)]">Could not share this result; check your browser permissions and try again.</p> : null}
+      {shareError ? <p role="alert" className="mb-3 text-sm text-[color:var(--drill-accent-text)]">Could not share this result. Check your browser permissions and try again.</p> : null}
       <p className="font-serif text-2xl tracking-[-0.02em] text-[color:var(--drill-fg)]">
         {held ? "Objective met" : "Objective missed"}
       </p>
@@ -76,7 +76,7 @@ export function GameResultPanel({
               key={m.label}
               className="flex items-baseline justify-between gap-3 rounded-lg border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)] px-3 py-2"
             >
-              <span className="font-mono text-[0.72rem] text-[color:var(--drill-faint)]">
+              <span className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)]">
                 {m.label}
               </span>
               <span

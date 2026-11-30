@@ -32,9 +32,9 @@ export function challengeStatusCopy(status: ChallengeStatus): string {
     case "passed":
       return "Pending cleared and acquire time came off the queue.";
     case "failed":
-      return "Time ran out with acquisitions still pending; reset and change one control.";
+      return "Time ran out with acquisitions still pending. Reset and change one control.";
     case "running":
-      return "Live. Adjust the flag and exposure while watching pending acquisitions and acquire time.";
+      return "Live. Adjust the flag and exposure. Watch pending acquisitions and acquire time.";
     default:
       return "Start when you are ready.";
   }

@@ -8,13 +8,11 @@ import { LabPanel, useChapter1LabDone } from "@/components/experience/chapter/La
 import { Recap } from "@/components/experience/chapter/Recap";
 import { Stage } from "@/components/experience/chapter/Stage";
 import { StoryPanel, type PredictionId } from "@/components/experience/chapter/StoryPanel";
-import { chapter1Copy } from "../../../../content/copy/chapter1";
+import { LessonPlace } from "@/components/learning/LessonCraft";
+import { LessonSteps } from "@/components/learning/LessonSteps";
 import { ChapterSimEngine } from "@/lib/experience/ch01/sim";
 import { loadActProgress, saveActProgress } from "@/lib/experience/ch01/progress";
-import { markOpened, markPassed } from "@/lib/progress";
 import { usePrefersReducedMotion } from "@/lib/motion-prefs";
-
-const BOOK_LAB_PROGRESS_ID = "book-lab:chapter-1";
 
 type Step =
   | { kind: "beat"; index: number; act: string }
@@ -34,20 +32,18 @@ const PATH: Step[] = [
   { kind: "beat", index: 7, act: "recap" },
 ];
 
-/** Single progress model: chapter.acts titles (tabs + heading share this array). */
-const PROGRESS_STEPS = chapter.acts.map((act) => ({
-  id: act.id,
-  title: act.title,
-}));
+const ACT_LABELS: Record<string, string> = {
+  story: "Recommended for you",
+  feel: "The product page",
+  xray: "The recommendation call",
+  operate: "The pool",
+  act: "The flag",
+  deeper: "The store",
+  recap: "What you saw",
+};
 
 function firstCursor(actId: string) {
   const index = PATH.findIndex((step) => step.act === actId);
-  return index < 0 ? 0 : index;
-}
-
-function actIndexForCursor(cursor: number) {
-  const actId = PATH[cursor]?.act ?? PROGRESS_STEPS[0]?.id;
-  const index = PROGRESS_STEPS.findIndex((step) => step.id === actId);
   return index < 0 ? 0 : index;
 }
 
@@ -55,7 +51,7 @@ type ChapterProps = { killercodaUrl: string; runnerUrl: string; labUrl: string }
 function subscribeMounted() { return () => {}; }
 export function ChapterExperience(props: ChapterProps) {
   const mounted = useSyncExternalStore(subscribeMounted, () => true, () => false);
-  return mounted ? <ChapterSession {...props} /> : <article className="book-lesson p-12"><h1 className="lab-title text-3xl">A product-page change exhausts a 40-connection pool</h1></article>;
+  return mounted ? <ChapterSession {...props} /> : <article className="book-lesson p-12"><h1 className="lab-title text-3xl">The next page waits on a pool of 40</h1></article>;
 }
 function ChapterSession({ killercodaUrl, runnerUrl, labUrl }: ChapterProps) {
   const reduced = usePrefersReducedMotion();
@@ -100,11 +96,7 @@ function ChapterSession({ killercodaUrl, runnerUrl, labUrl }: ChapterProps) {
     reducedRef.current = reduced;
   }, [playing, speed, view, reduced]);
 
-  useEffect(() => {
-    saveActProgress({ cursor, prediction });
-    markOpened(BOOK_LAB_PROGRESS_ID);
-    if (cursor >= PATH.length - 1) markPassed(BOOK_LAB_PROGRESS_ID);
-  }, [cursor, prediction]);
+  useEffect(() => { saveActProgress({ cursor, prediction }); }, [cursor, prediction]);
 
   useEffect(() => {
     const step = PATH[cursor];
@@ -173,25 +165,19 @@ function ChapterSession({ killercodaUrl, runnerUrl, labUrl }: ChapterProps) {
     }
   };
 
-  const progressIndex = actIndexForCursor(cursor);
-  const progressStep = PROGRESS_STEPS[progressIndex] ?? PROGRESS_STEPS[0];
-  const progressTotal = PROGRESS_STEPS.length;
-
   return (
     <article className="book-lesson" onKeyDown={onKeyDown}>
       <header className="mx-auto max-w-[1240px] px-6 pb-2 pt-2 sm:px-10">
-        <p className="lesson-place">
-          Book labs · Chapter {chapter.number}: Resource contention in production · About 20 min
+        <LessonPlace course="Book labs" index={1} total={2} minutes={20} />
+        <p className="mt-1 text-[1.05rem] leading-relaxed text-[#3e342c]">
+          Chapter {chapter.number}, {chapter.title}.
         </p>
-        <h1 className="lab-title mt-3 max-w-[18em] text-[clamp(2.15rem,3.4vw,3.05rem)] leading-[1.22] tracking-[-0.02em] text-[#241c18]">
-          A product-page change exhausts a 40-connection pool
+        <h1 className="lab-title mt-3 max-w-[16em] text-[clamp(2.15rem,3.4vw,3.05rem)] leading-[1.22] tracking-[-0.02em] text-[#241c18]">
+          The next page waits on a pool of 40
         </h1>
-        <p className="book-step-count mt-3" aria-live="polite">
-          Step {progressIndex + 1} of {progressTotal}: {progressStep?.title ?? ""}
-        </p>
       </header>
-      <nav className="mx-auto flex max-w-[1240px] flex-wrap gap-2 px-6 pt-4 sm:px-10" aria-label="Steps">
-        {PROGRESS_STEPS.map((act, index) => {
+      <nav className="mx-auto flex max-w-[1240px] flex-wrap gap-2 px-6 pt-4 sm:px-10" aria-label="Acts">
+        {chapter.acts.map((act, index) => {
           const current = act.id === actId;
           const done = firstCursor(act.id) < cursor || (act.id === "deeper" && labDone);
           return (
@@ -199,11 +185,6 @@ function ChapterSession({ killercodaUrl, runnerUrl, labUrl }: ChapterProps) {
               key={act.id}
               type="button"
               aria-current={current ? "true" : undefined}
-              aria-label={
-                done
-                  ? `Step ${index + 1}: ${act.title}, completed`
-                  : `Step ${index + 1}: ${act.title}`
-              }
               className={`rounded-full border px-4 py-2 text-base ${
                 current
                   ? "border-[#241c18] bg-[#241c18] text-white"
@@ -211,10 +192,8 @@ function ChapterSession({ killercodaUrl, runnerUrl, labUrl }: ChapterProps) {
               }`}
               onClick={() => setCursor(firstCursor(act.id))}
             >
-              {index + 1}. {act.title}
-              {done ? (
-                <span className="ml-1 inline-block h-2 w-2 rounded-full bg-[color:var(--ok,#2f7d4f)]" aria-hidden="true" />
-              ) : null}
+              {index + 1}. {ACT_LABELS[act.id] ?? act.title}
+              {done ? <span className="text-[#2f7d4f]"> ✓</span> : null}
             </button>
           );
         })}
@@ -295,7 +274,7 @@ function ChapterSession({ killercodaUrl, runnerUrl, labUrl }: ChapterProps) {
                   : "The same product page, on real services.",
               body_md:
                 actId === "operate"
-                  ? "Flag exposure is at 100%. Product Page calls Recommendation Service, and every lookup waits on the pool.\n\nWork the pool from this state. The story stays here."
+                  ? "The flag is at 100%. The product page calls Recommendation Service, and every lookup waits on the pool.\n\nWork the pool from this state. The story stays here."
                   : "The product page calls Recommendation Service. Every lookup waits on the pool of 40. Start the store and turn the flag on.",
               view: "xray",
               target: 1,
@@ -316,7 +295,6 @@ function ChapterSession({ killercodaUrl, runnerUrl, labUrl }: ChapterProps) {
           onJump={go}
           index={cursor}
           total={PATH.length}
-          showStepDots={false}
           backDisabled={cursor === 0}
           nextLabel={cursor === PATH.length - 1 ? "Start over" : "Next"}
         />
@@ -324,16 +302,14 @@ function ChapterSession({ killercodaUrl, runnerUrl, labUrl }: ChapterProps) {
       </div>
       )}
       <div className="mx-auto max-w-[1240px] px-6 pb-12 sm:px-10">
-        <section aria-label="Takeaways">
-          <h2 className="lab-title text-xl">What the numbers showed</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-[1.02rem] leading-relaxed text-[#3e342c]">
-            <li>{chapter1Copy.requestsWaited}</li>
-            <li>
-              At 1% rollout, personalised traffic alone kept all 40 connections busy.
-            </li>
-            <li>The flag stops new lookups while connections already held still finish.</li>
-          </ul>
-        </section>
+        <LessonSteps
+          label="After the lesson"
+          beats={[
+            { title: "Requests waited for a connection. The SQL stayed fast.", body: "" },
+            { title: "One percent of customers can still fill one pool of 40.", body: "" },
+            { title: "The flag stops new lookups. Connections already held still finish.", body: "" },
+          ]}
+        />
       </div>
     </article>
   );

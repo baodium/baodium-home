@@ -7,7 +7,7 @@ export function GoDeeperCard({ url, unavailable = false }: { url: string; unavai
       <p className="mt-4 max-w-[42rem] text-lg leading-relaxed text-[#3d322c]">
         {unavailable
           ? "This page will not start a machine here. Start the store on your own machine. The product page still calls Recommendation Service, and that call still waits on the pool of 40."
-          : "The product page calls Recommendation Service, and each lookup borrows one of 40 connections. Start the store and turn the flag on."}
+          : "The product page calls Recommendation Service. Each lookup borrows one of 40 connections. Start the store and turn the flag on."}
       </p>
       {url ? (
         <a

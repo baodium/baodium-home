@@ -77,7 +77,7 @@ export function DrillPreview({
       />
 
       <p
-        className={`font-mono ${titleSize} text-[color:var(--drill-muted,#3a4656)]`}
+        className={`font-mono ${titleSize} uppercase tracking-[0.14em] text-[color:var(--drill-muted,#3a4656)]`}
       >
         {preview.caption}
       </p>
@@ -107,13 +107,13 @@ function Metric({
   return (
     <div className={emphasize ? "min-w-0 flex-1" : "min-w-0 shrink-0 text-right"}>
       <p
-        className={`font-mono ${titleSize} text-[color:var(--drill-muted,#3a4656)]`}
+        className={`font-mono ${titleSize} uppercase tracking-[0.14em] text-[color:var(--drill-muted,#3a4656)]`}
       >
         {label}
       </p>
       <motion.p
         className={`mt-1 font-serif tabular-nums tracking-[-0.03em] ${valueSize} ${toneClass[tone]}`}
-        {...(run ? { animate: { opacity: [0.7, 1, 0.85, 1] } } : {})}
+        animate={run ? { opacity: [0.7, 1, 0.85, 1] } : undefined}
         transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay }}
       >
         {value}
@@ -197,7 +197,7 @@ function Sparkline({
           cy={last.y}
           r="3.5"
           className={barClass[tone]}
-          {...(run ? { animate: { opacity: [0.5, 1, 0.5] } } : {})}
+          animate={run ? { opacity: [0.5, 1, 0.5] } : undefined}
           transition={{ duration: 1.6, repeat: Infinity }}
         />
       </svg>

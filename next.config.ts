@@ -1,21 +1,34 @@
 import type { NextConfig } from "next";
-import { nextPathRedirects, nextPathRewrites } from "./src/lib/redirects";
 
 const nextConfig: NextConfig = {
   reactCompiler: false,
-  rewrites() {
-    // afterFiles so public/book/figures and other static /book assets win over
-    // the /book → /system-design page rewrite.
+  async rewrites() {
     return {
-      beforeFiles: [],
-      afterFiles: nextPathRewrites(),
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "host", value: "labs.baodium.com" }],
+          destination: "/labs",
+        },
+      ],
+      afterFiles: [],
       fallback: [],
     };
   },
-  redirects() {
-    return nextPathRedirects();
+  async redirects() {
+    return ["baodium.com", "www.baodium.com"].flatMap((host) => [{
+      source: "/labs",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://labs.baodium.com/",
+      permanent: true,
+    }, {
+      source: "/sre-labs/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://labs.baodium.com/sre-labs/:path*",
+      permanent: true,
+    }]);
   },
-  headers() {
+  async headers() {
     return [
       {
         source: "/workers/sre-python.mjs",

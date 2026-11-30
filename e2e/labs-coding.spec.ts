@@ -1,56 +1,33 @@
 import { expect, test } from "@playwright/test";
 import problems from "../src/lib/labs/coding-problems.json";
 
-test("labs domain redirects to apex while the main homepage stays separate", async ({
+test("labs domain serves the hub while the main homepage stays separate", async ({
   request,
 }) => {
-  const hub = await request.get("/", {
-    headers: {
-      host: "labs.baodium.com",
-      "x-forwarded-host": "labs.baodium.com",
-    },
-    maxRedirects: 0,
-  });
-  expect([301, 308]).toContain(hub.status());
-  expect(hub.headers().location).toBe("https://baodium.com/labs");
+  const hub = await request.get("/", { headers: { host: "labs.baodium.com" } });
+  expect(hub.ok()).toBe(true);
+  expect(await hub.text()).toContain("Practice production engineering on three working products.");
   const redirect = await request.get("/sre-labs/coding", {
+    headers: { host: "baodium.com" },
     maxRedirects: 0,
   });
-  expect([301, 308]).toContain(redirect.status());
-  expect(redirect.headers().location).toBe("/labs/exercises");
+  expect(redirect.status()).toBe(308);
+  expect(redirect.headers().location).toBe(
+    "https://labs.baodium.com/sre-labs/coding",
+  );
   const home = await request.get("/");
-  expect(await home.text()).toContain("Read Chapter 1 free");
+  expect(await home.text()).toContain("Read the book for free");
 });
 
-test("coding roadmap lists distinct functions with mode and language switches", async ({
-  page,
-}) => {
-  await page.goto("/labs/exercises");
-  await expect(page.locator(".coding-roadmap-group li")).toHaveCount(20);
+test("coding roadmap filters and links to real exercises", async ({ page }) => {
+  await page.goto("/sre-labs/coding");
+  await expect(page.locator(".coding-roadmap-group li")).toHaveCount(36);
   await page.getByLabel("Find an exercise").fill("token");
   await expect(page.locator(".coding-roadmap-group li")).toHaveCount(1);
   await page.getByRole("link", { name: /A token bucket/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "A token bucket",
   );
-  await expect(
-    page.getByRole("group", { name: "Exercise mode" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Write", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
-  await expect(
-    page.getByRole("group", { name: "Practice language" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Go", exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "TypeScript", exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Python", exact: true }),
-  ).toBeVisible();
 });
 
 test("real Python executes examples and full checks, saves drafts and reports edits", async ({
@@ -100,7 +77,7 @@ test("real Python executes examples and full checks, saves drafts and reports ed
   await expect(
     page.getByRole("textbox", { name: "Python solution editor" }),
   ).toHaveValue(problem.starter);
-  await page.goto("/labs/exercises");
+  await page.goto("/sre-labs/coding");
   await page.getByLabel("Progress", { exact: true }).selectOption("Passed");
   await expect(page.locator(".coding-roadmap-group li")).toHaveCount(1);
 });

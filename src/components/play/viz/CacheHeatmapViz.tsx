@@ -32,7 +32,7 @@ export function CacheHeatmapViz({
     <div className="overflow-hidden rounded-2xl border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)]">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[color:var(--drill-line)] px-4 py-3 sm:px-5">
         <div>
-          <p className="font-mono text-[0.72rem] text-[color:var(--drill-faint)]">
+          <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)]">
             product-metadata:v1
           </p>
           <p className="mt-1 max-w-xl text-sm text-[color:var(--drill-muted)]">
@@ -48,7 +48,7 @@ export function CacheHeatmapViz({
         viewBox="0 0 640 168"
         className="h-auto w-full"
         role="img"
-        aria-label={`Product metadata key with ${inFlightMisses} catalog reads and ${waitingOnFill} readers turned away.`}
+        aria-label={`Product metadata key. Catalog reads ${inFlightMisses}. Readers turned away ${waitingOnFill}.`}
       >
         {Array.from({ length: shown }, (_, i) => {
           const x = 36 + i * 28;
@@ -79,11 +79,11 @@ export function CacheHeatmapViz({
 
       <div className="border-t border-[color:var(--drill-line)] px-4 py-3 text-[0.75rem] leading-relaxed text-[color:var(--drill-muted)] sm:px-5">
         {fresh
-          ? "The entry is inside its TTL, so Catalog is not called."
+          ? "The entry is inside its TTL. Catalog is not called."
           : !permit
-            ? `try_acquire returned nothing and ${waitingOnFill} readers got source_read_limit.`
+            ? `try_acquire returned nothing. ${waitingOnFill} readers got source_read_limit.`
             : singleflight
-              ? "The readers share one loader so Catalog sees one read."
+              ? "The readers share one loader. Catalog sees one read."
               : `${inFlightMisses} readers each call catalog_db.fetch_metadata for this missed key.`}
       </div>
     </div>

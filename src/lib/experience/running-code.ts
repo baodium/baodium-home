@@ -103,9 +103,7 @@ function choiceEdit(
 }
 
 function line(spans: RunSpan[], runs: boolean, walk = false, select?: RunLine["select"]): RunLine {
-  const base = { spans, runs, walk: walk && runs };
-  if (runs || select === undefined) return base;
-  return { ...base, select };
+  return { spans, runs, walk: walk && runs, select: runs ? undefined : select };
 }
 
 function light(title: string, lines: RunLine[], trace: RunTrace[], elapsed: number, reduced: boolean): RunningProgram {
@@ -256,7 +254,7 @@ export function fraudProgram(input: FraudInput, elapsed: number, reduced: boolea
       ]
     : [
         { label: "Child deadline", detail: `${input.childMs.toFixed(0)} ms` },
-        { label: "Deferred", detail: "The call does not start and the provider is idle." },
+        { label: "Deferred", detail: "The call does not start. The provider is idle." },
       ];
   return light("reserve_fraud_call", lines, trace, elapsed, reduced);
 }
@@ -490,14 +488,14 @@ export function chapter1Call(input: {
   skipReason: "flag" | "listing" | "shed" | null;
 }): RunningProgram {
   const catalogDetail = input.callsCatalog
-    ? "Ran on Product Page and does not take a pool slot."
+    ? "Ran on Product Page. It does not take a pool slot."
     : "That line is not in the handler, so this response has no product.";
   const recDetail = !input.callsRecommendation
     ? "The handler does not call recommendation_service.get, so no connection is taken."
     : input.skipReason === "flag"
-      ? "The flag stopped this call, so no connection is taken."
+      ? "The flag stopped this call. No connection is taken."
       : input.skipReason === "shed"
-        ? "The shed gate skipped the call, so no connection is taken."
+        ? "The shed gate skipped the call. No connection is taken."
         : !input.acquiresPool
           ? "The call is in the handler, and it is not taking a connection."
           : input.phase === "waiting"

@@ -4,9 +4,9 @@ import { ArrowRight, Download } from "lucide-react";
 import { OBSERVABILITY_COURSE } from "@/lib/sre/observability-course";
 import { SreChrome } from "@/components/sre/SreChrome";
 export const metadata: Metadata = {
-  title: "Local lab",
+  title: "Hands-on observability course",
   description:
-    "Run Express and FastAPI services with Prometheus, Grafana, OpenTelemetry and Jaeger via Docker or Codespaces.",
+    "Run Express and FastAPI services with Prometheus, Grafana, OpenTelemetry and Jaeger. Eight actionable labs with evidence checkpoints.",
   alternates: { canonical: "/sre-labs/observability" },
 };
 export default function CourseOverview() {
@@ -14,8 +14,8 @@ export default function CourseOverview() {
     <SreChrome>
       <section className="course-overview">
         <header>
-          <p className="product-eyebrow">Local lab</p>
-          <h1>Run Express and FastAPI with Prometheus, Grafana and Jaeger on your own machine.</h1>
+          <p className="product-eyebrow">Hands-on course</p>
+          <h1>Run the payments stack on your own machine.</h1>
           <p>
             Generate requests, inspect the signals, introduce a fault, then
             confirm recovery in the numbers.
@@ -40,14 +40,14 @@ export default function CourseOverview() {
           <p className="product-eyebrow">Recommended, in the browser</p>
           <h2 id="workspace-title">Launch the tools in GitHub Codespaces</h2>
           <p>Create your own workspace from the repository. Its startup task builds the five-service lab and verifies real telemetry. Wait for “Workspace ready” in the creation log, then use the Ports tab to open Grafana, Prometheus and Jaeger. Run exercise commands in labs/observability.</p>
-          <a className="product-button" href="https://codespaces.new/baodium/baodium-home?ref=main" target="_blank" rel="noopener noreferrer">Create SRE workspace<span className="sr-only"> (opens in a new tab)</span></a>
-          <p>Requires GitHub and available Codespaces quota or billing. First startup takes several minutes, so keep forwarded ports private. When finished, run node lab.mjs down, then stop or delete the Codespace in GitHub to release compute and storage. Local Docker remains available through the download.</p>
+          <a className="product-button" href="https://codespaces.new/baodium/baodium-home?ref=main" target="_blank" rel="noopener noreferrer">Create SRE workspace ↗<span className="sr-only"> (opens in a new tab)</span></a>
+          <p>Requires GitHub and available Codespaces quota or billing. First startup takes several minutes. Keep forwarded ports private. When finished, run node lab.mjs down, then stop or delete the Codespace in GitHub to release compute and storage. Local Docker remains available through the download.</p>
         </section>
         <div className="course-overview-facts">
           <div>
             <strong>What runs</strong>
             <p>
-              Express checkout  to  FastAPI payment. Prometheus scrapes metrics.
+              Express checkout → FastAPI payment. Prometheus scrapes metrics.
               Grafana queries them. OpenTelemetry exports spans to Jaeger. Both
               services write structured JSON logs.
             </p>

@@ -33,7 +33,7 @@ export function AdmissionQueueViz({
     <div className="overflow-hidden rounded-2xl border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)]">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[color:var(--drill-line)] px-4 py-3 sm:px-5">
         <div>
-          <p className="font-mono text-[0.72rem] text-[color:var(--drill-faint)]">
+          <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)]">
             Load-test stages
           </p>
           <p className="mt-1 max-w-xl text-sm text-[color:var(--drill-muted)]">
@@ -49,7 +49,7 @@ export function AdmissionQueueViz({
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full"
         role="img"
-        aria-label={`Load test stages at ${stage.toFixed(0)} lookups per second with admission limit ${limit.toFixed(0)}, acquire p95 ${p95.toFixed(0)} milliseconds, and rejections ${(reject * 100).toFixed(1)} percent.`}
+        aria-label={`Load test stages. Current stage ${stage.toFixed(0)} lookups per second. Admission limit ${limit.toFixed(0)}. Acquire p95 ${p95.toFixed(0)} milliseconds. Rejections ${(reject * 100).toFixed(1)} percent.`}
       >
         <line
           x1={PAD.l}

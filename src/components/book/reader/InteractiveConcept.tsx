@@ -42,7 +42,7 @@ export function InteractiveConcept({ concept }: { concept: InteractiveConceptDef
                   </span>
                 </span>
                 <span aria-hidden="true" className="book-interactive-concept__arrow">
-                   to 
+                  →
                 </span>
               </Link>
             </li>

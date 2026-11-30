@@ -74,26 +74,26 @@ export const OBSERVABILITY_COURSE: CourseLesson[] = [
           "Send bounded concurrent traffic through checkout and payment. The CLI reports successful and failed HTTP responses and the final trace ID.",
         command: "node lab.mjs traffic 15",
         expect:
-          "Successful requests in the default healthy configuration; every finished request increments the checkout counter.",
+          "Successful requests in the default healthy configuration. Every finished request increments the checkout counter.",
       },
       {
         title: "Inspect the exposition endpoint",
         instruction:
-          "Open localhost:4319/metrics, find baodium_checkout_requests_total, baodium_checkout_active_requests and baodium_checkout_duration_seconds_bucket, then repeat traffic while watching the gauge.",
+          "Open localhost:4319/metrics. Find baodium_checkout_requests_total, baodium_checkout_active_requests and baodium_checkout_duration_seconds_bucket. Repeat traffic while watching the gauge.",
         expect:
           "The counter is cumulative, the gauge can return to zero, and histogram buckets count observed durations in seconds.",
       },
       {
         title: "Read the counter, the gauge, and the histogram in code",
         instruction:
-          "Open checkout/app.mjs in the downloaded kit and locate requests.inc, active.inc/dec and latency.startTimer. HTTP status is a bounded metric label; trace IDs appear in logs rather than metric labels.",
+          "Open checkout/app.mjs in the downloaded kit. Locate requests.inc, active.inc/dec and latency.startTimer. HTTP status is a bounded metric label; trace IDs appear in logs rather than metric labels.",
         expect:
           "All three measurements surround the same real outbound payment request, including error and timeout paths.",
       },
     ],
     checkpoint: "node lab.mjs verify metrics",
     checkpointMeaning:
-      "Generates requests and checks that Prometheus has scraped a positive completed-request counter. The metric-type explanation is your own interpretation rather than an automatic score.",
+      "Generates requests and checks that Prometheus has scraped a positive completed-request counter. The metric-type explanation is your own interpretation, not an automatic score.",
     hint: "Prometheus scrapes every two seconds. No samples yet is different from zero requests. A request counter is not the number currently in flight.",
     challenge:
       "Explain why a trace ID should not become a label on the request counter.",
@@ -123,7 +123,7 @@ export const OBSERVABILITY_COURSE: CourseLesson[] = [
           "Make every third payment fail and add 100 ms of work, then generate 30 seconds of traffic. Checkout returns a failed response for failed payment calls.",
         command: "node lab.mjs fault errors\nnode lab.mjs traffic 30",
         expect:
-          "A mix of successful and failed real HTTP responses. This changes telemetry rather than a chart fixture.",
+          "A mix of successful and failed real HTTP responses. This changes telemetry, not a chart fixture.",
       },
       {
         title: "Divide failed requests by all requests",

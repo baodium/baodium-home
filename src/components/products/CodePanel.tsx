@@ -1,31 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
-import type { Extension } from "@codemirror/state";
+import { EditorView } from "@codemirror/view";
 import { runChecks, type TestRow } from "@/lib/products/code";
 import { loadDraft, saveDraft } from "@/lib/products/progress";
 import type { LabRuntime } from "@/lib/products/runtime";
 
-type Step = {
-  id: "build" | "tests" | "canary" | "rollout";
-  label: string;
-  state: "waiting" | "running" | "passed" | "failed";
-  detail?: string | undefined;
-};
-type Session = {
-  draft: string;
-  results?: TestRow[] | undefined;
-  compileError?: string | undefined;
-  steps?: Step[] | undefined;
-  busy?: "tests" | "deploy" | undefined;
-};
+type Step = { id: "build" | "tests" | "canary" | "rollout"; label: string; state: "waiting" | "running" | "passed" | "failed"; detail?: string };
+type Session = { draft: string; results?: TestRow[]; compileError?: string; steps?: Step[]; busy?: "tests" | "deploy" };
 
 const sessions = new WeakMap<LabRuntime, Session>();
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-const jsExtensions: Extension[] = [javascript()];
-const textExtensions: Extension[] = [];
+const jsExtensions = [javascript(), EditorView.lineWrapping];
+const textExtensions = [EditorView.lineWrapping];
 
 export function CodePanel({ runtime }: { runtime: LabRuntime }) {
   const host = runtime.code;
@@ -69,24 +58,12 @@ export function CodePanel({ runtime }: { runtime: LabRuntime }) {
     ];
     const set = (id: Step["id"], patch: Partial<Step>) => {
       const index = steps.findIndex((step) => step.id === id);
-      const current = steps[index];
-      if (!current) return;
-      steps[index] = { ...current, ...patch };
+      steps[index] = { ...steps[index], ...patch };
       update({ steps: [...steps] });
     };
     update({ busy: "deploy", steps: [...steps], results: undefined, compileError: undefined });
-    const replay = host.replay
-      ? { fn: host.replay.fn, inputs: host.replay.inputs() }
-      : undefined;
-    const [run] = await Promise.all([
-      runChecks({
-        source: draft,
-        exportNames: host.exportNames,
-        testSource: host.testSource,
-        ...(replay ? { replay } : {}),
-      }),
-      wait(450),
-    ]);
+    const replay = host.replay ? { fn: host.replay.fn, inputs: host.replay.inputs() } : undefined;
+    const [run] = await Promise.all([runChecks({ source: draft, exportNames: host.exportNames, testSource: host.testSource, replay }), wait(450)]);
     if (run.compileError) {
       set("build", { state: "failed", detail: run.compileError });
       update({ busy: undefined, compileError: run.compileError });
@@ -98,7 +75,7 @@ export function CodePanel({ runtime }: { runtime: LabRuntime }) {
     const failed = run.results.filter((row) => !row.passed).length;
     update({ results: run.results });
     if (failed) {
-      set("tests", { state: "failed", detail: `${failed} of ${run.results.length} failing, and nothing was deployed.` });
+      set("tests", { state: "failed", detail: `${failed} of ${run.results.length} failing. Nothing was deployed.` });
       update({ busy: undefined });
       return;
     }
@@ -129,21 +106,6 @@ export function CodePanel({ runtime }: { runtime: LabRuntime }) {
     update({ busy: undefined });
   }
 
-  useEffect(() => {
-    const onTests = () => {
-      document.querySelector<HTMLButtonElement>('[data-workspace-action="run-tests"]')?.click();
-    };
-    const onDeploy = () => {
-      document.querySelector<HTMLButtonElement>('[data-workspace-action="deploy"]')?.click();
-    };
-    window.addEventListener("workspace:run-tests", onTests);
-    window.addEventListener("workspace:deploy", onDeploy);
-    return () => {
-      window.removeEventListener("workspace:run-tests", onTests);
-      window.removeEventListener("workspace:deploy", onDeploy);
-    };
-  }, []);
-
   return (
     <div className="pl-code">
       <nav className="pl-files" aria-label="Files">
@@ -168,22 +130,10 @@ export function CodePanel({ runtime }: { runtime: LabRuntime }) {
                   Discard changes
                 </button>
               ) : null}
-              <button
-                type="button"
-                className="pl-ghost"
-                data-workspace-action="run-tests"
-                onClick={test}
-                disabled={Boolean(session.busy)}
-              >
-                {session.busy === "tests" ? "Running tests" : "Run tests"}
+              <button type="button" className="pl-ghost" onClick={test} disabled={Boolean(session.busy)}>
+                {session.busy === "tests" ? "Running tests…" : "Run tests"}
               </button>
-              <button
-                type="button"
-                className="pl-primary"
-                data-workspace-action="deploy"
-                onClick={deploy}
-                disabled={Boolean(session.busy) || !dirty}
-              >
+              <button type="button" className="pl-primary" onClick={deploy} disabled={Boolean(session.busy) || !dirty}>
                 {session.busy === "deploy" ? "Deploying…" : "Deploy"}
               </button>
             </div>
@@ -205,7 +155,7 @@ export function CodePanel({ runtime }: { runtime: LabRuntime }) {
           className="pl-editor"
         />
         {!host ? (
-          <p className="pl-note">This incident has no code change; the levers are in Releases and config.</p>
+          <p className="pl-note">This incident has no code change. The levers are in Releases and config.</p>
         ) : null}
         {session.steps ? (
           <ol className="pl-pipeline" aria-label="Deploy pipeline" aria-live="polite">

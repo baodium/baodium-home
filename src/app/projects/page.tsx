@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/site/Footer";
-import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/Footer";
+import { Navigation } from "@/components/Navigation";
 import { SideProjectsView } from "@/components/projects/SideProjectsView";
-import { projectsCopy } from "../../../content/copy/projects";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: projectsCopy.h1,
-  description: projectsCopy.metadataDescription,
+  title: "Projects",
+  description:
+    "Interview Coach and UpTo. Practice interviews with follow-up questions, and write one status for every profile.",
   alternates: { canonical: `${site.url}/projects` },
   openGraph: {
-    title: `${projectsCopy.h1} · Baodium`,
-    description: projectsCopy.metadataDescription,
+    title: "Projects · Baodium",
+    description:
+      "Interview Coach and UpTo. Practice interviews with follow-up questions, and write one status for every profile.",
     url: `${site.url}/projects`,
   },
 };
@@ -19,8 +20,8 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <Header />
-      <main id="main" className="site-main relative">
+      <Navigation />
+      <main id="main" className="relative">
         <SideProjectsView />
       </main>
       <Footer />

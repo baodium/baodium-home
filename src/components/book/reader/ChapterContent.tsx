@@ -39,11 +39,8 @@ export function ChapterContent({
           if (label) label.textContent = "Copy";
         }, 1500);
       };
-      const handleClick = () => {
-        void onClick();
-      };
-      btn.addEventListener("click", handleClick);
-      cleanups.push(() => btn.removeEventListener("click", handleClick));
+      btn.addEventListener("click", onClick);
+      cleanups.push(() => btn.removeEventListener("click", onClick));
     };
 
     root.querySelectorAll<HTMLButtonElement>("button.code-copy").forEach((btn) => {
@@ -95,13 +92,10 @@ export function ChapterContent({
           window.prompt("Copy section link", url);
         }
       };
-      const handleClick = (event: MouseEvent) => {
-        void onClick(event);
-      };
-      btn.addEventListener("click", handleClick);
+      btn.addEventListener("click", onClick);
       heading.appendChild(btn);
       cleanups.push(() => {
-        btn.removeEventListener("click", handleClick);
+        btn.removeEventListener("click", onClick);
         btn.remove();
       });
     });

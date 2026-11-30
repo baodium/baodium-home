@@ -2,25 +2,24 @@ import { expect, test } from "@playwright/test";
 
 test.use({ reducedMotion: "reduce" });
 
-test("homepage shows the author, book and labs CTAs without banned hero chrome", async ({
+test("homepage preserves the portrait introduction and direct reading links", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    /Adewale Obadimu/i,
-  );
   await expect(
-    page.getByRole("link", { name: "Read Chapter 1 free", exact: true }),
-  ).toHaveCount(2);
-  await expect(
-    page.getByRole("link", { name: "Try an incident", exact: true }),
+    page.getByRole("region", { name: "Introduction" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "See all incidents", exact: true }),
+    page.getByRole("link", { name: "Read the book for free", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByText(/01 Engineer|02 Philanthropist|03 Author/i),
-  ).toHaveCount(0);
+    page.getByRole("link", { name: "Chapter 1 lab", exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollHeight <= innerHeight + 1,
+    ),
+  ).toBe(true);
   await expect(
     page.getByText("Understand the systems.", { exact: false }),
   ).toHaveCount(0);
@@ -29,23 +28,20 @@ test("homepage shows the author, book and labs CTAs without banned hero chrome",
 test("guided lessons list all eight lessons and link each to a product incident", async ({
   page,
 }) => {
-  await page.goto("/labs/lessons");
+  await page.goto("/sre-labs");
   await expect(page.locator(".guided-list > li")).toHaveCount(8);
   await expect(page.locator(".guided-progress")).toContainText(
     "No lessons passed on this device yet.",
   );
-  await expect(page.locator(".guided-related")).toHaveCount(4);
-  await expect(
-    page.locator(".guided-related a").filter({ hasText: /Uses the same/ }),
-  ).toHaveCount(4);
+  await expect(page.locator(".guided-related")).toHaveCount(8);
   await page
-    .locator(".guided-related a[href='/labs/incidents/northlight/cache-key']")
+    .locator(".guided-related a[href='/sre-labs/northlight/cache-key']")
     .click();
-  await expect(page).toHaveURL(/\/labs\/incidents\/northlight\/cache-key$/);
+  await expect(page).toHaveURL(/\/sre-labs\/northlight\/cache-key$/);
   await page.goto("/sre-labs/instrument");
   await expect(
     page.getByRole("navigation", { name: "Breadcrumb" }),
-  ).toContainText("Labs/Lessons");
+  ).toContainText("Labs/Guided lessons");
 });
 
 test("guided cascade recovers, replays the same evidence and records assessed completion", async ({
@@ -215,7 +211,7 @@ test("beginner instruments a trace, assesses it, then completes an SLO experimen
   await page
     .getByRole("link", { name: /Lesson 2, the error budget/ })
     .click();
-  await expect(page).toHaveURL(/labs\/lessons\/slo$/);
+  await expect(page).toHaveURL(/sre-labs\/slo$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("99.5");
   await page.getByRole("button", { name: "Practice", exact: true }).click();
   await expect(

@@ -77,7 +77,7 @@ export function DrillProseHeader({
             aria-label="Drill context"
             initial={reduced ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            {...(reduced ? {} : { exit: { opacity: 0, y: -4 } })}
+            exit={reduced ? undefined : { opacity: 0, y: -4 }}
             transition={{ duration: reduced ? 0 : 0.3, ease }}
             className="mt-5 overflow-hidden rounded-2xl border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)]"
           >
@@ -87,10 +87,10 @@ export function DrillProseHeader({
                   <p className="min-w-0 flex-1 text-[0.92rem] leading-relaxed text-[color:var(--drill-fg)]">
                     {prose.objective}
                   </p>
-                  <span className="shrink-0 font-mono text-[0.72rem] text-[color:var(--drill-faint)] group-open:hidden">
+                  <span className="shrink-0 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)] group-open:hidden">
                     More
                   </span>
-                  <span className="hidden shrink-0 font-mono text-[0.72rem] text-[color:var(--drill-faint)] group-open:inline">
+                  <span className="hidden shrink-0 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)] group-open:inline">
                     Less
                   </span>
                 </div>
@@ -99,7 +99,7 @@ export function DrillProseHeader({
                 <p className="text-sm leading-relaxed text-[color:var(--drill-muted)]">
                   {prose.gettingStarted}
                 </p>
-                <p className="font-mono text-[0.68rem] leading-relaxed text-[color:var(--drill-faint)]">
+                <p className="font-mono text-[0.68rem] leading-relaxed tracking-[0.02em] text-[color:var(--drill-faint)]">
                   {prose.explore.join(" · ")}
                 </p>
                 <p className="text-sm leading-relaxed text-[color:var(--drill-muted)]">
@@ -113,7 +113,7 @@ export function DrillProseHeader({
             key={key}
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            {...(reduced ? {} : { exit: { opacity: 0, y: -4 } })}
+            exit={reduced ? undefined : { opacity: 0, y: -4 }}
             transition={{ duration: reduced ? 0 : 0.38, ease }}
             className="mt-6 max-w-3xl space-y-5"
           >
@@ -130,10 +130,10 @@ export function DrillProseHeader({
                   <span className="font-serif text-[1.05rem] tracking-[-0.02em] text-[color:var(--drill-fg)]">
                     Situation and terms
                   </span>
-                  <span className="font-mono text-[0.72rem] text-[color:var(--drill-faint)] group-open:hidden">
+                  <span className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)] group-open:hidden">
                     Open
                   </span>
-                  <span className="hidden font-mono text-[0.72rem] text-[color:var(--drill-faint)] group-open:inline">
+                  <span className="hidden font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)] group-open:inline">
                     Close
                   </span>
                 </div>
@@ -151,7 +151,7 @@ export function DrillProseHeader({
                   {prose.explore.map((topic) => (
                     <li
                       key={topic}
-                      className="rounded-md border border-[color:var(--drill-line)] bg-[color:var(--drill-panel-raise,#fff)] px-2.5 py-1 font-mono text-[0.68rem] text-[color:var(--drill-muted)]"
+                      className="rounded-md border border-[color:var(--drill-line)] bg-[color:var(--drill-panel-raise,#fff)] px-2.5 py-1 font-mono text-[0.68rem] tracking-[0.02em] text-[color:var(--drill-muted)]"
                     >
                       {topic}
                     </li>
@@ -165,7 +165,7 @@ export function DrillProseHeader({
             key={key}
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            {...(reduced ? {} : { exit: { opacity: 0, y: -4 } })}
+            exit={reduced ? undefined : { opacity: 0, y: -4 }}
             transition={{ duration: reduced ? 0 : 0.38, ease }}
             className="mt-8 max-w-3xl space-y-7"
           >
@@ -190,7 +190,7 @@ export function DrillProseHeader({
                 {prose.explore.map((topic) => (
                   <li
                     key={topic}
-                    className="rounded-md border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)] px-2.5 py-1 font-mono text-[0.68rem] text-[color:var(--drill-muted)]"
+                    className="rounded-md border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)] px-2.5 py-1 font-mono text-[0.68rem] tracking-[0.02em] text-[color:var(--drill-muted)]"
                   >
                     {topic}
                   </li>
@@ -235,5 +235,38 @@ export function DrillPanelHeading({
 export function DrillTakeaway({ children }: { children: ReactNode }) {
   return (
     <p className="mt-2 text-sm leading-relaxed text-[color:var(--drill-muted)]">{children}</p>
+  );
+}
+
+/** @deprecated Prefer DrillProse. Kept for any stray imports during migrate. */
+export type DrillLesson = {
+  simulate: string;
+  why: string;
+  technologies: string[];
+  simulation: string;
+  interpret: string;
+};
+
+/** @deprecated Prefer DrillProseHeader */
+export function DrillTeach({
+  lesson,
+  compact = false,
+}: {
+  lesson: DrillLesson;
+  compact?: boolean;
+}) {
+  return (
+    <DrillProseHeader
+      compact={compact}
+      prose={{
+        title: "Drill",
+        challenge: lesson.simulate,
+        situation: <p>{lesson.why}</p>,
+        objective: lesson.interpret,
+        explore: lesson.technologies,
+        gettingStarted: lesson.simulation,
+        takeaway: lesson.why,
+      }}
+    />
   );
 }

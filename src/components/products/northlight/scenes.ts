@@ -1,5 +1,4 @@
 import type { Scene } from "@/lib/products/northlight";
-import { at } from "@/lib/strict";
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -268,7 +267,7 @@ function fields(ctx: Ctx, t: number, w: number, h: number) {
   for (let i = -8; i < 9; i++) {
     const x0 = w / 2 + i * w * 0.12;
     const x1 = w / 2 + (i + 1) * w * 0.12;
-    ctx.fillStyle = at(colors, (i + 12) % colors.length, "colors");
+    ctx.fillStyle = colors[(i + 12) % colors.length];
     ctx.beginPath();
     ctx.moveTo(w / 2 + i * w * 0.006, vy);
     ctx.lineTo(w / 2 + (i + 0.5) * w * 0.006, vy);

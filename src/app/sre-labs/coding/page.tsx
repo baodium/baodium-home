@@ -1,33 +1,34 @@
 import type { Metadata } from "next";
-import { exerciseCount } from "../../../../content/counts";
-import { site } from "@/data/site";
+import Link from "next/link";
 import { LabsShell } from "@/components/labs/LabsShell";
 import { CodingRoadmap } from "@/components/labs/CodingRoadmap";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { codingFunctions, CODING_CATEGORIES } from "@/lib/labs/coding";
-
+import { codingSummaries, CODING_CATEGORIES } from "@/lib/labs/coding";
 export const metadata: Metadata = {
-  title: "Exercises",
-  description: `${exerciseCount} SRE tooling functions in Go, TypeScript, or Python. Each function has Write, Complete, and Debug modes where available. The same checks run in the browser.`,
-  alternates: { canonical: `${site.url}/labs/exercises` },
+  title: "SRE coding roadmap",
+  description:
+    "SRE functions in Go, TypeScript, or Python. The same checks run in the browser, and a stage moves only when the full suite passes.",
+  alternates: { canonical: "https://labs.baodium.com/sre-labs/coding" },
 };
-
 export default function CodingPage() {
-  const functions = codingFunctions();
   return (
     <LabsShell>
       <header className="coding-roadmap-hero">
-        <PageHeader
-          breadcrumbs={[
-            { label: "Home", href: "/" },
-            { label: "Labs", href: "/labs" },
-            { label: "Exercises" },
-          ]}
-          title="Exercises"
-          description={`Write reliability functions in Go, TypeScript, or Python. The list shows ${exerciseCount} distinct functions. Each function page has Write / Complete / Debug and a language switch. Progress counts once per function.`}
-        />
+        <Link href="/labs" className="labs-back">
+          ← Labs
+        </Link>
+        <h1>Write reliability functions in Go, TypeScript, or Python.</h1>
+        <p>
+          Each exercise is one function from the tooling around a production
+          service, such as the filter behind a fleet health page, a latency
+          percentile, a retry schedule, or the check that stops an unsafe
+          deploy. The same tests run in your browser in each language, and an
+          exercise counts once its full suite passes.
+        </p>
       </header>
-      <CodingRoadmap functions={functions} categories={CODING_CATEGORIES} />
+      <CodingRoadmap
+        problems={codingSummaries()}
+        categories={CODING_CATEGORIES}
+      />
     </LabsShell>
   );
 }

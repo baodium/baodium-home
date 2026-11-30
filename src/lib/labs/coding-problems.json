@@ -471,7 +471,7 @@
     "edges": [
       "Missing cpu or last_heartbeat_seconds is not enough to mark unhealthy.",
       "CPU at the threshold counts as unhealthy; just under it does not.",
-      "Duplicates keep the first-seen position rather than the position of the failing record."
+      "Duplicates keep the first-seen position, not the position of the failing record."
     ],
     "failureGuide": "Name which policy fired (healthy flag, CPU, or heartbeat) and whether order or uniqueness broke."
   },
@@ -947,7 +947,7 @@
     "edges": [
       "Missing cpu or last_heartbeat_seconds is not enough to mark unhealthy.",
       "CPU at the threshold counts as unhealthy; just under it does not.",
-      "Duplicates keep the first-seen position rather than the position of the failing record."
+      "Duplicates keep the first-seen position, not the position of the failing record."
     ],
     "failureGuide": "Name which policy fired (healthy flag, CPU, or heartbeat) and whether order or uniqueness broke."
   },
@@ -1423,7 +1423,7 @@
     "edges": [
       "Missing cpu or last_heartbeat_seconds is not enough to mark unhealthy.",
       "CPU at the threshold counts as unhealthy; just under it does not.",
-      "Duplicates keep the first-seen position rather than the position of the failing record."
+      "Duplicates keep the first-seen position, not the position of the failing record."
     ],
     "failureGuide": "Name which policy fired (healthy flag, CPU, or heartbeat) and whether order or uniqueness broke."
   },
@@ -1620,9 +1620,9 @@
     "situation": "This offline checker runs before a batch rollout. A miss lets an unsafe Deployment ship; a false positive blocks a safe one.",
     "guarantee": "Return only deployments that fail at least one rule, each as {name, issues}, keeping input order and the fixed issue order: replicas, readiness, memory.",
     "edges": [
-      "replicas missing or ≤ 0  to  no_replicas.",
-      "readiness_probe must be exactly True; anything else  to  no_readiness_probe.",
-      "memory_limit_mib missing or ≤ 0  to  no_memory_limit."
+      "replicas missing or ≤ 0 → no_replicas.",
+      "readiness_probe must be exactly True; anything else → no_readiness_probe.",
+      "memory_limit_mib missing or ≤ 0 → no_memory_limit."
     ],
     "failureGuide": "Check issue codes and order. Safe deployments must be absent from the result entirely."
   },
@@ -1633,7 +1633,7 @@
     "difficulty": "Foundation",
     "minutes": 20,
     "format": "complete",
-    "prompt": "Your platform team runs an offline check before a batch rollout. Work on the Python checker using normalized deployment records. Report unsafe defaults without changing the input. This exercise runs against fixtures rather than a live cluster.",
+    "prompt": "Your platform team runs an offline check before a batch rollout. Work on the Python checker using normalized deployment records. Report unsafe defaults without changing the input. This exercise runs against fixtures, not a live cluster.",
     "signature": "audit_deployments(deployments) -> list[dict]",
     "entrypoint": "audit_deployments",
     "starter": "def audit_deployments(deployments):\n    \"\"\"Finish this offline pre-deployment check. No cluster connection is needed.\"\"\"\n    findings = []\n    for deployment in deployments:\n        issues = []\n        # TODO 1: check replicas, readiness_probe, and memory_limit_mib.\n        # Append issue codes in the order listed in the task.\n        pass\n        # TODO 2: append a finding only when there are issues.\n        # Keep input order and leave the input unchanged.\n        pass\n    return findings\n",
@@ -1819,9 +1819,9 @@
     "situation": "This offline checker runs before a batch rollout. A miss lets an unsafe Deployment ship; a false positive blocks a safe one.",
     "guarantee": "Return only deployments that fail at least one rule, each as {name, issues}, keeping input order and the fixed issue order: replicas, readiness, memory.",
     "edges": [
-      "replicas missing or ≤ 0  to  no_replicas.",
-      "readiness_probe must be exactly True; anything else  to  no_readiness_probe.",
-      "memory_limit_mib missing or ≤ 0  to  no_memory_limit."
+      "replicas missing or ≤ 0 → no_replicas.",
+      "readiness_probe must be exactly True; anything else → no_readiness_probe.",
+      "memory_limit_mib missing or ≤ 0 → no_memory_limit."
     ],
     "failureGuide": "Check issue codes and order. Safe deployments must be absent from the result entirely."
   },
@@ -1832,7 +1832,7 @@
     "difficulty": "Intermediate",
     "minutes": 25,
     "format": "debug",
-    "prompt": "Your platform team runs an offline check before a batch rollout. Work on the Python checker using normalized deployment records. Report unsafe defaults without changing the input. This exercise runs against fixtures rather than a live cluster.",
+    "prompt": "Your platform team runs an offline check before a batch rollout. Work on the Python checker using normalized deployment records. Report unsafe defaults without changing the input. This exercise runs against fixtures, not a live cluster.",
     "signature": "audit_deployments(deployments) -> list[dict]",
     "entrypoint": "audit_deployments",
     "starter": "def audit_deployments(deployments):\n    \"\"\"The existing check reports healthy services and misses unsafe defaults.\"\"\"\n    findings = []\n    for deployment in deployments:\n        issues = []\n        if deployment.get(\"replicas\", 1) < 0:\n            issues.append(\"no_replicas\")\n        if deployment.get(\"readiness_probe\", True):\n            issues.append(\"no_readiness_probe\")\n        if deployment.get(\"memory_limit_mib\", 512) < 0:\n            issues.append(\"no_memory_limit\")\n        findings.append({\"name\": deployment[\"name\"], \"issues\": issues})\n    return findings\n",
@@ -2018,9 +2018,9 @@
     "situation": "This offline checker runs before a batch rollout. A miss lets an unsafe Deployment ship; a false positive blocks a safe one.",
     "guarantee": "Return only deployments that fail at least one rule, each as {name, issues}, keeping input order and the fixed issue order: replicas, readiness, memory.",
     "edges": [
-      "replicas missing or ≤ 0  to  no_replicas.",
-      "readiness_probe must be exactly True; anything else  to  no_readiness_probe.",
-      "memory_limit_mib missing or ≤ 0  to  no_memory_limit."
+      "replicas missing or ≤ 0 → no_replicas.",
+      "readiness_probe must be exactly True; anything else → no_readiness_probe.",
+      "memory_limit_mib missing or ≤ 0 → no_memory_limit."
     ],
     "failureGuide": "Check issue codes and order. Safe deployments must be absent from the result entirely."
   },
@@ -2037,7 +2037,7 @@
     "starter": "def count_statuses(records):\n    \"\"\"Count HTTP status classes that appear.\"\"\"\n    # TODO 1: map each status to a class key with integer division by 100.\n    # TODO 2: omit classes with zero count.\n    return {}\n",
     "constraints": [
       "Each record has integer status from 100 to 599. Return only observed classes as string keys such as \"2xx\".",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
       "HTTP status classes are hundreds: 200–299 share class 2, 500–599 share class 5.",
@@ -2130,14 +2130,14 @@
     "starter": "def rank_errors(records):\n    \"\"\"Rank services by 5xx volume.\"\"\"\n    # TODO 1: count only 5xx records.\n    # TODO 2: sort by descending count, then lexicographic name.\n    return []\n",
     "constraints": [
       "Records have service (string) and status (integer). Count statuses 500–599 only. Return service names by count descending, then name ascending for ties.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
       "Only error rows contribute. Healthy or non-error rows must not inflate a service's count.",
       "Count per service, then sort with a key that prefers higher counts and breaks ties by name.",
       "After counting, sort with key=(-count, name) or the language equivalent, and return the ranked shape the examples use."
     ],
-    "explanation": "Count customer-visible server errors and sort the aggregated keys. This ranks volume rather than error ratio.",
+    "explanation": "Count customer-visible server errors and sort the aggregated keys. This ranks volume, not error ratio.",
     "complexity": "O(n + s log s) time, O(s) space.",
     "followUp": "Why might a low-traffic service with 100% failures rank below a healthier busy service?",
     "solution": "def rank_errors(records):\n    counts = {}\n    for row in records:\n        if 500 <= row[\"status\"] <= 599:\n            name = row[\"service\"]\n            counts[name] = counts.get(name, 0) + 1\n    return sorted(counts, key=lambda name: (-counts[name], name))\n",
@@ -2225,10 +2225,10 @@
     "starter": "def percentile(values, p):\n    \"\"\"Nearest-rank percentile; empty input is None.\"\"\"\n    # Do not sort the caller's list in place.\n    # TODO 1: return None when values is empty.\n    # TODO 2: copy, sort, pick the nearest-rank index.\n    return None\n",
     "constraints": [
       "Values are nonnegative numbers; 0 < p <= 100. Return sorted[ceil(p*n/100)-1]. Return None for no samples.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Percentile here is nearest-rank with a ceiling step rather than an interpolated quantile.",
+      "Percentile here is nearest-rank with a ceiling step, not an interpolated quantile.",
       "Copy and sort the values ascending. Translate the percentile into a one-based rank, then into a zero-based index.",
       "If n == 0: return None. Else index = ceil(p*n/100) - 1 on the sorted copy, then return sorted[index]."
     ],
@@ -2312,11 +2312,11 @@
     "entrypoint": "window_errors",
     "starter": "def window_errors(events, now, window):\n    \"\"\"Count failures inside the rolling window.\"\"\"\n    # TODO 1: keep only timestamps in [now - window, now].\n    # TODO 2: count failed events only.\n    return 0\n",
     "constraints": [
-      "Events contain timestamp (integer seconds) and status. Count 500–599 when now-window < timestamp <= now. Events may be unsorted; window is positive.",
-      "Do not mutate input values; use the Python standard library only."
+      "Events contain timestamp (integer seconds) and status. Count 500–599 when now-window < timestamp <= now. Events may be unsorted. window is positive.",
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "A window is a closed interval on the timeline ending at now rather than every event you have ever seen.",
+      "A window is a closed interval on the timeline ending at now, not every event you have ever seen.",
       "Compute the oldest acceptable timestamp once, then count events that sit between that bound and now.",
       "start = now - window; count events with start <= t <= now. Do not count t > now."
     ],
@@ -2411,12 +2411,12 @@
     "starter": "def remaining_budget(total, failures, slo_bps):\n    \"\"\"Integer budget left; do not clamp negatives.\"\"\"\n    # Keep arithmetic in integers.\n    # TODO 1: compute allowed failures from total and slo_bps.\n    # TODO 2: return allowed - failures.\n    return 0\n",
     "constraints": [
       "total and failures are nonnegative integers; failures <= total. slo_bps is 0–10000 basis points. Allowed failures = floor(total*(10000-slo_bps)/10000). Return allowed minus failures, including negative values.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
       "Budget remaining is allowed budget minus observed failures, expressed with the SLO in basis points.",
       "Prefer integer math so floating point cannot nudge a boundary. A negative result means the budget is already spent.",
-      "allowed = total * slo_bps // 10000; return allowed - failures without max(0, .)."
+      "allowed = total * slo_bps // 10000; return allowed - failures without max(0, …)."
     ],
     "explanation": "Basis points make the contract exact. Integer floor prevents promising a fractional failed request.",
     "complexity": "O(1) time and space.",
@@ -2489,13 +2489,13 @@
     "entrypoint": "heartbeat_gaps",
     "starter": "def heartbeat_gaps(timestamps, start, end, interval):\n    \"\"\"Return missing scheduled heartbeat times.\"\"\"\n    # TODO 1: generate the schedule from start, end, and interval.\n    # TODO 2: compare against a set of received timestamps.\n    return []\n",
     "constraints": [
-      "start <= end; interval > 0; all values are integer seconds. Return missing scheduled times start, start+interval, . <= end. Duplicate or off-schedule timestamps do not create extra slots.",
-      "Do not mutate input values; use the Python standard library only."
+      "start <= end; interval > 0; all values are integer seconds. Return missing scheduled times start, start+interval, ... <= end. Duplicate or off-schedule timestamps do not create extra slots.",
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Gaps are expected ticks that never arrived rather than the spaces between whatever you happened to receive.",
+      "Gaps are expected ticks that never arrived, not the spaces between whatever you happened to receive.",
       "Put received timestamps in a set. Walk the theoretical schedule from start through end by interval.",
-      "expected = start, start+interval, . while <= end; emit those missing from the received set, in schedule order."
+      "expected = start, start+interval, … while <= end; emit those missing from the received set, in schedule order."
     ],
     "explanation": "Comparing with an expected schedule detects absence. Only looking at received events cannot identify all missing data.",
     "complexity": "O(n + k) time, O(n + k) space for n events and k slots.",
@@ -2578,10 +2578,10 @@
     "starter": "def retry_delays(attempts, base_ms, cap_ms):\n    \"\"\"Capped exponential delays.\"\"\"\n    # TODO 1: attempts == 0 yields [].\n    # TODO 2: double, cap, and carry the capped value forward.\n    return []\n",
     "constraints": [
       "attempts, base_ms and cap_ms are nonnegative integers. Attempt zero waits min(base_ms, cap_ms); each later delay doubles until capped. Return one delay per retry.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Each entry is how long to wait before that retry rather than including the original try.",
+      "Each entry is how long to wait before that retry, not including the original try.",
       "Start from base_ms, double after each entry, and replace any value above cap_ms with the cap before recording it.",
       "delays = []; delay = base_ms; for _ in range(attempts): delay = min(delay, cap_ms); delays.append(delay); delay *= 2."
     ],
@@ -2670,7 +2670,7 @@
     "starter": "def admit_requests(timestamps, capacity, refill_per_second):\n    \"\"\"Admit or reject each arrival.\"\"\"\n    # TODO 1: refill from elapsed time up to capacity.\n    # TODO 2: consume a token only when admitting.\n    return []\n",
     "constraints": [
       "Timestamps are nonnegative seconds in nondecreasing order. capacity is a positive integer; refill_per_second is nonnegative. Start full at time 0. Refill to capacity before each request; admitting consumes one token. Return booleans.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
       "A token bucket allows a short burst up to capacity while limiting the long-run rate.",
@@ -2779,12 +2779,12 @@
     "starter": "def opening_index(outcomes, threshold):\n    \"\"\"Index where a consecutive failure streak opens, else None.\"\"\"\n    # TODO 1: a success resets the streak.\n    # TODO 2: return the index when the streak reaches threshold.\n    return None\n",
     "constraints": [
       "outcomes contains booleans: True is success, False is failure. threshold is a positive integer. Return the zero-based index of the first threshold-length failure streak, or None. Success resets the streak.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Opening is about a run of failures in a row rather than how many failures exist in the whole list.",
+      "Opening is about a run of failures in a row, not how many failures exist in the whole list.",
       "Scan left to right with a counter. Increment on failure, reset on success, and stop when the counter hits threshold.",
-      "streak = 0; for i, outcome in enumerate(.): streak = streak+1 if failure else 0; if streak == threshold: return i."
+      "streak = 0; for i, outcome in enumerate(...): streak = streak+1 if failure else 0; if streak == threshold: return i."
     ],
     "explanation": "A consecutive-failure policy is a simplified breaker trigger. A real breaker also needs an open duration and half-open probes.",
     "complexity": "O(n) time and O(1) space.",
@@ -2864,11 +2864,11 @@
     "entrypoint": "merge_windows",
     "starter": "def merge_windows(windows):\n    \"\"\"Merge overlapping or touching windows.\"\"\"\n    # TODO 1: sort a copy by start.\n    # TODO 2: extend when the next window overlaps or touches.\n    return []\n",
     "constraints": [
-      "Each window is [start, end] with start <= end. Input may be unsorted; touching windows merge; return merged windows in ascending start order.",
-      "Do not mutate input values; use the Python standard library only."
+      "Each window is [start, end] with start <= end. Input may be unsorted. Touching windows merge. Return merged windows in ascending start order.",
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Merging is a sweep over intervals ordered by start rather than a pairwise check of every combination.",
+      "Merging is a sweep over intervals ordered by start, not a pairwise check of every combination.",
       "Sort a copy. Keep a current merged interval and either extend its end or push it and start a new one.",
       "After sorting, for each [s,e]: if s <= current_end: current_end = max(current_end, e); else append current and start [s,e]."
     ],
@@ -2998,7 +2998,7 @@
     "starter": "def startup_order(dependencies):\n    \"\"\"Kahn order with lexicographic tie-break; cycles return None.\"\"\"\n    # TODO 1: every dependency name is also a key.\n    # TODO 2: always emit the lexicographically smallest ready name.\n    # TODO 3: return None when a cycle remains.\n    return None\n",
     "constraints": [
       "Input maps every service name to a list of dependency names; every dependency is also a key. Lists have no duplicates. Choose the lexicographically smallest currently ready service at each step. Return None if there is a cycle.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
       "This is Kahn's algorithm: repeatedly start a service whose remaining dependencies are already up.",
@@ -3098,10 +3098,10 @@
     "starter": "def peak_concurrency(intervals):\n    \"\"\"Peak overlapping concurrency.\"\"\"\n    # TODO 1: convert to start/end events.\n    # TODO 2: at equal timestamps, process ends before starts.\n    return 0\n",
     "constraints": [
       "Each interval is [start, end) with start <= end. Zero-length intervals count as no work. An end at time t is processed before a start at t. Return the maximum active count.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Peak concurrency is the deepest overlap on a timeline rather than the number of intervals.",
+      "Peak concurrency is the deepest overlap on a timeline, not the number of intervals.",
       "Turn each interval into a start event and an end event, sort them, and sweep while tracking current depth.",
       "Events = (+1 at start, -1 at end); sort by time, and for equal time put -1 before +1; track cur and max."
     ],
@@ -3200,10 +3200,10 @@
     "starter": "def config_drift(desired, actual):\n    \"\"\"Keys that drifted between desired and actual.\"\"\"\n    # TODO 1: inspect the union of keys.\n    # TODO 2: missing, extra, and value changes count; None is not missing.\n    return []\n",
     "constraints": [
       "Return sorted keys that are missing on either side or have unequal JSON scalar values. Missing is different from a present None. Values have consistent types when a key exists in both maps.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Drift includes keys present on only one side rather than only unequal shared values.",
+      "Drift includes keys present on only one side, not only unequal shared values.",
       "Take the union of keys. For each key, classify missing-desired, missing-actual, or unequal.",
       "for key in sorted(set(desired) | set(actual)): compare membership first, then values when both exist."
     ],
@@ -3293,7 +3293,7 @@
     "starter": "def unique_events(events):\n    \"\"\"First-seen id order; drop later duplicates.\"\"\"\n    # TODO 1: track seen ids separately.\n    # TODO 2: do not sort; keep encounter order.\n    return []\n",
     "constraints": [
       "Each event has a string id and arbitrary JSON fields. Return complete first-seen records in input order. Later copies of an id are ignored even if their payload differs.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
       "Idempotent intake keeps the first copy of an id and ignores the rest.",
@@ -3379,7 +3379,7 @@
       "Do not sort by id or timestamp unless the contract says so.",
       "Later duplicates are dropped entirely."
     ],
-    "failureGuide": "First delivery wins. Output order follows first appearance rather than sorted ids."
+    "failureGuide": "First delivery wins. Output order follows first appearance, not sorted ids."
   },
   {
     "id": "shard-routing",
@@ -3394,10 +3394,10 @@
     "starter": "def route_keys(keys, shard_count):\n    \"\"\"Route integer keys into shard buckets.\"\"\"\n    # TODO 1: shard index is key % shard_count.\n    # TODO 2: preserve order inside each shard; omit empty shards.\n    return {}\n",
     "constraints": [
       "shard_count is positive; keys are nonnegative integers. Return a mapping with string shard indexes for nonempty shards only. Assign key % shard_count and preserve key order within each shard. Keep duplicates.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Routing here is deterministic placement rather than load-aware balancing.",
+      "Routing here is deterministic placement, not load-aware balancing.",
       "For each key, compute a non-negative index from the key and the shard count.",
       "return [key % shard_count for key in keys] with the language's integer modulo rules matching the fixtures."
     ],
@@ -3486,11 +3486,11 @@
     "entrypoint": "rollout_batches",
     "starter": "def rollout_batches(hosts, batch_size):\n    \"\"\"Split hosts into rollout batches.\"\"\"\n    # TODO 1: advance by batch_size each step.\n    # TODO 2: allow a shorter final batch.\n    return []\n",
     "constraints": [
-      "batch_size is a positive integer; preserve order and duplicates. Every batch except the last must contain batch_size hosts. Empty input returns an empty list.",
-      "Do not mutate input values; use the Python standard library only."
+      "batch_size is a positive integer. Preserve order and duplicates. Every batch except the last must contain batch_size hosts. Empty input returns an empty list.",
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "A rollout batch is a contiguous slice of the host list rather than a random sample.",
+      "A rollout batch is a contiguous slice of the host list, not a random sample.",
       "Move a window of width batch_size across the list until you pass the end.",
       "for i in range(0, len(hosts), batch_size): yield hosts[i:i+batch_size]."
     ],
@@ -3597,11 +3597,11 @@
     "entrypoint": "pressured_disks",
     "starter": "def pressured_disks(disks, threshold_percent):\n    \"\"\"Disk names at or above utilization threshold.\"\"\"\n    # TODO 1: skip missing or non-positive capacity.\n    # TODO 2: compare used against threshold without float traps.\n    return []\n",
     "constraints": [
-      "Each disk has name, used and capacity (nonnegative integers). threshold_percent is 0–100. Include disks with positive capacity and used/capacity*100 >= threshold. Preserve input order; zero capacity is unknown and excluded.",
-      "Do not mutate input values; use the Python standard library only."
+      "Each disk has name, used and capacity (nonnegative integers). threshold_percent is 0–100. Include disks with positive capacity and used/capacity*100 >= threshold. Preserve input order. Zero capacity is unknown and excluded.",
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Pressure is used versus capacity at a percent threshold rather than a free-space vibe check.",
+      "Pressure is used versus capacity at a percent threshold, not a free-space vibe check.",
       "Skip or refuse zero capacity per the criteria. Compare used * 100 against capacity * threshold without dividing first.",
       "if capacity > 0 and used * 100 >= capacity * threshold_percent: include the disk."
     ],
@@ -3694,13 +3694,13 @@
     "entrypoint": "redact",
     "starter": "def redact(value):\n    \"\"\"Redact sensitive keys in nested structures.\"\"\"\n    # Return scalars unchanged.\n    # TODO 1: handle dicts, lists, and scalars separately.\n    # TODO 2: redact on the key before recursing.\n    return value\n",
     "constraints": [
-      "Recursively handle dictionaries, lists and JSON scalars. Replace values of case-insensitive keys password, token and authorization with \"[REDACTED]\". Preserve key spelling and all other values; input keys are strings.",
-      "Do not mutate input values; use the Python standard library only."
+      "Recursively handle dictionaries, lists and JSON scalars. Replace values of case-insensitive keys password, token and authorization with \"[REDACTED]\". Preserve key spelling and all other values. Input keys are strings.",
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
       "Redaction is a structural walk: containers are rebuilt, scalars pass through, sensitive keys swap their values.",
       "Branch on type. For mappings, decide per key whether to replace the value or recurse. For sequences, map redact over items.",
-      "if dict: {k: (\"[REDACTED]\" if k.lower() in sensitive else redact(v)) for k,v in .}; if list: [redact(x) for x in .]; else return value."
+      "if dict: {k: (\"[REDACTED]\" if k.lower() in sensitive else redact(v)) for k,v in ...}; if list: [redact(x) for x in ...]; else return value."
     ],
     "explanation": "Build new containers recursively. This policy is intentionally explicit; it does not detect secrets embedded in arbitrary free text.",
     "complexity": "O(n) time and space for all visited values; O(depth) recursion stack.",
@@ -3796,7 +3796,7 @@
     "starter": "def count_statuses(records):\n    \"\"\"Finish the class map. Keys look like 2xx and 5xx.\"\"\"\n    counts = {}\n    for row in records:\n        status = row[\"status\"]\n        # TODO 1: build the class key with integer division by 100.\n        key = \"\"\n        # TODO 2: increment counts[key]. Omit classes that never appear.\n        pass\n    return counts\n",
     "constraints": [
       "Each record has integer status from 100 to 599. Return only observed classes as string keys such as \"2xx\".",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
       "HTTP status classes are hundreds: 200–299 share class 2, 500–599 share class 5.",
@@ -3890,7 +3890,7 @@
     "starter": "def count_statuses(records):\n    \"\"\"Existing map: tests report wrong keys and inflated totals.\"\"\"\n    counts = {}\n    for row in records:\n        key = str(row[\"status\"] / 100) + \"x\"\n        counts[key] = counts.get(key, 0) + 2\n    return counts\n",
     "constraints": [
       "Each record has integer status from 100 to 599. Return only observed classes as string keys such as \"2xx\".",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
       "HTTP status classes are hundreds: 200–299 share class 2, 500–599 share class 5.",
@@ -3984,10 +3984,10 @@
     "starter": "def retry_delays(attempts, base_ms, cap_ms):\n    \"\"\"Finish the capped exponential schedule.\"\"\"\n    delays = []\n    # TODO 1: if attempts is 0, return [] without building delay.\n    delay = min(base_ms, cap_ms)\n    for _ in range(attempts):\n        # TODO 2: append the current delay, then double and cap for the next step.\n        pass\n    return delays\n",
     "constraints": [
       "attempts, base_ms and cap_ms are nonnegative integers. Attempt zero waits min(base_ms, cap_ms); each later delay doubles until capped. Return one delay per retry.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Each entry is how long to wait before that retry rather than including the original try.",
+      "Each entry is how long to wait before that retry, not including the original try.",
       "Start from base_ms, double after each entry, and replace any value above cap_ms with the cap before recording it.",
       "delays = []; delay = base_ms; for _ in range(attempts): delay = min(delay, cap_ms); delays.append(delay); delay *= 2."
     ],
@@ -4077,10 +4077,10 @@
     "starter": "def retry_delays(attempts, base_ms, cap_ms):\n    \"\"\"Existing schedule: tests report uncapped growth and an off-by-one length.\"\"\"\n    delays = []\n    delay = base_ms\n    for _ in range(attempts + 1):\n        delay = delay * 2\n        delays.append(delay)\n    return delays\n",
     "constraints": [
       "attempts, base_ms and cap_ms are nonnegative integers. Attempt zero waits min(base_ms, cap_ms); each later delay doubles until capped. Return one delay per retry.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Each entry is how long to wait before that retry rather than including the original try.",
+      "Each entry is how long to wait before that retry, not including the original try.",
       "Start from base_ms, double after each entry, and replace any value above cap_ms with the cap before recording it.",
       "delays = []; delay = base_ms; for _ in range(attempts): delay = min(delay, cap_ms); delays.append(delay); delay *= 2."
     ],
@@ -4170,12 +4170,12 @@
     "starter": "def remaining_budget(total, failures, slo_bps):\n    \"\"\"Finish the integer budget. Do not clamp negatives to zero.\"\"\"\n    # TODO 1: allowed = total * (10000 - slo_bps) // 10000\n    allowed = 0\n    # TODO 2: return allowed - failures\n    return allowed\n",
     "constraints": [
       "total and failures are nonnegative integers; failures <= total. slo_bps is 0–10000 basis points. Allowed failures = floor(total*(10000-slo_bps)/10000). Return allowed minus failures, including negative values.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
       "Budget remaining is allowed budget minus observed failures, expressed with the SLO in basis points.",
       "Prefer integer math so floating point cannot nudge a boundary. A negative result means the budget is already spent.",
-      "allowed = total * slo_bps // 10000; return allowed - failures without max(0, .)."
+      "allowed = total * slo_bps // 10000; return allowed - failures without max(0, …)."
     ],
     "explanation": "Basis points make the contract exact. Integer floor prevents promising a fractional failed request.",
     "complexity": "O(1) time and space.",
@@ -4250,12 +4250,12 @@
     "starter": "def remaining_budget(total, failures, slo_bps):\n    \"\"\"Existing budget math: tests report float drift and a clamped floor.\"\"\"\n    allowed = total * (1 - slo_bps / 10000)\n    return max(int(allowed) - failures, 0)\n",
     "constraints": [
       "total and failures are nonnegative integers; failures <= total. slo_bps is 0–10000 basis points. Allowed failures = floor(total*(10000-slo_bps)/10000). Return allowed minus failures, including negative values.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
       "Budget remaining is allowed budget minus observed failures, expressed with the SLO in basis points.",
       "Prefer integer math so floating point cannot nudge a boundary. A negative result means the budget is already spent.",
-      "allowed = total * slo_bps // 10000; return allowed - failures without max(0, .)."
+      "allowed = total * slo_bps // 10000; return allowed - failures without max(0, …)."
     ],
     "explanation": "Basis points make the contract exact. Integer floor prevents promising a fractional failed request.",
     "complexity": "O(1) time and space.",
@@ -4329,13 +4329,13 @@
     "entrypoint": "heartbeat_gaps",
     "starter": "def heartbeat_gaps(timestamps, start, end, interval):\n    \"\"\"Finish the missing schedule. Include end when it lands on the grid.\"\"\"\n    received = set(timestamps)\n    missing = []\n    # TODO 1: walk t from start through end in steps of interval.\n    t = start\n    while False:\n        # TODO 2: append t when it is absent from received.\n        pass\n    return missing\n",
     "constraints": [
-      "start <= end; interval > 0; all values are integer seconds. Return missing scheduled times start, start+interval, . <= end. Duplicate or off-schedule timestamps do not create extra slots.",
-      "Do not mutate input values; use the Python standard library only."
+      "start <= end; interval > 0; all values are integer seconds. Return missing scheduled times start, start+interval, ... <= end. Duplicate or off-schedule timestamps do not create extra slots.",
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Gaps are expected ticks that never arrived rather than the spaces between whatever you happened to receive.",
+      "Gaps are expected ticks that never arrived, not the spaces between whatever you happened to receive.",
       "Put received timestamps in a set. Walk the theoretical schedule from start through end by interval.",
-      "expected = start, start+interval, . while <= end; emit those missing from the received set, in schedule order."
+      "expected = start, start+interval, … while <= end; emit those missing from the received set, in schedule order."
     ],
     "explanation": "Comparing with an expected schedule detects absence. Only looking at received events cannot identify all missing data.",
     "complexity": "O(n + k) time, O(n + k) space for n events and k slots.",
@@ -4417,13 +4417,13 @@
     "entrypoint": "heartbeat_gaps",
     "starter": "def heartbeat_gaps(timestamps, start, end, interval):\n    \"\"\"Existing scan: tests miss the final tick and invent extras.\"\"\"\n    received = set(timestamps)\n    return [t for t in range(start, end, interval) if t in received]\n",
     "constraints": [
-      "start <= end; interval > 0; all values are integer seconds. Return missing scheduled times start, start+interval, . <= end. Duplicate or off-schedule timestamps do not create extra slots.",
-      "Do not mutate input values; use the Python standard library only."
+      "start <= end; interval > 0; all values are integer seconds. Return missing scheduled times start, start+interval, ... <= end. Duplicate or off-schedule timestamps do not create extra slots.",
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Gaps are expected ticks that never arrived rather than the spaces between whatever you happened to receive.",
+      "Gaps are expected ticks that never arrived, not the spaces between whatever you happened to receive.",
       "Put received timestamps in a set. Walk the theoretical schedule from start through end by interval.",
-      "expected = start, start+interval, . while <= end; emit those missing from the received set, in schedule order."
+      "expected = start, start+interval, … while <= end; emit those missing from the received set, in schedule order."
     ],
     "explanation": "Comparing with an expected schedule detects absence. Only looking at received events cannot identify all missing data.",
     "complexity": "O(n + k) time, O(n + k) space for n events and k slots.",
@@ -4506,12 +4506,12 @@
     "starter": "def opening_index(outcomes, threshold):\n    \"\"\"Finish the consecutive-failure open index.\"\"\"\n    streak = 0\n    for index, success in enumerate(outcomes):\n        # TODO 1: reset streak on success; otherwise increment.\n        pass\n        # TODO 2: return index when streak first reaches threshold.\n    return None\n",
     "constraints": [
       "outcomes contains booleans: True is success, False is failure. threshold is a positive integer. Return the zero-based index of the first threshold-length failure streak, or None. Success resets the streak.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Opening is about a run of failures in a row rather than how many failures exist in the whole list.",
+      "Opening is about a run of failures in a row, not how many failures exist in the whole list.",
       "Scan left to right with a counter. Increment on failure, reset on success, and stop when the counter hits threshold.",
-      "streak = 0; for i, outcome in enumerate(.): streak = streak+1 if failure else 0; if streak == threshold: return i."
+      "streak = 0; for i, outcome in enumerate(...): streak = streak+1 if failure else 0; if streak == threshold: return i."
     ],
     "explanation": "A consecutive-failure policy is a simplified breaker trigger. A real breaker also needs an open duration and half-open probes.",
     "complexity": "O(n) time and O(1) space.",
@@ -4592,12 +4592,12 @@
     "starter": "def opening_index(outcomes, threshold):\n    \"\"\"Existing open check: tests open too late or on lifetime totals.\"\"\"\n    streak = 0\n    for success in outcomes:\n        if not success:\n            streak += 1\n            if streak >= threshold:\n                return streak\n    return None\n",
     "constraints": [
       "outcomes contains booleans: True is success, False is failure. threshold is a positive integer. Return the zero-based index of the first threshold-length failure streak, or None. Success resets the streak.",
-      "Do not mutate input values; use the Python standard library only."
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
-      "Opening is about a run of failures in a row rather than how many failures exist in the whole list.",
+      "Opening is about a run of failures in a row, not how many failures exist in the whole list.",
       "Scan left to right with a counter. Increment on failure, reset on success, and stop when the counter hits threshold.",
-      "streak = 0; for i, outcome in enumerate(.): streak = streak+1 if failure else 0; if streak == threshold: return i."
+      "streak = 0; for i, outcome in enumerate(...): streak = streak+1 if failure else 0; if streak == threshold: return i."
     ],
     "explanation": "A consecutive-failure policy is a simplified breaker trigger. A real breaker also needs an open duration and half-open probes.",
     "complexity": "O(n) time and O(1) space.",
@@ -4677,13 +4677,13 @@
     "entrypoint": "redact",
     "starter": "def redact(value):\n    \"\"\"Finish nested redaction for password, token, and authorization keys.\"\"\"\n    if isinstance(value, dict):\n        out = {}\n        for key, item in value.items():\n            # TODO 1: redact when key.lower() is password, token, or authorization.\n            # TODO 2: otherwise recurse into item.\n            out[key] = item\n        return out\n    if isinstance(value, list):\n        # TODO 3: recurse into each list item.\n        return value\n    return value\n",
     "constraints": [
-      "Recursively handle dictionaries, lists and JSON scalars. Replace values of case-insensitive keys password, token and authorization with \"[REDACTED]\". Preserve key spelling and all other values; input keys are strings.",
-      "Do not mutate input values; use the Python standard library only."
+      "Recursively handle dictionaries, lists and JSON scalars. Replace values of case-insensitive keys password, token and authorization with \"[REDACTED]\". Preserve key spelling and all other values. Input keys are strings.",
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
       "Redaction is a structural walk: containers are rebuilt, scalars pass through, sensitive keys swap their values.",
       "Branch on type. For mappings, decide per key whether to replace the value or recurse. For sequences, map redact over items.",
-      "if dict: {k: (\"[REDACTED]\" if k.lower() in sensitive else redact(v)) for k,v in .}; if list: [redact(x) for x in .]; else return value."
+      "if dict: {k: (\"[REDACTED]\" if k.lower() in sensitive else redact(v)) for k,v in ...}; if list: [redact(x) for x in ...]; else return value."
     ],
     "explanation": "Build new containers recursively. This policy is intentionally explicit; it does not detect secrets embedded in arbitrary free text.",
     "complexity": "O(n) time and space for all visited values; O(depth) recursion stack.",
@@ -4778,13 +4778,13 @@
     "entrypoint": "redact",
     "starter": "def redact(value):\n    \"\"\"Existing redactor: tests still leak nested and mixed-case secrets.\"\"\"\n    if isinstance(value, dict):\n        for key in list(value.keys()):\n            if key in {\"password\", \"token\", \"authorization\"}:\n                value[key] = \"[REDACTED]\"\n        return value\n    return value\n",
     "constraints": [
-      "Recursively handle dictionaries, lists and JSON scalars. Replace values of case-insensitive keys password, token and authorization with \"[REDACTED]\". Preserve key spelling and all other values; input keys are strings.",
-      "Do not mutate input values; use the Python standard library only."
+      "Recursively handle dictionaries, lists and JSON scalars. Replace values of case-insensitive keys password, token and authorization with \"[REDACTED]\". Preserve key spelling and all other values. Input keys are strings.",
+      "Do not mutate input values. Use the Python standard library only."
     ],
     "hints": [
       "Redaction is a structural walk: containers are rebuilt, scalars pass through, sensitive keys swap their values.",
       "Branch on type. For mappings, decide per key whether to replace the value or recurse. For sequences, map redact over items.",
-      "if dict: {k: (\"[REDACTED]\" if k.lower() in sensitive else redact(v)) for k,v in .}; if list: [redact(x) for x in .]; else return value."
+      "if dict: {k: (\"[REDACTED]\" if k.lower() in sensitive else redact(v)) for k,v in ...}; if list: [redact(x) for x in ...]; else return value."
     ],
     "explanation": "Build new containers recursively. This policy is intentionally explicit; it does not detect secrets embedded in arbitrary free text.",
     "complexity": "O(n) time and space for all visited values; O(depth) recursion stack.",

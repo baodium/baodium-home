@@ -145,7 +145,7 @@ export function ShortSeriesChart({
               {item.label}
             </li>
           ))}
-          <li className="font-mono text-[0.68rem] ">{yUnit}</li>
+          <li className="font-mono text-[0.68rem] uppercase tracking-[0.12em]">{yUnit}</li>
         </ul>
       </div>
     </div>

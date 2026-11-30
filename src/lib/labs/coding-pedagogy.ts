@@ -1,6 +1,6 @@
 import type { CodingCase, CodingProblem } from "./coding";
 
-/** Hint steps are always concept  to  approach  to  partial sketch. */
+/** Hint steps are always concept → approach → partial sketch. */
 export const HINT_STEPS = [
   { id: "concept", label: "First hint" },
   { id: "approach", label: "Second hint" },

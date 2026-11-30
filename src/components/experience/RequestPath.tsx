@@ -5,8 +5,8 @@ import { ServiceFlowGraph } from "@/components/experience/ServiceFlowGraph";
 
 /**
  * Live service graph.
- * Baseline: Client  to  Product Page  to  Catalog.
- * Personalized: Product Page  to  Recommendation  to  shared 40-conn pool  to  DB.
+ * Baseline: Client → Product Page → Catalog.
+ * Personalized: Product Page → Recommendation → shared 40-conn pool → DB.
  */
 export function RequestPath({
   snap,
@@ -24,7 +24,7 @@ export function RequestPath({
       <div className="border-b border-[color:var(--exp-line)] px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <p className="exp-kicker">Service path</p>
-          <p className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
+          <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
             {c.featureDisabledForNew
               ? "New callers stay on Catalog"
               : flagLive

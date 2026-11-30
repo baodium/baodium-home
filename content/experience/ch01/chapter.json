@@ -1,8 +1,8 @@
 {
   "id": "ch01",
   "number": 1,
-  "title": "Resource contention in production",
-  "headline": "A product-page change exhausts a 40-connection pool",
+  "title": "Resource Contention in Production",
+  "headline": "The recommendation row that slowed checkout",
   "book_url": "https://baodium.com/system-design/chapter-1",
   "experience_url": "https://baodium.com/system-design/experience/chapter-1",
   "builds_on": null,
@@ -45,7 +45,7 @@
       "id": "operate",
       "title": "The pool",
       "minutes": 12,
-      "source": "existing Guided, Practice, and Challenge lab at the chapter-1 route",
+      "source": "existing site: /system-design/experience/chapter-1 (Guided, Practice, Challenge)",
       "note": "Keep your current implementation. Start it from the recommendation-call act's state (100% rollout, pool full)."
     },
     {
@@ -78,13 +78,13 @@
     }
   ],
   "takeaways": [
-    "Query time stayed near 70 ms while acquire p99 reached about 600 ms.",
-    "At 1% rollout, personalised traffic alone kept all 40 connections busy.",
+    "Acquisition is not execution: requests waited for a connection while the SQL stayed fast.",
+    "Exposure is not traffic: '1% of customers' said nothing about lookups reaching one pool of 40.",
     "Optional work must stay optional: bounded permits, a time budget derived from the deadline, and a fallback."
   ],
   "next_teaser": {
     "chapter": 2,
-    "text": "Baodium plans capacity for its biggest sale, and you do the arithmetic before the rollout begins."
+    "text": "Baodium plans capacity for its biggest sale, and you do the arithmetic before the rollout, not after."
   },
   "files": {
     "reference_experience": "experience/reference.html",

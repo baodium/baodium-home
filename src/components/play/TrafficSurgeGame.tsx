@@ -46,7 +46,7 @@ import {
 const catalog = getPlayGame("traffic-surge");
 
 const idleSnap: SurgeSnap = emptySurgeSnap(
-  "Both 300 and 400 a second pass the bar. 480 a second does not.",
+  "300 a second passes. 400 a second passes. 480 a second does not.",
 );
 
 function toneFor(met: boolean | null): CriterionTone {
@@ -385,7 +385,7 @@ export function TrafficSurgeGame() {
               <DrillPanelHeading
                 status={
                   <span className="flex flex-col items-end gap-1 sm:flex-row sm:items-baseline sm:gap-3">
-                    <span className="font-mono text-[0.68rem] ">
+                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em]">
                       {statusLabel}
                     </span>
                     <span className="max-w-xs text-right">{snap.message}</span>
@@ -423,7 +423,7 @@ export function TrafficSurgeGame() {
                     <tr>
                       <td>Stage</td>
                       <td>{snap.arrivals.toFixed(0)}/s</td>
-                      <td>The load-test row running now follows the ladder 300, 400, 480, 560.</td>
+                      <td>The load-test row running now. The ladder is 300, 400, 480, 560.</td>
                     </tr>
                     <tr>
                       <td>Acquire p95</td>
@@ -465,7 +465,7 @@ export function TrafficSurgeGame() {
                 />
                 <PlayMeter
                   label="Rejections"
-                  tip="Share of requests this stage turns away, with the bar at 1 percent."
+                  tip="Share of requests this stage turns away. The bar is 1 percent."
                   value={1 - snap.successRate}
                   max={0.25}
                   format={(n) => `${(n * 100).toFixed(1)}%`}

@@ -12,16 +12,17 @@ import {
   type DirectoryMark,
 } from "@/lib/learning/directory-progress";
 import { ChapterPlate } from "@/components/learning/ChapterPlate";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { CHAPTERS, directoryStatus, labActionLabel, type ChapterRecord } from "@/lib/learning/registry";
 import { usePrefersReducedMotion } from "@/lib/motion-prefs";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 function progressLabel(chapter: ChapterRecord, mark: DirectoryMark | undefined, reading: boolean) {
-  if (mark?.finished) return "Passed";
-  if (mark?.opened || reading) return "In progress";
-  return "Not started";
+  if (mark?.finished && chapter.labKind === "full") return "Finished";
+  if (mark?.finished) return "Lab finished";
+  if (mark?.opened) return "Opened";
+  if (reading) return "Reading";
+  return null;
 }
 
 export function ExperienceHub() {
@@ -37,16 +38,21 @@ export function ExperienceHub() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <PageHeader
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Labs", href: "/labs" },
-          { label: "Book labs" },
-        ]}
-        eyebrow="Practical System Design"
-        title="Book labs that follow the manuscript’s incidents."
-        description={`Of the book’s ${CHAPTERS.length} chapters, ${full} open as full incidents on a shared clock and ${short} as shorter book labs built around one failure. The other ${book} link to the chapter itself, or to an incident or lesson that practices the same technique. Progress stays in this browser with no sign-in.${finished > 0 ? ` Finished on this device: ${finished}.` : ""}`}
-      />
+      <header className="max-w-2xl">
+        <p className="exp-kicker">Practical System Design</p>
+        <h1 className="lab-title mt-3 max-w-[18em] text-balance text-[clamp(2.15rem,4vw,3.15rem)] leading-[1.16] tracking-[-0.02em] text-[color:var(--exp-fg)]">
+          Chapter labs that follow the manuscript’s incidents.
+        </h1>
+        <p className="mt-5 max-w-[40rem] text-[1.125rem] leading-[1.7] text-[color:var(--exp-muted)]">
+          Of the book’s {CHAPTERS.length} chapters, {full} open as full incidents on a shared clock
+          and {short} as shorter labs built around one failure. The other {book} link to the
+          chapter itself, or to a product lab or guided lesson that practices the same idea.
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-[color:var(--exp-faint)]">
+          Progress is saved in this browser. No sign-in.
+          {finished > 0 ? ` Finished on this device: ${finished}.` : ""}
+        </p>
+      </header>
 
       {featured ? (
         <motion.div
@@ -55,12 +61,7 @@ export function ExperienceHub() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduced ? 0 : 0.5, ease }}
         >
-          <ChapterCard
-            chapter={featured}
-            {...(marks[featured.slug] ? { mark: marks[featured.slug] } : {})}
-            reading={Boolean(reading[featured.slug])}
-            featured
-          />
+          <ChapterCard chapter={featured} mark={marks[featured.slug]} reading={Boolean(reading[featured.slug])} featured />
         </motion.div>
       ) : null}
 
@@ -73,11 +74,7 @@ export function ExperienceHub() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduced ? 0 : 0.4, delay: reduced ? 0 : Math.min(index, 8) * 0.03, ease }}
           >
-            <ChapterCard
-              chapter={chapter}
-              {...(marks[chapter.slug] ? { mark: marks[chapter.slug] } : {})}
-              reading={Boolean(reading[chapter.slug])}
-            />
+            <ChapterCard chapter={chapter} mark={marks[chapter.slug]} reading={Boolean(reading[chapter.slug])} />
           </motion.li>
         ))}
       </ol>
@@ -135,7 +132,7 @@ function ChapterCard({
               className="mt-5 inline-flex items-center gap-2 text-[0.95rem] text-[color:var(--exp-accent-text)]"
             >
               {action}
-              <span aria-hidden="true"> to </span>
+              <span aria-hidden="true">→</span>
             </Link>
           ) : null}
         </div>
@@ -159,7 +156,7 @@ function ChapterCard({
             className="mt-4 inline-flex items-center gap-2 text-sm text-[color:var(--exp-accent-text)]"
           >
             {action}
-            <span aria-hidden="true"> to </span>
+            <span aria-hidden="true">→</span>
           </Link>
         ) : (
           <Link
@@ -167,7 +164,7 @@ function ChapterCard({
             className="mt-4 inline-flex items-center gap-2 text-sm text-[color:var(--exp-accent-text)]"
           >
             {chapter.practice?.label ?? "Read the chapter"}
-            <span aria-hidden="true"> to </span>
+            <span aria-hidden="true">→</span>
           </Link>
         )}
       </div>

@@ -55,6 +55,8 @@ import { Segmented } from "@/components/ui/Segmented";
 import { selectPedagogyLesson } from "@/lib/experience/pedagogy";
 import { narrateChapter1 } from "@/lib/experience/narrator";
 import { LearningWorkbench } from "@/components/learning/LearningWorkbench";
+import { CH1_GUIDED_STAGE_COUNT } from "@/lib/learning/registry";
+
 const STEP_ORDER = chapter1Scenario.steps.map((s) => s.id);
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -121,6 +123,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
 
   const stepDef = scenario.steps.find((s) => s.id === stepId)!;
   const stepIndex = STEP_ORDER.indexOf(stepId);
+  const guidedCount = STEP_ORDER.length;
 
   const sync = useCallback(() => {
     const s = snapshot(engineRef.current);
@@ -233,8 +236,8 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
     sync();
     logAction(
       live?.invokedRecommendation
-        ? `Ran get_product_page as ${req.id}, and the call took a connection.`
-        : `Ran get_product_page as ${req.id}; Recommendation was not called.`,
+        ? `Ran get_product_page as ${req.id}. The call took a connection.`
+        : `Ran get_product_page as ${req.id}. Recommendation was not called.`,
     );
   };
 
@@ -283,7 +286,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
     setSimFrozen(engineRef.current, false);
     setRunning(true);
     sync();
-    logAction(`Exposure ${pct}%`);
+    logAction(`Exposure → ${pct}%`);
   };
 
   const startPressure = () => {
@@ -448,7 +451,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
     setFocusedReq(null);
     setTraced(false);
     setSawWaiters(false);
-    logAction(`Replay from seed ${replaySeed} restored the queue and clock.`);
+    logAction(`Replay from seed ${replaySeed}. Queue and clock restored.`);
     sync();
   };
 
@@ -639,7 +642,6 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
           }))}
           stepId={stepId}
           mode={mode}
-          showCount={!embedded}
         />
 
         <div className="flex flex-wrap items-center gap-3">
@@ -669,7 +671,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                 disabled: !decision && mode === "guided",
                 title:
                   !decision && mode === "guided"
-                    ? "Finish Guided mode before Practice opens."
+                    ? "Finish the guided decision first."
                     : "In Practice, the controls stay open after you have seen the incident once.",
               },
               {
@@ -678,8 +680,8 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                 disabled: !decision && mode === "guided",
                 title:
                   !decision && mode === "guided"
-                    ? "Finish Practice before Challenge opens."
-                    : "Challenge starts mid-incident without naming the fix in the prompt. A pass comes from the numbers.",
+                    ? "Finish the guided path first."
+                    : "Challenge starts mid-incident. The prompt does not name the fix. A pass comes from the numbers.",
               },
             ]}
           />
@@ -726,7 +728,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                   className="exp-panel border-[color-mix(in_srgb,var(--exp-accent)_28%,transparent)]"
                   initial={reduced ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  {...(reduced ? {} : { exit: { opacity: 0, y: -6 } })}
+                  exit={reduced ? undefined : { opacity: 0, y: -6 }}
                   transition={{ duration: reduced ? 0 : 0.35, ease }}
                 >
                   <h2 className="lesson-rail-title">
@@ -872,7 +874,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                             key={label}
                             className="flex items-baseline justify-between gap-2 rounded-lg border border-[color:var(--exp-line)] bg-[color:var(--exp-panel)] px-3 py-2"
                           >
-                            <span className="font-mono text-[0.68rem] text-[color:var(--exp-faint)]">
+                            <span className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-[color:var(--exp-faint)]">
                               {label}
                             </span>
                             <span className="tabular-nums text-[color:var(--exp-fg)]">{value}</span>
@@ -926,7 +928,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                   </p>
                   <div className="mt-4 space-y-3">
                     <div>
-                      <p className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
+                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
                         Your objective
                       </p>
                       <p className="mt-1 text-sm text-[color:var(--exp-fg)]">
@@ -934,7 +936,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                       </p>
                     </div>
                     <div>
-                      <p className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
+                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
                         Getting started
                       </p>
                       <p className="mt-1 text-sm text-[color:var(--exp-muted)]">
@@ -942,7 +944,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
                       </p>
                     </div>
                     <div className="rounded-xl border border-[color:var(--exp-line)] bg-[color:var(--exp-panel)] px-3 py-2.5">
-                      <p className="font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
+                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
                         Live metrics
                       </p>
                       <ul className="mt-2 grid gap-2 sm:grid-cols-2">

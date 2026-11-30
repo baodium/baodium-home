@@ -63,7 +63,7 @@ export function CascadePortrait({
         </button>
       </div>
       <p className="topology-description">
-        Request path: Gateway  to  Checkout  to  Payment  to  external Provider. Select a
+        Request path: Gateway → Checkout → Payment → external Provider. Select a
         service to inspect its measurements.
       </p>
       <div
