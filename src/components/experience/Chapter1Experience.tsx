@@ -642,6 +642,7 @@ export function Chapter1Experience({ embedded = false }: { embedded?: boolean })
           }))}
           stepId={stepId}
           mode={mode}
+          embedded={embedded}
         />
 
         <div className="flex flex-wrap items-center gap-3">

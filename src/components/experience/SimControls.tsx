@@ -78,7 +78,7 @@ export function SimControls({
       />
       {reducedMotion ? (
         <p className="w-full font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
-          Reduced motion. Step mode friendly; essential state stays readable.
+          Reduced motion. Step mode friendly; essential state remains readable.
         </p>
       ) : null}
     </div>
