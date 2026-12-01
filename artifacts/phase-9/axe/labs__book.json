@@ -1,0 +1,84 @@
+{
+  "route": "/labs/book",
+  "status": 200,
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "nodes": [
+        {
+          "target": [
+            ".text-\\[0\\.78rem\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.78rem] text-[color:var(--exp-faint)]\">Chapter <!-- -->01<!-- --> · <!-- -->Full incident<!-- --> · Not started</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #6e7a74, background color: #ffffff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "li:nth-child(1) > article > .p-4.sm\\:p-5.flex-1 > .text-\\[0\\.75rem\\].font-mono.text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.75rem] text-[color:var(--exp-faint)]\">Chapter <!-- -->02<!-- --> · Not started</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #6e7a74, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "li:nth-child(2) > article > .p-4.sm\\:p-5.flex-1 > .text-\\[0\\.75rem\\].font-mono.text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.75rem] text-[color:var(--exp-faint)]\">Chapter <!-- -->03<!-- --> · Not started</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #6e7a74, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "li:nth-child(3) > article > .p-4.sm\\:p-5.flex-1 > .text-\\[0\\.75rem\\].font-mono.text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.75rem] text-[color:var(--exp-faint)]\">Chapter <!-- -->04<!-- --> · Not started</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #6e7a74, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "li:nth-child(4) > article > .p-4.sm\\:p-5.flex-1 > .text-\\[0\\.75rem\\].font-mono.text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.75rem] text-[color:var(--exp-faint)]\">Chapter <!-- -->05<!-- --> · Not started</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.4 (foreground color: #6f7b75, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "li:nth-child(5) > article > .p-4.sm\\:p-5.flex-1 > .text-\\[0\\.75rem\\].font-mono.text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.75rem] text-[color:var(--exp-faint)]\">Chapter <!-- -->06<!-- --> · Not started</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #707c76, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "li:nth-child(6) > article > .p-4.sm\\:p-5.flex-1 > .text-\\[0\\.75rem\\].font-mono.text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.75rem] text-[color:var(--exp-faint)]\">Chapter <!-- -->07<!-- --> · Not started</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #717d77, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "li:nth-child(7) > article > .p-4.sm\\:p-5.flex-1 > .text-\\[0\\.75rem\\].font-mono.text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.75rem] text-[color:var(--exp-faint)]\">Chapter <!-- -->08<!-- --> · Not started</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.1 (foreground color: #74807a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    }
+  ],
+  "passes": 23,
+  "incomplete": 1
+}

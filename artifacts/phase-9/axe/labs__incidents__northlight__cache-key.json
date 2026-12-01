@@ -1,0 +1,7 @@
+{
+  "route": "/labs/incidents/northlight/cache-key",
+  "status": 200,
+  "violations": [],
+  "passes": 31,
+  "incomplete": 2
+}

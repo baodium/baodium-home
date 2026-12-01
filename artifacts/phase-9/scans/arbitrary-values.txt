@@ -1,0 +1,200 @@
+src/components/play/DrillTip.tsx:129:            className="drill-tip-btn inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-[color:var(--drill-line-strong)] font-mono text-[0.72rem] leading-none text-[color:var(--drill-fg)]"
+src/components/play/DrillTip.tsx:141:              className="fixed z-[80] rounded-xl border border-[color-mix(in_srgb,var(--drill-signal)_35%,transparent)] bg-[color:var(--drill-panel)] px-3 py-2.5 text-left text-[0.78rem] leading-snug text-[color:var(--drill-fg)] shadow-[0_18px_40px_-22px_rgba(26,35,48,0.45)]"
+src/components/play/DrillTip.tsx:176:      <span className="flex justify-between gap-3 text-[0.82rem] text-[color:var(--drill-muted)]">
+src/components/play/DrillTip.tsx:189:        <span className="mt-1.5 block text-[0.84rem] leading-relaxed text-[color:var(--drill-muted)]">
+src/components/play/viz/CascadeTopologyViz.tsx:29:    <div className="overflow-hidden rounded-2xl border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)]">
+src/components/play/viz/CascadeTopologyViz.tsx:32:          <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)]">
+src/components/play/viz/CascadeTopologyViz.tsx:40:        <p className="font-mono text-[0.72rem] tabular-nums text-[color:var(--drill-fg)]">
+src/components/play/viz/TailDistributionViz.tsx:38:    <div className="overflow-hidden rounded-2xl border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)]">
+src/components/play/viz/TailDistributionViz.tsx:41:          <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)]">
+src/components/play/viz/TailDistributionViz.tsx:48:        <p className="font-mono text-[0.72rem] tabular-nums text-[color:var(--drill-fg)]">
+src/components/play/viz/TailDistributionViz.tsx:99:      <div className="border-t border-[color:var(--drill-line)] px-4 py-3 text-[0.75rem] leading-relaxed text-[color:var(--drill-muted)] sm:px-5">
+src/components/play/viz/SloWavesViz.tsx:83:    <div className="overflow-hidden rounded-2xl border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)]">
+src/components/play/viz/SloWavesViz.tsx:86:          <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)]">
+src/components/play/viz/SloWavesViz.tsx:93:        <p className="font-mono text-[0.72rem] tabular-nums text-[color:var(--drill-fg)]">
+src/components/play/viz/SloWavesViz.tsx:161:      <div className="flex flex-wrap gap-4 border-t border-[color:var(--drill-line)] px-4 py-2.5 text-[0.72rem] text-[color:var(--drill-muted)] sm:px-5">
+src/components/play/viz/SloWavesViz.tsx:163:          <span className="h-0.5 w-4 bg-[color:var(--drill-signal)]" aria-hidden />
+src/components/play/viz/SloWavesViz.tsx:167:          <span className="inline-block h-2.5 w-4 rounded-[2px] bg-[color:var(--drill-accent)] opacity-80" aria-hidden />
+src/components/play/viz/AdmissionQueueViz.tsx:33:    <div className="overflow-hidden rounded-2xl border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)]">
+src/components/play/viz/AdmissionQueueViz.tsx:36:          <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)]">
+src/components/play/viz/AdmissionQueueViz.tsx:43:        <p className="font-mono text-[0.72rem] tabular-nums text-[color:var(--drill-fg)]">
+src/components/play/viz/AdmissionQueueViz.tsx:116:      <div className="border-t border-[color:var(--drill-line)] px-4 py-3 text-[0.75rem] leading-relaxed text-[color:var(--drill-muted)] sm:px-5">
+src/components/play/viz/CacheHeatmapViz.tsx:32:    <div className="overflow-hidden rounded-2xl border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)]">
+src/components/play/viz/CacheHeatmapViz.tsx:35:          <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)]">
+src/components/play/viz/CacheHeatmapViz.tsx:42:        <p className="font-mono text-[0.72rem] tabular-nums text-[color:var(--drill-fg)]">
+src/components/play/viz/CacheHeatmapViz.tsx:80:      <div className="border-t border-[color:var(--drill-line)] px-4 py-3 text-[0.75rem] leading-relaxed text-[color:var(--drill-muted)] sm:px-5">
+src/components/play/GameResultPanel.tsx:55:          ? "border-[color-mix(in_srgb,var(--drill-signal)_45%,transparent)] bg-[color-mix(in_srgb,var(--drill-signal)_7%,var(--drill-panel))]"
+src/components/play/GameResultPanel.tsx:56:          : "border-[color-mix(in_srgb,var(--drill-accent)_45%,transparent)] bg-[color-mix(in_srgb,var(--drill-accent)_7%,var(--drill-panel))]"
+src/components/play/GameResultPanel.tsx:68:      <p className="mt-3 text-[0.98rem] leading-relaxed text-[color:var(--drill-fg)]">
+src/components/play/GameResultPanel.tsx:77:              className="flex items-baseline justify-between gap-3 rounded-lg border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)] px-3 py-2"
+src/components/play/GameResultPanel.tsx:79:              <span className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)]">
+src/components/play/GameResultPanel.tsx:83:                className={`tabular-nums text-[0.95rem] ${
+src/components/play/GameResultPanel.tsx:118:      <p className="mt-4 border-t border-[color:var(--drill-line)] pt-4 text-[0.95rem] leading-relaxed text-[color:var(--drill-fg)]">
+src/components/play/TrafficSurgeGame.tsx:388:                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em]">
+src/components/play/DrillTeach.tsx:57:            <p className="mt-4 max-w-2xl text-[0.98rem] leading-relaxed text-[color:var(--drill-fg)]">
+src/components/play/DrillTeach.tsx:61:            <div className="mt-5 space-y-3 text-[1.02rem] leading-relaxed text-[color:var(--drill-muted)]">
+src/components/play/DrillTeach.tsx:66:          <p className="mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-[color:var(--drill-muted)]">
+src/components/play/DrillTeach.tsx:82:            className="mt-5 overflow-hidden rounded-2xl border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)]"
+src/components/play/DrillTeach.tsx:87:                  <p className="min-w-0 flex-1 text-[0.92rem] leading-relaxed text-[color:var(--drill-fg)]">
+src/components/play/DrillTeach.tsx:90:                  <span className="shrink-0 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)] group-open:hidden">
+src/components/play/DrillTeach.tsx:93:                  <span className="hidden shrink-0 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)] group-open:inline">
+src/components/play/DrillTeach.tsx:102:                <p className="font-mono text-[0.68rem] leading-relaxed tracking-[0.02em] text-[color:var(--drill-faint)]">
+src/components/play/DrillTeach.tsx:122:              <p className="mt-2 text-[0.98rem] leading-relaxed text-[color:var(--drill-muted)]">
+src/components/play/DrillTeach.tsx:127:            <details className="drill-prose-more group overflow-hidden rounded-2xl border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)]">
+src/components/play/DrillTeach.tsx:130:                  <span className="font-serif text-[1.05rem] tracking-[-0.02em] text-[color:var(--drill-fg)]">
+src/components/play/DrillTeach.tsx:133:                  <span className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)] group-open:hidden">
+src/components/play/DrillTeach.tsx:136:                  <span className="hidden font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[color:var(--drill-faint)] group-open:inline">
+src/components/play/DrillTeach.tsx:142:                <div className="space-y-3 text-[0.95rem] leading-relaxed text-[color:var(--drill-muted)]">
+src/components/play/DrillTeach.tsx:146:                  <p className="text-[0.95rem] leading-relaxed text-[color:var(--drill-muted)]">
+src/components/play/DrillTeach.tsx:154:                      className="rounded-md border border-[color:var(--drill-line)] bg-[color:var(--drill-panel-raise,#fff)] px-2.5 py-1 font-mono text-[0.68rem] tracking-[0.02em] text-[color:var(--drill-muted)]"
+src/components/play/DrillTeach.tsx:174:              <p className="mt-2 text-[0.98rem] leading-relaxed text-[color:var(--drill-fg)]">
+src/components/play/DrillTeach.tsx:181:                <p className="text-[0.98rem] leading-relaxed text-[color:var(--drill-muted)]">
+src/components/play/DrillTeach.tsx:193:                    className="rounded-md border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)] px-2.5 py-1 font-mono text-[0.68rem] tracking-[0.02em] text-[color:var(--drill-muted)]"
+src/components/play/DrillTeach.tsx:203:              <p className="mt-2 text-[0.98rem] leading-relaxed text-[color:var(--drill-muted)]">
+src/components/play/DrillTeach.tsx:226:        <div className="text-[0.82rem] leading-snug text-[color:var(--drill-muted)]">
+src/components/play/TailLatencyGame.tsx:386:                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em]">
+src/components/play/CacheRouletteGame.tsx:430:                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em]">
+src/components/experience/SimControls.tsx:60:          className="font-mono text-[0.7rem] tabular-nums text-[color:var(--exp-faint)]"
+src/components/experience/SimControls.tsx:80:        <p className="w-full font-mono text-[0.65rem] text-[color:var(--exp-faint)]">
+src/components/play/DrillSuccessCriteria.tsx:17:      className="rounded-2xl border border-[color:var(--drill-line)] bg-[color:var(--drill-panel)] p-4 sm:p-5"
+src/components/play/DrillSuccessCriteria.tsx:22:        <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[color:var(--drill-faint)]">
+src/components/play/DrillSuccessCriteria.tsx:30:              ? "border-[color-mix(in_srgb,var(--drill-signal)_40%,transparent)] bg-[color-mix(in_srgb,var(--drill-signal)_8%,var(--drill-panel))]"
+src/components/play/DrillSuccessCriteria.tsx:32:                ? "border-[color-mix(in_srgb,var(--drill-accent)_40%,transparent)] bg-[color-mix(in_srgb,var(--drill-accent)_8%,var(--drill-panel))]"
+src/components/play/DrillSuccessCriteria.tsx:33:                : "border-[color:var(--drill-line)] bg-[color:var(--drill-panel-soft)]";
+src/components/play/DrillSuccessCriteria.tsx:52:                  <span className="tabular-nums text-[0.92rem] text-[color:var(--drill-fg)]">
+src/components/play/DrillSuccessCriteria.tsx:56:                    className={`font-mono text-[0.72rem] uppercase tracking-[0.08em] ${markColor}`}
+src/components/play/DrillSuccessCriteria.tsx:62:              <p className="mt-1.5 text-[0.86rem] leading-relaxed text-[color:var(--drill-muted)]">
+src/components/ui/MetricValue.tsx:38:      {unit ? <span className="ml-1 text-[0.62em] font-normal tracking-normal text-[color:var(--exp-faint,var(--drill-faint))]">{unit}</span> : null}
+src/components/play/PlayMeter.tsx:23:      ? "bg-[color:var(--drill-accent)]"
+src/components/play/PlayMeter.tsx:25:        ? "bg-[color:var(--drill-warn)]"
+src/components/play/PlayMeter.tsx:26:        : "bg-[color:var(--drill-signal)]";
+src/components/play/PlayMeter.tsx:29:      <div className="flex justify-between gap-3 text-[0.72rem] tracking-wide text-[color:var(--drill-muted)]">
+src/components/play/PlayMeter.tsx:39:      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[color:var(--drill-track)]">
+src/components/experience/TrainingBrief.tsx:34:      className="mt-7 overflow-hidden rounded-2xl border border-[color:var(--exp-line)] bg-[color:var(--exp-panel)] shadow-[0_22px_48px_-30px_rgba(26,35,48,0.2)]"
+src/components/experience/TrainingBrief.tsx:37:        <p className="text-[0.98rem] leading-relaxed text-[color:var(--exp-fg)]">
+src/components/experience/TrainingBrief.tsx:41:        <p className="font-mono text-[0.72rem] leading-relaxed tracking-[0.02em] text-[color:var(--exp-amber-text)]">
+src/components/play/CascadeGame.tsx:445:                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em]">
+src/components/experience/OpsMetricsPanel.tsx:31:        <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+src/components/experience/OpsMetricsPanel.tsx:123:              ? "border-[color-mix(in_srgb,var(--exp-accent)_35%,transparent)] bg-[color-mix(in_srgb,var(--exp-accent)_8%,transparent)]"
+src/components/experience/OpsMetricsPanel.tsx:124:              : "border-[color:var(--exp-line)] bg-[color:var(--exp-chip)]"
+src/components/experience/OpsMetricsPanel.tsx:128:            <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[color:var(--exp-faint)]">
+src/components/experience/OpsMetricsPanel.tsx:141:          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[color:var(--exp-slot-free)]">
+src/components/experience/OpsMetricsPanel.tsx:145:                  ? "bg-[color:var(--exp-accent)]"
+src/components/experience/OpsMetricsPanel.tsx:146:                  : "bg-[color:var(--exp-slot-base)]"
+src/components/experience/OpsMetricsPanel.tsx:198:        <span className="ml-1 text-[0.6rem] text-[color:var(--exp-faint)]">{hint}</span>
+src/components/experience/OpsMetricsPanel.tsx:201:        <p className="mt-1.5 line-clamp-1 text-[0.62rem] leading-snug text-[color:var(--exp-accent-text)]">
+src/components/experience/OpsMetricsPanel.tsx:208:          className="pointer-events-none absolute bottom-[calc(100%+6px)] left-0 z-20 hidden w-[min(16rem,70vw)] rounded-lg border border-[color:var(--exp-line-strong)] bg-[color:var(--exp-panel)] px-2.5 py-2 text-left text-[0.68rem] leading-snug text-[color:var(--exp-fg)] shadow-[0_14px_32px_-18px_rgba(26,35,48,0.4)] group-focus-within/gauge:block group-hover/gauge:block"
+src/components/experience/OpsMetricsPanel.tsx:232:      <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+src/components/experience/OpsMetricsPanel.tsx:240:          <p className="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[color:var(--exp-faint)]">p50</p>
+src/components/experience/OpsMetricsPanel.tsx:246:          <p className="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[color:var(--exp-faint)]">p99</p>
+src/components/play/PlayHub.tsx:54:            className="mt-10 h-px origin-left bg-[color-mix(in_srgb,#1b6b62_55%,transparent)] md:mt-12"
+src/components/play/PlayHub.tsx:93:        className="lift-card group relative grid overflow-hidden border border-ink/12 bg-[#f7faf8] no-underline hover:border-[color-mix(in_srgb,#1b6b62_45%,transparent)] md:grid-cols-12 [&_*]:no-underline"
+src/components/play/PlayHub.tsx:95:        <div className="relative z-[1] border-b border-ink/8 bg-[#eef3f1] p-5 md:col-span-5 md:border-b-0 md:border-r md:p-7">
+src/components/play/PlayHub.tsx:106:          <p className="mt-3 max-w-xl font-serif text-[1.15rem] leading-snug tracking-[-0.01em] text-ink">
+src/components/play/PlayHub.tsx:109:          <p className="mt-3 max-w-xl text-[1.02rem] leading-relaxed text-muted">
+src/components/play/PlayHub.tsx:112:          <p className="mt-4 max-w-xl border-t border-ink/8 pt-4 text-[0.92rem] leading-relaxed text-ink/75">
+src/components/play/PlayHub.tsx:143:        className="lift-card group relative flex h-full flex-col overflow-hidden border border-ink/10 bg-[#f7faf8] no-underline hover:border-[color-mix(in_srgb,#1b6b62_40%,transparent)] sm:flex-row [&_*]:no-underline"
+src/components/play/PlayHub.tsx:145:        <div className="relative z-[1] flex min-h-[10rem] flex-[0.95] flex-col justify-center border-b border-ink/8 bg-[#eef3f1] p-4 sm:min-h-0 sm:border-b-0 sm:border-r sm:p-5">
+src/components/play/PlayHub.tsx:153:          <h2 className="font-serif text-[1.4rem] leading-tight tracking-[-0.02em] text-ink md:text-[1.55rem]">
+src/components/play/PlayHub.tsx:156:          <p className="text-[0.98rem] leading-snug text-ink">{game.challenge}</p>
+src/components/play/PlayHub.tsx:157:          <p className="text-[0.92rem] leading-relaxed text-muted">{game.feel}</p>
+src/components/play/PlayHub.tsx:166:    <p className="flex flex-col gap-1 text-[0.68rem] uppercase tracking-[0.16em] text-muted">
+src/components/experience/LiveNarrator.tsx:24:          className="inline-block size-1.5 rounded-full bg-[color:var(--exp-amber)]"
+src/components/experience/LiveNarrator.tsx:28:      <p className="mt-2 text-[0.98rem] leading-snug text-[color:var(--exp-fg)] tabular-nums">
+src/components/experience/chapter/Stage.tsx:58:    <section className="rounded-2xl border border-[#e6ddd2] bg-[#fffdf9] p-4 text-[#241c18] sm:p-5">
+src/components/experience/chapter/Stage.tsx:63:            className={`px-3.5 py-2 text-[0.95rem] ${view === "customer" ? "bg-[#241c18] text-white" : "bg-white text-[#6f625a]"}`}
+src/components/experience/chapter/Stage.tsx:71:            className={`px-3.5 py-2 text-[0.95rem] ${view === "xray" ? "bg-[#241c18] text-white" : "bg-white text-[#6f625a]"}`}
+src/components/experience/chapter/Stage.tsx:78:        <button type="button" className="rounded-lg border border-[#e6ddd2] bg-white px-3.5 py-2 text-[0.95rem]" onClick={onTogglePlay}>
+src/components/experience/chapter/Stage.tsx:81:        <label className="ml-auto flex items-center gap-2 text-[0.95rem] text-[#6f625a]">
+src/components/experience/chapter/Stage.tsx:98:        className="block h-auto w-full rounded-lg bg-[#fbf8f3]"
+src/components/play/DrillPreview.tsx:16:  ok: "bg-[color:var(--drill-signal,#2f7a7e)]",
+src/components/play/DrillPreview.tsx:17:  warn: "bg-[color:var(--drill-warn,#b45309)]",
+src/components/play/DrillPreview.tsx:38:  const titleSize = size === "sm" ? "text-[0.68rem]" : "text-[0.72rem]";
+src/components/play/DrillPreview.tsx:41:      ? "text-[1.35rem] md:text-[1.55rem]"
+src/components/play/DrillPreview.tsx:43:        ? "text-[1.05rem]"
+src/components/play/DrillPreview.tsx:44:        : "text-[1.2rem] md:text-[1.35rem]";
+src/components/play/DrillPreview.tsx:48:      className={`relative flex h-full w-full flex-col justify-between overflow-hidden rounded-xl border border-[color-mix(in_srgb,#1b6b62_12%,transparent)] bg-[#f7faf8] ${pad}`}
+src/components/play/DrillPreview.tsx:65:          valueSize={size === "sm" ? "text-[0.95rem]" : "text-[1.05rem] md:text-[1.15rem]"}
+src/components/experience/chapter/LabPanel.tsx:492:      {notice ? <p className="mb-3 rounded-lg bg-[#f6f1ea] px-3 py-2 text-sm">{notice}</p> : null}
+src/components/experience/chapter/LabPanel.tsx:495:        <div className="rounded-2xl border border-[#e6ddd2] bg-[#fffdf9] p-7 sm:p-8">
+src/components/experience/chapter/LabPanel.tsx:496:          <p className="font-mono text-[0.75rem] uppercase tracking-[0.14em] text-[#b4532a]">The store</p>
+src/components/experience/chapter/LabPanel.tsx:497:          <h2 className="mt-3 font-serif text-[1.7rem] leading-snug tracking-[-0.02em]">A private copy of the store</h2>
+src/components/experience/chapter/LabPanel.tsx:504:            className="mt-6 rounded-lg bg-[#b4532a] px-4 py-2.5 text-[0.98rem] font-semibold text-white"
+src/components/experience/chapter/LabPanel.tsx:512:        <div className="rounded-2xl border border-[#e6ddd2] bg-[#fffdf9] p-7 sm:p-8">
+src/components/experience/chapter/LabPanel.tsx:513:          <h2 className="font-serif text-[1.7rem] leading-snug tracking-[-0.02em]">All lab machines are busy right now</h2>
+src/components/experience/chapter/LabPanel.tsx:514:          <p className="mt-3 text-[1.05rem] leading-relaxed text-[#6f625a]">Try again in a few minutes, or use the other lab.</p>
+src/components/experience/chapter/LabPanel.tsx:518:              className="rounded-lg bg-[#b4532a] px-3.5 py-2 text-sm font-semibold text-white"
+src/components/experience/chapter/LabPanel.tsx:529:        <div className="rounded-2xl border border-[#e6ddd2] bg-[#fffdf9] p-7 sm:p-8">
+src/components/experience/chapter/LabPanel.tsx:530:          <h2 className="font-serif text-[1.7rem] leading-snug tracking-[-0.02em]">Starting your lab</h2>
+src/components/experience/chapter/LabPanel.tsx:531:          <p className="mt-3 text-[1.05rem] leading-relaxed">
+src/components/experience/chapter/LabPanel.tsx:550:        <div className="rounded-2xl border border-[#e6ddd2] bg-[#fffdf9] p-7 sm:p-8">
+src/components/experience/chapter/LabPanel.tsx:551:          <h2 className="font-serif text-[1.7rem] leading-snug tracking-[-0.02em]">The lab did not start</h2>
+src/components/experience/chapter/LabPanel.tsx:552:          <p className="mt-3 text-[1.05rem] leading-relaxed text-[#6f625a]">{error || "Something went wrong starting the lab."}</p>
+src/components/experience/chapter/LabPanel.tsx:556:              className="rounded-lg bg-[#b4532a] px-3.5 py-2 text-sm font-semibold text-white"
+src/components/experience/chapter/LabPanel.tsx:569:            <p className="mb-2 flex flex-wrap items-center gap-3 rounded-lg bg-[#f6f1ea] px-3 py-2 text-sm">
+src/components/experience/chapter/LabPanel.tsx:628:      <ol className="space-y-1.5 text-[1rem]">
+src/components/experience/chapter/LabPanel.tsx:642:      <label className="mt-4 flex items-center gap-2 text-[1rem]">
+src/components/experience/chapter/RequestTimeline.tsx:40:      <div className="relative h-7 overflow-hidden rounded-md bg-[#f6f1ea]">
+src/components/experience/chapter/RequestTimeline.tsx:62:        <span><i className="mr-1 inline-block h-2.5 w-2.5 bg-[#2e6aa8]" />catalog</span>
+src/components/experience/chapter/RequestTimeline.tsx:63:        <span><i className="mr-1 inline-block h-2.5 w-2.5 bg-[#c98a0c]" />waiting for a connection</span>
+src/components/experience/chapter/RequestTimeline.tsx:64:        <span><i className="mr-1 inline-block h-2.5 w-2.5 bg-[#7a4fb3]" />running SQL</span>
+src/components/experience/chapter/RequestTimeline.tsx:65:        <span><i className="mr-1 inline-block h-2.5 w-2.5 bg-[#b9aea4]" />other work</span>
+src/components/experience/chapter/GoDeeperCard.tsx:3:    <section className="rounded-2xl border border-[#e6ddd2] bg-[#fffdf9] p-8 text-[#241c18] sm:p-10">
+src/components/experience/chapter/GoDeeperCard.tsx:4:      <h2 className="font-serif text-[1.85rem] leading-snug tracking-[-0.02em]">
+src/components/experience/chapter/GoDeeperCard.tsx:15:          className="mt-8 inline-flex rounded-lg bg-[#b4532a] px-4 py-2.5 text-base font-semibold text-white"
+src/components/experience/chapter/GoDeeperCard.tsx:23:      <h3 className="mt-10 font-serif text-[1.35rem]">On your own machine</h3>
+src/components/experience/chapter/GoDeeperCard.tsx:27:      <pre className="mt-4 overflow-x-auto rounded-lg bg-[#241c18] p-4 text-base text-[#f6f1ea]">{`./build-lab.sh ../baodium-commerce-base
+src/components/experience/short/ShortLabExperience.tsx:114:          <p className="mt-3 max-w-2xl text-[1.02rem] leading-relaxed text-[color:var(--exp-fg)]">
+src/components/experience/short/ShortLabExperience.tsx:205:                <p className="mt-2 font-mono text-[0.78rem] tabular-nums text-[color:var(--exp-fg)]">{snap.challengeDetail}</p>
+src/components/experience/short/ShortLabExperience.tsx:232:                    <p className="text-[0.78rem] leading-relaxed text-[color:var(--exp-faint)]">
+src/components/experience/short/ShortLabExperience.tsx:254:                  <p className="mt-4 text-[0.78rem] leading-relaxed text-[color:var(--exp-faint)]">
+src/components/experience/short/ShortLabExperience.tsx:263:                <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[color:var(--exp-faint)]">
+src/components/experience/short/ShortLabExperience.tsx:298:                          <span className="mt-0.5 block text-[0.78rem] font-normal leading-snug text-[color:var(--exp-muted)]">
+src/components/experience/short/ShortLabExperience.tsx:338:                        <span className="font-mono text-[0.75rem] tabular-nums text-[color:var(--exp-fg)]">
+src/components/experience/short/ShortLabExperience.tsx:344:                        <p className="mt-1 text-[0.78rem] leading-snug text-[color:var(--exp-faint)]">{control.explain}</p>
+src/components/experience/chapter/StoryPanel.tsx:91:                    className="rounded-lg bg-[#b4532a] px-4 py-2.5 text-[0.95rem] font-semibold text-white disabled:opacity-50"
+src/components/experience/chapter/StoryPanel.tsx:115:            <fieldset className="mt-3 rounded-lg bg-[#f6f1ea] p-3">
+src/components/experience/chapter/StoryPanel.tsx:116:              <legend className="mb-2 text-[1rem] font-semibold">{prediction.question}</legend>
+src/components/experience/chapter/StoryPanel.tsx:119:                  <label key={id} className="flex items-start gap-2 text-[1rem] leading-snug">
+src/components/experience/chapter/StoryPanel.tsx:134:            <p className="mt-4 border-l-[3px] border-[#2f7d4f] bg-[#f2f7f2] px-4 py-3 text-[1rem] leading-relaxed">
+src/components/experience/short/ShortSeriesChart.tsx:64:          <p className="font-mono text-[0.72rem] tabular-nums text-[color:var(--exp-fg)]">
+src/components/experience/short/ShortSeriesChart.tsx:141:        <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 px-3 pb-2 text-[0.75rem] text-[color:var(--exp-muted)]">
+src/components/experience/short/ShortSeriesChart.tsx:148:          <li className="font-mono text-[0.68rem] uppercase tracking-[0.12em]">{yUnit}</li>
+src/components/experience/chapter/ChapterExperience.tsx:180:        <p className="mt-1 text-[1.05rem] leading-relaxed text-[#3e342c]">
+src/components/experience/chapter/ChapterExperience.tsx:203:                  ? "border-[#241c18] bg-[#241c18] text-white"
+src/components/experience/chapter/ChapterExperience.tsx:204:                  : "border-[#e6ddd2] bg-[#fffdf9] text-[#3e342c]"
+src/components/experience/chapter/ChapterExperience.tsx:320:          <ul className="mt-3 list-disc space-y-2 pl-5 text-[1.02rem] leading-relaxed text-[#3e342c]">
+src/components/experience/chapter/Recap.tsx:7:    <section className="mt-4 rounded-2xl border border-[#e6ddd2] bg-[#fffdf9] p-6 text-[#241c18] sm:p-7">
+src/components/experience/chapter/Recap.tsx:21:      <p className="mt-4 text-[1rem] leading-relaxed text-[#6f625a]">
+src/components/experience/chapter/Recap.tsx:25:        <button type="button" className="rounded-lg border border-[#e6ddd2] px-4 py-2.5 text-[0.95rem]" onClick={onOperate}>
+src/components/experience/chapter/Recap.tsx:28:        <button type="button" className="rounded-lg border border-[#e6ddd2] px-4 py-2.5 text-[0.95rem]" onClick={onLiveLab}>
+src/components/experience/Chapter1Experience.tsx:592:          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[#eef3f7]/80"
+src/components/experience/Chapter1Experience.tsx:616:            className="mt-2 font-serif text-[1.05rem] italic leading-snug text-[color:var(--exp-amber-text)] sm:text-[1.12rem]"
+src/components/experience/Chapter1Experience.tsx:734:                  <p className="mt-2 text-[1.02rem] leading-relaxed text-[color:var(--exp-fg)]">
+src/components/experience/Chapter1Experience.tsx:739:                    <div className="mt-4 rounded-xl border border-[color:var(--exp-line)] bg-[color:var(--exp-chip)] p-3">
+src/components/experience/Chapter1Experience.tsx:760:                    <p className="mt-3 rounded-xl border border-[color:var(--exp-line)] bg-[color:var(--exp-chip)] px-3 py-2.5 text-sm leading-relaxed text-[color:var(--exp-muted)]">
+src/components/experience/Chapter1Experience.tsx:848:                      <div className="space-y-3 rounded-xl border border-[color:var(--exp-line)] bg-[color:var(--exp-panel)] px-3.5 py-3">
+src/components/experience/Chapter1Experience.tsx:872:                            className="flex items-baseline justify-between gap-2 rounded-lg border border-[color:var(--exp-line)] bg-[color:var(--exp-panel)] px-3 py-2"
+src/components/experience/Chapter1Experience.tsx:874:                            <span className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-[color:var(--exp-faint)]">
+src/components/experience/Chapter1Experience.tsx:883:                          <p className="text-[0.8rem] text-[color:var(--exp-faint)]">
+src/components/experience/Chapter1Experience.tsx:928:                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+src/components/experience/Chapter1Experience.tsx:936:                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+src/components/experience/Chapter1Experience.tsx:943:                    <div className="rounded-xl border border-[color:var(--exp-line)] bg-[color:var(--exp-panel)] px-3 py-2.5">
+src/components/experience/Chapter1Experience.tsx:944:                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+src/components/experience/Chapter1Experience.tsx:1130:              <p className="text-[0.8rem] text-[color:var(--exp-faint)]">What this sim assumes</p>
+src/components/book/reader/BookPassageNotes.tsx:128:      className="fixed z-[80] w-[min(16.5rem,calc(100vw-1.5rem))] rounded-2xl border border-[color-mix(in_srgb,var(--reader-fg)_12%,transparent)] bg-[var(--reader-page)] p-3 text-[var(--reader-fg)] shadow-[0_18px_40px_-24px_rgba(20,16,12,0.55)]"
+src/components/book/reader/BookPassageNotes.tsx:135:      <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-[var(--reader-muted)]">
+src/components/book/reader/BookPassageNotes.tsx:150:        <button type="submit" className="rounded-full bg-[#241c18] px-3 py-1.5 text-sm text-[#f6f0e8]">
+src/components/book/reader/BookPassageNotes.tsx:173:      <p className="px-1 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-[var(--reader-muted)]">
+src/components/book/reader/BookPassageNotes.tsx:177:        <p className="mt-2 px-1 text-[0.9rem] leading-relaxed text-[var(--reader-muted)]">
+src/components/book/reader/BookPassageNotes.tsx:183:            <li key={note.id} className="rounded-lg bg-[color-mix(in_srgb,var(--reader-fg)_5%,transparent)] px-2 py-1.5">
+src/components/book/reader/BookPassageNotes.tsx:185:                <span className="line-clamp-2 font-serif text-[0.95rem] italic leading-snug">{note.quote}</span>
+src/components/book/reader/BookPassageNotes.tsx:186:                {note.note ? <span className="mt-1 block text-[0.875rem] leading-snug text-[var(--reader-muted)]">{note.note}</span> : null}
+src/components/book/reader/BookPassageNotes.tsx:188:              <button type="button" className="mt-1 text-[0.68rem] text-cinnabar" onClick={() => deleteBookNote(note.id)}>
+src/components/experience/MitigationControls.tsx:56:                className={`exp-btn !min-h-9 !px-3 font-mono text-[0.72rem] ${
+src/components/experience/MitigationControls.tsx:93:          ? "border-[color-mix(in_srgb,var(--exp-amber)_45%,transparent)] bg-[color-mix(in_srgb,var(--exp-amber)_6%,transparent)]"
+src/components/experience/MitigationControls.tsx:94:          : "border-[color:var(--exp-line)] bg-[color:var(--exp-chip)]"
+src/components/experience/MitigationControls.tsx:100:          <span className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[color:var(--exp-amber-text)]">
+src/components/experience/MitigationControls.tsx:105:      <p className="mt-0.5 font-mono text-[0.6rem] text-[color:var(--exp-faint)]">{prod}</p>
+src/components/experience/LittlesLawCallout.tsx:28:        <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]">
+src/components/experience/LittlesLawCallout.tsx:67:        <div className="mb-1.5 flex justify-between font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[color:var(--exp-faint)]">

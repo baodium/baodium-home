@@ -1,0 +1,1073 @@
+[
+  {
+    "route": "/",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/home.json"
+  },
+  {
+    "route": "/about",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/about.json"
+  },
+  {
+    "route": "/news",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/news.json"
+  },
+  {
+    "route": "/projects",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/projects.json"
+  },
+  {
+    "route": "/labs",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/labs.json"
+  },
+  {
+    "route": "/book",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book.json"
+  },
+  {
+    "route": "/labs/lessons",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/labs__lessons.json"
+  },
+  {
+    "route": "/labs/exercises",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/labs__exercises.json"
+  },
+  {
+    "route": "/labs/book",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__book.json"
+  },
+  {
+    "route": "/labs/local",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/labs__local.json"
+  },
+  {
+    "route": "/play",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/play.json"
+  },
+  {
+    "route": "/book/preface",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__preface.json"
+  },
+  {
+    "route": "/book/acknowledgements",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__acknowledgements.json"
+  },
+  {
+    "route": "/book/chapter-1",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-1.json"
+  },
+  {
+    "route": "/book/chapter-2",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-2.json"
+  },
+  {
+    "route": "/book/chapter-3",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-3.json"
+  },
+  {
+    "route": "/book/chapter-4",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-4.json"
+  },
+  {
+    "route": "/book/chapter-5",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-5.json"
+  },
+  {
+    "route": "/book/chapter-6",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-6.json"
+  },
+  {
+    "route": "/book/chapter-7",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-7.json"
+  },
+  {
+    "route": "/book/chapter-8",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-8.json"
+  },
+  {
+    "route": "/book/chapter-9",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-9.json"
+  },
+  {
+    "route": "/book/chapter-10",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-10.json"
+  },
+  {
+    "route": "/book/chapter-11",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-11.json"
+  },
+  {
+    "route": "/book/chapter-12",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-12.json"
+  },
+  {
+    "route": "/book/chapter-13",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-13.json"
+  },
+  {
+    "route": "/book/chapter-14",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__chapter-14.json"
+  },
+  {
+    "route": "/book/epilogue",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__epilogue.json"
+  },
+  {
+    "route": "/book/appendix-a",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__appendix-a.json"
+  },
+  {
+    "route": "/book/appendix-b",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__appendix-b.json"
+  },
+  {
+    "route": "/book/appendix-c",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__appendix-c.json"
+  },
+  {
+    "route": "/book/worksheet",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__worksheet.json"
+  },
+  {
+    "route": "/book/glossary",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__glossary.json"
+  },
+  {
+    "route": "/book/further-reading",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__further-reading.json"
+  },
+  {
+    "route": "/book/index",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__index.json"
+  },
+  {
+    "route": "/book/about-the-author",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/book__about-the-author.json"
+  },
+  {
+    "route": "/labs/lessons/alert",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__lessons__alert.json"
+  },
+  {
+    "route": "/labs/lessons/analytics",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__lessons__analytics.json"
+  },
+  {
+    "route": "/labs/lessons/api",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__lessons__api.json"
+  },
+  {
+    "route": "/labs/lessons/capacity",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__lessons__capacity.json"
+  },
+  {
+    "route": "/labs/lessons/cascade",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__lessons__cascade.json"
+  },
+  {
+    "route": "/labs/lessons/deployment",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__lessons__deployment.json"
+  },
+  {
+    "route": "/labs/lessons/instrument",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__lessons__instrument.json"
+  },
+  {
+    "route": "/labs/lessons/slo",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__lessons__slo.json"
+  },
+  {
+    "route": "/labs/exercises/unhealthy-instances-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__unhealthy-instances-v1.json"
+  },
+  {
+    "route": "/labs/exercises/unhealthy-instances-complete-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__unhealthy-instances-complete-v1.json"
+  },
+  {
+    "route": "/labs/exercises/unhealthy-instances-debug-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__unhealthy-instances-debug-v1.json"
+  },
+  {
+    "route": "/labs/exercises/deployment-audit-implementation-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__deployment-audit-implementation-v1.json"
+  },
+  {
+    "route": "/labs/exercises/deployment-audit-complete-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__deployment-audit-complete-v1.json"
+  },
+  {
+    "route": "/labs/exercises/deployment-audit-debug-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__deployment-audit-debug-v1.json"
+  },
+  {
+    "route": "/labs/exercises/status-counts",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__status-counts.json"
+  },
+  {
+    "route": "/labs/exercises/error-services",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__error-services.json"
+  },
+  {
+    "route": "/labs/exercises/latency-percentile",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__latency-percentile.json"
+  },
+  {
+    "route": "/labs/exercises/rolling-errors",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__rolling-errors.json"
+  },
+  {
+    "route": "/labs/exercises/error-budget",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__error-budget.json"
+  },
+  {
+    "route": "/labs/exercises/heartbeat-gaps",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__heartbeat-gaps.json"
+  },
+  {
+    "route": "/labs/exercises/retry-backoff",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__retry-backoff.json"
+  },
+  {
+    "route": "/labs/exercises/token-bucket",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__token-bucket.json"
+  },
+  {
+    "route": "/labs/exercises/failure-streak",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__failure-streak.json"
+  },
+  {
+    "route": "/labs/exercises/maintenance-windows",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__maintenance-windows.json"
+  },
+  {
+    "route": "/labs/exercises/dependency-order",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__dependency-order.json"
+  },
+  {
+    "route": "/labs/exercises/peak-concurrency",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__peak-concurrency.json"
+  },
+  {
+    "route": "/labs/exercises/config-drift",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__config-drift.json"
+  },
+  {
+    "route": "/labs/exercises/deduplicate-events",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__deduplicate-events.json"
+  },
+  {
+    "route": "/labs/exercises/shard-routing",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__shard-routing.json"
+  },
+  {
+    "route": "/labs/exercises/rollout-batches",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__rollout-batches.json"
+  },
+  {
+    "route": "/labs/exercises/disk-pressure",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__disk-pressure.json"
+  },
+  {
+    "route": "/labs/exercises/redact-secrets",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__redact-secrets.json"
+  },
+  {
+    "route": "/labs/exercises/status-counts-complete-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__status-counts-complete-v1.json"
+  },
+  {
+    "route": "/labs/exercises/status-counts-debug-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__status-counts-debug-v1.json"
+  },
+  {
+    "route": "/labs/exercises/retry-backoff-complete-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__retry-backoff-complete-v1.json"
+  },
+  {
+    "route": "/labs/exercises/retry-backoff-debug-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__retry-backoff-debug-v1.json"
+  },
+  {
+    "route": "/labs/exercises/error-budget-complete-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__error-budget-complete-v1.json"
+  },
+  {
+    "route": "/labs/exercises/error-budget-debug-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__error-budget-debug-v1.json"
+  },
+  {
+    "route": "/labs/exercises/heartbeat-gaps-complete-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__heartbeat-gaps-complete-v1.json"
+  },
+  {
+    "route": "/labs/exercises/heartbeat-gaps-debug-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__heartbeat-gaps-debug-v1.json"
+  },
+  {
+    "route": "/labs/exercises/failure-streak-complete-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__failure-streak-complete-v1.json"
+  },
+  {
+    "route": "/labs/exercises/failure-streak-debug-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__failure-streak-debug-v1.json"
+  },
+  {
+    "route": "/labs/exercises/redact-secrets-complete-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__redact-secrets-complete-v1.json"
+  },
+  {
+    "route": "/labs/exercises/redact-secrets-debug-v1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__exercises__redact-secrets-debug-v1.json"
+  },
+  {
+    "route": "/labs/incidents/larder/checkout-errors",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__incidents__larder__checkout-errors.json"
+  },
+  {
+    "route": "/labs/incidents/larder/slow-checkout",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__incidents__larder__slow-checkout.json"
+  },
+  {
+    "route": "/labs/incidents/larder/double-charge",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "scrollable-region-focusable"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__incidents__larder__double-charge.json"
+  },
+  {
+    "route": "/labs/incidents/northlight/stalls",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__incidents__northlight__stalls.json"
+  },
+  {
+    "route": "/labs/incidents/northlight/frankfurt",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__incidents__northlight__frankfurt.json"
+  },
+  {
+    "route": "/labs/incidents/northlight/cache-key",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/labs__incidents__northlight__cache-key.json"
+  },
+  {
+    "route": "/labs/incidents/northlight/resume",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "scrollable-region-focusable"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__incidents__northlight__resume.json"
+  },
+  {
+    "route": "/labs/incidents/porch/signin",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__incidents__porch__signin.json"
+  },
+  {
+    "route": "/labs/incidents/porch/missing-posts",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__incidents__porch__missing-posts.json"
+  },
+  {
+    "route": "/labs/incidents/porch/slow-posts",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/labs__incidents__porch__slow-posts.json"
+  },
+  {
+    "route": "/labs/book/chapter-1",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__book__chapter-1.json"
+  },
+  {
+    "route": "/labs/book/chapter-2",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "list"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__book__chapter-2.json"
+  },
+  {
+    "route": "/labs/book/chapter-3",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__book__chapter-3.json"
+  },
+  {
+    "route": "/labs/book/chapter-4",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__book__chapter-4.json"
+  },
+  {
+    "route": "/labs/book/chapter-5",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__book__chapter-5.json"
+  },
+  {
+    "route": "/labs/book/chapter-7",
+    "status": 200,
+    "violationCount": 3,
+    "seriousCritical": 3,
+    "seriousIds": [
+      "color-contrast",
+      "list",
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__book__chapter-7.json"
+  },
+  {
+    "route": "/labs/book/chapter-12",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "list"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__book__chapter-12.json"
+  },
+  {
+    "route": "/labs/book/chapter-14",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/labs__book__chapter-14.json"
+  },
+  {
+    "route": "/play/slo-watch",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/play__slo-watch.json"
+  },
+  {
+    "route": "/play/traffic-surge",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/play__traffic-surge.json"
+  },
+  {
+    "route": "/play/cascade",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/play__cascade.json"
+  },
+  {
+    "route": "/play/cache-roulette",
+    "status": 200,
+    "violationCount": 2,
+    "seriousCritical": 2,
+    "seriousIds": [
+      "color-contrast",
+      "target-size"
+    ],
+    "artifact": "artifacts/phase-9/axe/play__cache-roulette.json"
+  },
+  {
+    "route": "/play/tail-latency",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/play__tail-latency.json"
+  },
+  {
+    "route": "/sre-labs/observability",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/sre-labs__observability.json"
+  },
+  {
+    "route": "/sre-labs/observability/metrics",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/sre-labs__observability__metrics.json"
+  },
+  {
+    "route": "/sre-labs/observability/promql",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/sre-labs__observability__promql.json"
+  },
+  {
+    "route": "/sre-labs/observability/dashboards",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/sre-labs__observability__dashboards.json"
+  },
+  {
+    "route": "/sre-labs/observability/traces",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/sre-labs__observability__traces.json"
+  },
+  {
+    "route": "/sre-labs/observability/logs",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/sre-labs__observability__logs.json"
+  },
+  {
+    "route": "/sre-labs/observability/alerts",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/sre-labs__observability__alerts.json"
+  },
+  {
+    "route": "/sre-labs/observability/incident",
+    "status": 200,
+    "violationCount": 0,
+    "seriousCritical": 0,
+    "seriousIds": [],
+    "artifact": "artifacts/phase-9/axe/sre-labs__observability__incident.json"
+  },
+  {
+    "route": "/sre-labs/larder",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/sre-labs__larder.json"
+  },
+  {
+    "route": "/sre-labs/northlight",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/sre-labs__northlight.json"
+  },
+  {
+    "route": "/sre-labs/porch",
+    "status": 200,
+    "violationCount": 1,
+    "seriousCritical": 1,
+    "seriousIds": [
+      "color-contrast"
+    ],
+    "artifact": "artifacts/phase-9/axe/sre-labs__porch.json"
+  }
+]

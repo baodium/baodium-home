@@ -1,0 +1,84 @@
+{
+  "route": "/play",
+  "status": 200,
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "nodes": [
+        {
+          "target": [
+            ".md\\:text-\\[1\\.15rem\\]"
+          ],
+          "html": "<p class=\"mt-1 font-serif tabular-nums tracking-[-0.03em] text-[1.05rem] md:text-[1.15rem] text-cinnabar\" style=\"opacity: 1;\">80</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #b45f49, background color: #f8faf9, font size: 13.8pt (18.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "a[href$=\"traffic-surge\"] > .min-h-\\[10rem\\].flex-\\[0\\.95\\].sm\\:min-h-0 > .h-\\[7\\.5rem\\].sm\\:h-\\[9rem\\].w-full > .p-2\\.5.rounded-xl.border-\\[color-mix\\(in_srgb\\,\\#1b6b62_12\\%\\,transparent\\)\\] > .items-start.gap-3.justify-between > .flex-1.min-w-0 > .font-mono.tracking-\\[0\\.14em\\].text-\\[color\\:var\\(--drill-muted\\,\\#3a4656\\)\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--drill-muted,#3a4656)]\">Acquire p95</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.15 (foreground color: #717c78, background color: #f8fbf9, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "a[href$=\"traffic-surge\"] > .min-h-\\[10rem\\].flex-\\[0\\.95\\].sm\\:min-h-0 > .h-\\[7\\.5rem\\].sm\\:h-\\[9rem\\].w-full > .p-2\\.5.rounded-xl.border-\\[color-mix\\(in_srgb\\,\\#1b6b62_12\\%\\,transparent\\)\\] > .items-start.gap-3.justify-between > .flex-1.min-w-0 > .text-\\[1\\.05rem\\].text-cinnabar.mt-1"
+          ],
+          "html": "<p class=\"mt-1 font-serif tabular-nums tracking-[-0.03em] text-[1.05rem] text-cinnabar\" style=\"opacity: 1;\">80 ms</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.92 (foreground color: #b86852, background color: #f8fbf9, font size: 12.6pt (16.8px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "a[href$=\"traffic-surge\"] > .min-h-\\[10rem\\].flex-\\[0\\.95\\].sm\\:min-h-0 > .h-\\[7\\.5rem\\].sm\\:h-\\[9rem\\].w-full > .p-2\\.5.rounded-xl.border-\\[color-mix\\(in_srgb\\,\\#1b6b62_12\\%\\,transparent\\)\\] > .items-start.gap-3.justify-between > .shrink-0.text-right.min-w-0 > .font-mono.tracking-\\[0\\.14em\\].text-\\[color\\:var\\(--drill-muted\\,\\#3a4656\\)\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--drill-muted,#3a4656)]\">Rejected</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.15 (foreground color: #717c78, background color: #f8fbf9, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".text-\\[0\\.95rem\\].text-cinnabar.mt-1"
+          ],
+          "html": "<p class=\"mt-1 font-serif tabular-nums tracking-[-0.03em] text-[0.95rem] text-cinnabar\" style=\"opacity: 1;\">21%</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.92 (foreground color: #b86852, background color: #f8fbf9, font size: 11.4pt (15.2px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "a[href$=\"traffic-surge\"] > .min-h-\\[10rem\\].flex-\\[0\\.95\\].sm\\:min-h-0 > .h-\\[7\\.5rem\\].sm\\:h-\\[9rem\\].w-full > .p-2\\.5.rounded-xl.border-\\[color-mix\\(in_srgb\\,\\#1b6b62_12\\%\\,transparent\\)\\] > .font-mono.tracking-\\[0\\.14em\\].text-\\[color\\:var\\(--drill-muted\\,\\#3a4656\\)\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--drill-muted,#3a4656)]\">560/s rejects 120. 400/s does not.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.15 (foreground color: #717c78, background color: #f8fbf9, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "a[href$=\"traffic-surge\"] > .flex-\\[1\\.2\\].gap-2\\.5.sm\\:p-6 > .tracking-\\[0\\.16em\\].gap-1.text-muted > .text-\\[color\\:var\\(--drill-kicker\\,\\#1b6b62\\)\\]"
+          ],
+          "html": "<span class=\"text-[color:var(--drill-kicker,#1b6b62)]\">Recommendation load test</span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.43 (foreground color: #3b8078, background color: #f8fbf9, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "a[href$=\"traffic-surge\"] > .flex-\\[1\\.2\\].gap-2\\.5.sm\\:p-6 > .tracking-\\[0\\.16em\\].gap-1.text-muted > span:nth-child(2)"
+          ],
+          "html": "<span>Chapter 2: Requests, latency, throughput</span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.08 (foreground color: #837970, background color: #f8fbf9, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    }
+  ],
+  "passes": 23,
+  "incomplete": 1
+}

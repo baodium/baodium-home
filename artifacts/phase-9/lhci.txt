@@ -1,0 +1,56 @@
+✅  .lighthouseci/ directory writable
+✅  Configuration file found
+✅  Chrome installation found
+⚠️   GitHub token not set
+Healthcheck passed!
+
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/about
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/news
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/projects
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/labs
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/book
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/book/chapter-1
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/labs/lessons
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/labs/lessons/slo
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/labs/exercises
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/labs/exercises/status-counts
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/labs/book
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/labs/book/chapter-1
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/labs/local
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/labs/incidents/larder/checkout-errors
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/labs/incidents/northlight/stalls
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/labs/incidents/porch/signin
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/play
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/play/slo-watch
+Run #1...done.
+Running Lighthouse 1 time(s) on http://127.0.0.1:3000/sre-labs/observability
+Run #1...done.
+Done running Lighthouse!
+
+Checking assertions against 20 URL(s), 20 total run(s)
+
+All results processed!
+
+Dumping 20 reports to disk at /agent/repos/baodium-home/artifacts/phase-9/lighthouse...
+Done writing reports to disk.
+
+Done running autorun.

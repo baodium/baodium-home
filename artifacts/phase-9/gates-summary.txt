@@ -1,0 +1,10 @@
+typecheck: PASS
+lint: PASS (0 errors, 63 warnings)
+copy:lint: PASS (clean)
+test (vitest): PASS 7 files / 30 tests
+build: PASS (143 static pages)
+test:e2e chromium: PASS 573/573
+e2e firefox: 560 passed, 13 failed (solve-path Deploy broken)
+e2e webkit: 568 passed, 5 failed (solve-paths passed)
+axe: 71/114 routes with serious/critical
+lighthouse mobile: LCP/CLS/TBT pass; first-load JS over budget on all 20 sampled routes
