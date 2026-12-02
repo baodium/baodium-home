@@ -7,16 +7,20 @@ export function GuidedProgress({
   steps,
   stepId,
   mode,
+  embedded = false,
 }: {
   steps: { id: GuidedStepId; title: string; letter: string }[];
   stepId: GuidedStepId;
   mode: LabMode;
+  /** When true, avoid “Step N of M” so it does not collide with chapter act numbers. */
+  embedded?: boolean;
 }) {
   const guided = steps;
   const idx = guided.findIndex((s) => s.id === stepId);
   const activeIdx =
     mode !== "guided" ? guided.length : Math.max(0, idx);
   const total = guided.length || CH1_GUIDED_STAGE_COUNT;
+  const stageLabel = embedded ? "Pool stage" : "Step";
 
   return (
     <div className="w-full">
@@ -39,10 +43,10 @@ export function GuidedProgress({
       </div>
       <p className="book-step-count">
         {mode === "practice"
-          ? "Practice. The controls stay open."
+          ? "Practice. All controls remain available."
           : mode === "challenge"
             ? "Challenge. The prompt does not name the fix."
-            : `Step ${activeIdx + 1} of ${total}. ${guided[activeIdx]?.title ?? ""}`}
+            : `${stageLabel} ${activeIdx + 1} of ${total}. ${guided[activeIdx]?.title ?? ""}`}
       </p>
     </div>
   );

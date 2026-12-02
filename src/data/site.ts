@@ -16,6 +16,7 @@ export const site = {
   emailLabel: "Email",
   personal: "https://obadimu.com",
   dissertation: "https://research.ualr.edu/etd/955/",
+  toptal: "https://www.toptal.com/developers/resume/adewale-obadimu#Pznm1G",
 } as const;
 
 /**
@@ -51,5 +52,11 @@ export const alsoLinks = [
     label: "Dissertation",
     href: site.dissertation,
     note: "UALR",
+  },
+  {
+    group: "elsewhere" as const,
+    label: "Toptal",
+    href: site.toptal,
+    note: "Top 3%",
   },
 ] as const;

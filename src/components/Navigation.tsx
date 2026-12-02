@@ -19,6 +19,13 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 function routeId(pathname: string) {
   if (pathname === "/") return "home";
+  // Chapter labs live under /system-design/experience but are Labs work.
+  if (
+    pathname === "/system-design/experience" ||
+    pathname.startsWith("/system-design/experience/")
+  ) {
+    return "labs";
+  }
   if (pathname === "/system-design" || pathname.startsWith("/system-design/")) return "book";
   if (
     pathname === "/labs" ||
