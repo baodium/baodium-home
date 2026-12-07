@@ -1,19 +1,21 @@
 {
   "name": "lumen",
-  "version": "1.17.0",
-  "tag": "lumen-v1.17.0",
-  "publishedAt": "2026-12-04T17:39:41.746Z",
+  "version": "1.18.0",
+  "tag": "lumen-v1.18.0",
+  "publishedAt": "2026-12-07T20:13:15.831Z",
   "updateBase": "https://raw.githubusercontent.com/baodium/baodium-home/refs/heads/main/public/lumen",
   "releaseBase": "https://github.com/baodium/baodium-home/releases/download",
-  "installerUrl": "https://github.com/baodium/baodium-home/releases/download/lumen-v1.17.0/Install-Lumen.command",
-  "installerSha256": "f5c3e1bd1f4a16115bd35b993d647726e3f97eac118a37257194562a1107cc88",
-  "tarballUrl": "https://github.com/baodium/baodium-home/releases/download/lumen-v1.17.0/lumen-portable.tar.gz",
-  "tarballSha256": "7ae9e460396e3e6b300681412e4a79332d834f8f4873721f6e2e3f2b505e34ff",
-  "zipUrl": "https://github.com/baodium/baodium-home/releases/download/lumen-v1.17.0/Lumen-mac.zip",
-  "dmgUrl": "https://github.com/baodium/baodium-home/releases/download/lumen-v1.17.0/Lumen.dmg",
+  "installerUrl": "https://github.com/baodium/baodium-home/releases/download/lumen-v1.18.0/Install-Lumen.command",
+  "installerSha256": "cb5114a40397a0c0ed4a78b88c4e1532a767890e244108be0ff85a10ae9b70f6",
+  "tarballUrl": "https://github.com/baodium/baodium-home/releases/download/lumen-v1.18.0/lumen-portable.tar.gz",
+  "tarballSha256": "450e9e651b30873b8a6c8460c87b98605bb1b67e48535419dc5e946de65d661e",
+  "windowsZipUrl": "https://github.com/baodium/baodium-home/releases/download/lumen-v1.18.0/lumen-portable-windows.zip",
+  "windowsZipSha256": "9b435d2ef00e4ac8bab04d05e853b9367b024eaf6e579eac5f6b3cf698c82d9a",
+  "zipUrl": "https://github.com/baodium/baodium-home/releases/download/lumen-v1.18.0/Lumen-mac.zip",
   "notes": [
-    "Install: curl -fsSL https://cdn.jsdelivr.net/gh/baodium/baodium-home@main/public/lumen/install.sh | bash",
-    "Alternate: curl -fsSL https://raw.githubusercontent.com/baodium/baodium-home/refs/heads/main/public/lumen/install.sh | bash",
-    "Update:  cd ~/lumen-portable && ./lumen update"
+    "Install (Mac): curl -fsSL https://cdn.jsdelivr.net/gh/baodium/baodium-home@main/public/lumen/install.sh | bash",
+    "Windows: download lumen-portable-windows.zip — see WINDOWS.md",
+    "Update:  cd ~/lumen-portable && ./lumen update   (Windows: lumen.cmd update)",
+    "License: personal LUMEN1 key from the owner — lumen license activate …"
   ]
 }
