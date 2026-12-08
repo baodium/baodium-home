@@ -2,6 +2,21 @@
 
 Colleagues get a **personal, time-limited license** — often **locked to their PC**. They cannot usefully reshare the key to another machine. When it expires, they need a **renewal key from you**.
 
+## Your machine (no activation key)
+
+On **your** Mac/PC you can skip license activation entirely:
+
+1. Keep the minting private key at `~/.lumen-issuer/license-private.pem` (never give this file to anyone).
+2. Once:
+
+```bash
+./lumen owner trust
+```
+
+That unlocks **this machine** permanently (fingerprint stored in Lumen’s local config). Colleagues’ installs still require a `LUMEN1.…` key you mint.
+
+Check: `./lumen owner status` → should say owner.
+
 ## What you give them
 
 1. **Windows:** `lumen-portable-windows.zip` + point them at `WINDOWS.md`  
