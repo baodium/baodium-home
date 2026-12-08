@@ -1,0 +1,19 @@
+# Dependabot: keep patch/minor; block known-breaking majors until we migrate.
+# zod v4 breaks progress.ts / Zod API usage (see closed #67, #59, #57).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: zod
+        update-types:
+          - version-update:semver-major
+      - dependency-name: vitest
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "@vitest/*"
+        update-types:
+          - version-update:semver-major
