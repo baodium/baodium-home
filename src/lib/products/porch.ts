@@ -111,7 +111,7 @@ export const PORCH_INCIDENTS: IncidentDef[] = [
       body: "I type my password, it thinks for a second, then I’m back on the sign-in screen saying my session ended. Tried four times. My wife can sign in fine on her phone.",
     },
     objective:
-      "Find what separates the sign-ins that fail from the ones that work, and stop the failures. The incident closes when sign-in success holds above 99 percent and you can sign in to Porch and see the feed.",
+      "Find what separates failing sign-ins from successful ones, and stop the failures. The incident closes when sign-in success holds above 99 percent and you can sign in to Porch and see the feed.",
     steps: [
       "Sign in to Porch in the support view. Your browser is in the same group as Theo’s, so you will see what he sees.",
       "In Overview, compare sign-in success by auth version. Then search the logs for 401.",

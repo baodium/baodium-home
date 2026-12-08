@@ -77,7 +77,7 @@ export function StoryPanel({
       >
       {beat ? (
         <>
-          <p className="lesson-step-count">{index + 1} of {total}</p>
+          <p className="lesson-step-count">Beat {index + 1} of {total}</p>
           <p className="book-story-label">{beat.label}</p>
           <h2 className="lab-title">{beat.title}</h2>
           <div className="book-story-body">
