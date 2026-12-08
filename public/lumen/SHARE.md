@@ -4,18 +4,21 @@ Colleagues get a **personal, time-limited license** — often **locked to their 
 
 ## Your machine (no activation key)
 
-On **your** Mac/PC you can skip license activation entirely:
-
-1. Keep the minting private key at `~/.lumen-issuer/license-private.pem` (never give this file to anyone).
-2. Once:
+On **your** Mac/PC you can skip license activation entirely. One command does it:
 
 ```bash
-./lumen owner trust
+# If the private key is already in keys/ or $LUMEN_LICENSE_PRIVATE_KEY:
+./lumen owner setup
+
+# Or point at the file explicitly:
+./lumen owner setup --from /path/to/license-private.pem
 ```
 
-That unlocks **this machine** permanently (fingerprint stored in Lumen’s local config). Colleagues’ installs still require a `LUMEN1.…` key you mint.
+That:
+1. Installs the minting key at `~/.lumen-issuer/license-private.pem` (mode 600 — never share this)
+2. Trusts **this machine’s** fingerprint in Lumen’s local config
 
-Check: `./lumen owner status` → should say owner.
+Colleagues’ installs still require a `LUMEN1.…` key you mint. Check: `./lumen owner status` → Owner: yes.
 
 ## What you give them
 
