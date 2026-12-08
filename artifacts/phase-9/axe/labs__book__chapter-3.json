@@ -1,0 +1,153 @@
+{
+  "route": "/labs/book/chapter-3",
+  "status": 200,
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "nodes": [
+        {
+          "target": [
+            ".instrument:nth-child(1) > dt"
+          ],
+          "html": "<dt class=\"instrument-label\">Checkouts sent</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.38 (foreground color: #6e7a74, background color: #fcfdfd, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".instrument:nth-child(2) > dt"
+          ],
+          "html": "<dt class=\"instrument-label\">Unique charges</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.38 (foreground color: #6e7a74, background color: #fcfdfd, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".instrument:nth-child(3) > dt"
+          ],
+          "html": "<dt class=\"instrument-label\">Duplicate charges</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.38 (foreground color: #6e7a74, background color: #fcfdfd, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".instrument:nth-child(4) > dt"
+          ],
+          "html": "<dt class=\"instrument-label\">Unresolved</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.38 (foreground color: #6e7a74, background color: #fcfdfd, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".instrument:nth-child(5) > dt"
+          ],
+          "html": "<dt class=\"instrument-label\">Lost notifications</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.38 (foreground color: #6e7a74, background color: #fcfdfd, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".instrument:nth-child(6) > dt"
+          ],
+          "html": "<dt class=\"instrument-label\">Clean streak</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.38 (foreground color: #6e7a74, background color: #fcfdfd, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "thead > tr > th:nth-child(1)"
+          ],
+          "html": "<th class=\"py-2 pr-3 font-normal\">Checkout</th>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "th:nth-child(2)"
+          ],
+          "html": "<th class=\"py-2 pr-3 font-normal\">Operation</th>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    },
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/target-size?application=playwright",
+      "tags": [
+        "cat.sensory-and-visual-cues",
+        "wcag22aa",
+        "wcag258"
+      ],
+      "nodes": [
+        {
+          "target": [
+            ".lesson-step-dots[role=\"tablist\"][aria-label=\"Lesson\"] > button[role=\"tab\"]:nth-child(1)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"true\" aria-label=\"The client stopped waiting, step 1\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (18.4px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 14.4px instead of at least 24px."
+        },
+        {
+          "target": [
+            ".lesson-step-dots[role=\"tablist\"][aria-label=\"Lesson\"] > button[role=\"tab\"]:nth-child(2)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"The retry went out with a new operation id, step 2\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            ".lesson-step-dots[role=\"tablist\"][aria-label=\"Lesson\"] > button[role=\"tab\"]:nth-child(3)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"The receipt belongs with the charge, step 3\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            ".lesson-step-dots[role=\"tablist\"][aria-label=\"After the lesson\"] > button[role=\"tab\"]:nth-child(1)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"true\" aria-label=\"The client timeout left the outcome unknown. The provider still settled the first charge., step 1\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (18.4px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 14.4px instead of at least 24px."
+        },
+        {
+          "target": [
+            ".lesson-step-dots[role=\"tablist\"][aria-label=\"After the lesson\"] > button[role=\"tab\"]:nth-child(2)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"A retry with a new operation id settled a second charge. A retry with the original operation id received the stored charge, and the d",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            ".lesson-step-dots[role=\"tablist\"][aria-label=\"After the lesson\"] > button[role=\"tab\"]:nth-child(3)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"The receipt stayed with the charge only when it was written at settlement. A charge already on the ledger kept the notification it ha",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"]:nth-child(4)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"What did the client know at the timeout, and what did the provider still do after that?, step 4\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"]:nth-child(5)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"Name the retry that created the second charge and what differed in its operation id., step 5\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        }
+      ]
+    }
+  ],
+  "passes": 34,
+  "incomplete": 2
+}

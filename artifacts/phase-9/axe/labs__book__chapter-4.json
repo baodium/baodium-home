@@ -1,0 +1,84 @@
+{
+  "route": "/labs/book/chapter-4",
+  "status": 200,
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "nodes": [
+        {
+          "target": [
+            "section:nth-child(1) > details > summary"
+          ],
+          "html": "<summary>Situation and terms</summary>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".tracking-\\[0\\.16em\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[color:var(--exp-faint)]\">A<!-- --> of <!-- -->D</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "section[aria-label=\"Live metrics\"] > details > summary"
+          ],
+          "html": "<summary>What each metric means</summary>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "div:nth-child(1) > .leading-snug.text-\\[0\\.78rem\\].text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"mt-1 text-[0.78rem] leading-snug text-[color:var(--exp-faint)]\">How long the fraud provider takes if it is allowed to finish.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "div:nth-child(2) > .leading-snug.text-\\[0\\.78rem\\].text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"mt-1 text-[0.78rem] leading-snug text-[color:var(--exp-faint)]\">The budget the child deadline is cut from.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "div:nth-child(3) > .leading-snug.text-\\[0\\.78rem\\].text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"mt-1 text-[0.78rem] leading-snug text-[color:var(--exp-faint)]\">checkout_policy.after_risk_budget_ms. This time is kept back before the child deadline is computed.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "div:nth-child(4) > .leading-snug.text-\\[0\\.78rem\\].text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"mt-1 text-[0.78rem] leading-snug text-[color:var(--exp-faint)]\">On, outbound_fraud_slots.try_acquire returns a permit and the provider may be called. Off, the assessment is deferred.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "div:nth-child(5) > .leading-snug.text-\\[0\\.78rem\\].text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"mt-1 text-[0.78rem] leading-snug text-[color:var(--exp-faint)]\">On, evaluate_risk passes request.cancellation, and the provider stops when the child deadline is spent. Off, the provider keep",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    }
+  ],
+  "passes": 32,
+  "incomplete": 2
+}

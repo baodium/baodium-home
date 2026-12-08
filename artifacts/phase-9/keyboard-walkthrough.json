@@ -1,0 +1,349 @@
+{
+  "notes": [
+    {
+      "step": "home-tab-1",
+      "detail": "First Tab after click on body",
+      "focused": {
+        "tag": "A",
+        "text": "BAODIUM",
+        "role": null,
+        "ariaLabel": "Baodium home",
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "home-tab-2",
+      "detail": "Second Tab",
+      "focused": {
+        "tag": "A",
+        "text": "Book",
+        "role": null,
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "focus-labs-nav",
+      "detail": "Focused Labs nav link",
+      "focused": {
+        "tag": "A",
+        "text": "Labs",
+        "role": null,
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "arrived-labs",
+      "detail": "After Enter on Labs",
+      "focused": {
+        "tag": "BODY",
+        "text": "",
+        "role": null,
+        "outline": null
+      },
+      "issue": "Focus lost (activeElement is BODY)"
+    },
+    {
+      "step": "focus-incident",
+      "detail": "Focused checkout incident link",
+      "focused": {
+        "tag": "A",
+        "text": "Checkout fails for some carts",
+        "role": null,
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "incident-loaded",
+      "detail": "URL http://127.0.0.1:3000/labs/incidents/larder/checkout-errors",
+      "focused": {
+        "tag": "BODY",
+        "text": "",
+        "role": null,
+        "outline": null
+      },
+      "issue": "Focus lost (activeElement is BODY)"
+    },
+    {
+      "step": "workspace-tab-1",
+      "detail": "Tab through workspace",
+      "focused": {
+        "tag": "A",
+        "text": "BAODIUM",
+        "role": null,
+        "ariaLabel": "Baodium home",
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "workspace-tab-2",
+      "detail": "Tab through workspace",
+      "focused": {
+        "tag": "A",
+        "text": "Book",
+        "role": null,
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "workspace-tab-3",
+      "detail": "Tab through workspace",
+      "focused": {
+        "tag": "A",
+        "text": "Labs",
+        "role": null,
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "workspace-tab-4",
+      "detail": "Tab through workspace",
+      "focused": {
+        "tag": "A",
+        "text": "Projects",
+        "role": null,
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "workspace-tab-5",
+      "detail": "Tab through workspace",
+      "focused": {
+        "tag": "A",
+        "text": "News",
+        "role": null,
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "workspace-tab-6",
+      "detail": "Tab through workspace",
+      "focused": {
+        "tag": "A",
+        "text": "About",
+        "role": null,
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "workspace-tab-7",
+      "detail": "Tab through workspace",
+      "focused": {
+        "tag": "BUTTON",
+        "text": "Restart",
+        "role": null,
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "workspace-tab-8",
+      "detail": "Tab through workspace",
+      "focused": {
+        "tag": "BUTTON",
+        "text": "Focus",
+        "role": null,
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "workspace-tab-9",
+      "detail": "Tab through workspace",
+      "focused": {
+        "tag": "BUTTON",
+        "text": "?",
+        "role": null,
+        "ariaLabel": "Keyboard shortcuts",
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "workspace-tab-10",
+      "detail": "Tab through workspace",
+      "focused": {
+        "tag": "SUMMARY",
+        "text": "Hints",
+        "role": null,
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "workspace-tab-11",
+      "detail": "Tab through workspace",
+      "focused": {
+        "tag": "DIV",
+        "text": "",
+        "role": "separator",
+        "ariaLabel": "Resize brief panel",
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "workspace-tab-12",
+      "detail": "Tab through workspace",
+      "focused": {
+        "tag": "BUTTON",
+        "text": "",
+        "role": null,
+        "ariaLabel": "Reload the page",
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "shortcut-help",
+      "detail": "Pressed ? for shortcut dialog",
+      "focused": {
+        "tag": "BUTTON",
+        "text": "",
+        "role": null,
+        "ariaLabel": "Close",
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "after-escape-help",
+      "detail": "Escape after shortcut dialog",
+      "focused": {
+        "tag": "BUTTON",
+        "text": "",
+        "role": null,
+        "ariaLabel": "Reload the page",
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "focus-cart",
+      "detail": "Focused cart button",
+      "focused": {
+        "tag": "BUTTON",
+        "text": "2",
+        "role": null,
+        "ariaLabel": "Cart, 2 items",
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "focus-checkout",
+      "detail": "Focused Check out",
+      "focused": {
+        "tag": "BUTTON",
+        "text": "Check out",
+        "role": null,
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "focus-pay",
+      "detail": "Focused Pay",
+      "focused": {
+        "tag": "BUTTON",
+        "text": "Pay $29.24",
+        "role": null,
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "after-pay",
+      "detail": "After Pay attempt (expect decline)",
+      "focused": {
+        "tag": "BODY",
+        "text": "",
+        "role": null,
+        "outline": null
+      },
+      "issue": "Focus lost (activeElement is BODY)"
+    },
+    {
+      "step": "code-tab",
+      "detail": "Opened Code tab",
+      "focused": {
+        "tag": "BUTTON",
+        "text": "Code",
+        "role": "tab",
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    },
+    {
+      "step": "run-tests-shortcut",
+      "detail": "Pressed Ctrl+Enter (run tests)",
+      "focused": {
+        "tag": "BUTTON",
+        "text": "Code",
+        "role": "tab",
+        "ariaLabel": null,
+        "outline": "visible-ish",
+        "boxShadow": "rgb(251, 251, 250) 0px 0px 0px 2px, rgb(31, 107, 87) 0px 0px 0px 4px"
+      }
+    }
+  ],
+  "lostFocusCount": 3,
+  "issues": [
+    {
+      "step": "arrived-labs",
+      "detail": "After Enter on Labs",
+      "focused": {
+        "tag": "BODY",
+        "text": "",
+        "role": null,
+        "outline": null
+      },
+      "issue": "Focus lost (activeElement is BODY)"
+    },
+    {
+      "step": "incident-loaded",
+      "detail": "URL http://127.0.0.1:3000/labs/incidents/larder/checkout-errors",
+      "focused": {
+        "tag": "BODY",
+        "text": "",
+        "role": null,
+        "outline": null
+      },
+      "issue": "Focus lost (activeElement is BODY)"
+    },
+    {
+      "step": "after-pay",
+      "detail": "After Pay attempt (expect decline)",
+      "focused": {
+        "tag": "BODY",
+        "text": "",
+        "role": null,
+        "outline": null
+      },
+      "issue": "Focus lost (activeElement is BODY)"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+content/data/registry-data.ts:623:      href: "https://cosmos.ualr.edu/cosmographer-corner-from-cosmos-to-production-systems-dr-adewale-obadimus-journey/",
+src/lib/sre/engine.ts:303:  if (controls.journey === "cpu") {
+src/lib/sre/engine.ts:342:    controls.journey === "cpu"
+src/lib/sre/model.ts:16:export type Journey = "checkout" | "cpu";
+src/lib/sre/model.ts:48:  journey: Journey;
+src/lib/sre/model.ts:114:    journey: "checkout",
+src/lib/sre/grade.ts:57:  if (controls.journey !== "checkout") {
+src/lib/sre/grade.ts:58:    return { ok: false, reason: `The customer journey is the ${controls.workNoun}. A CPU line does not spend this budget.` };
+src/lib/learning/coding-course.ts:166:          label: "The hands-on observability course",
+src/lib/learning/coding-course.ts:168:            "The twenty-four functions are done. The hands-on course runs the same ideas on Express, FastAPI, Prometheus, Grafana, and Jaeger, and the checks there read the running tools.",
+src/components/sre/CascadeLab.tsx:586:                    {selected === "gateway" ? view.openJourneys : service.open}
+src/components/sre/CascadePortrait.tsx:172:        value: String(view.openJourneys),
+src/components/sre/CascadePortrait.tsx:234:      : `${view.openJourneys} open`;
+src/components/sre/SreExperience.tsx:43:  type Journey,
+src/components/sre/SreExperience.tsx:721:        journey: "checkout",
+src/components/sre/SreExperience.tsx:740:        journey: "checkout",
+src/components/sre/SreExperience.tsx:759:      journey: "checkout",
+src/components/sre/SreExperience.tsx:1030:      ready: input.controls.journey === "checkout",
+src/components/sre/SreExperience.tsx:1038:          <JourneyButtons
+src/components/sre/SreExperience.tsx:1298:      ready: input.controls.journey === "checkout",
+src/components/sre/SreExperience.tsx:1302:            An SLO is a promise about a journey, not about a host.{" "}
+src/components/sre/SreExperience.tsx:1303:            {articleLabel(story.noun)} is the journey. CPU is a measurement of
+src/components/sre/SreExperience.tsx:1307:          <JourneyButtons
+src/components/sre/SreExperience.tsx:1532:function JourneyButtons({
+src/components/sre/SreExperience.tsx:1541:  const setJourney = (journey: Journey) =>
+src/components/sre/SreExperience.tsx:1542:    setControls({ ...controls, journey });
+src/components/sre/SreExperience.tsx:1547:        className={choiceClass(controls.journey === "checkout")}
+src/components/sre/SreExperience.tsx:1548:        onClick={() => setJourney("checkout")}
+src/components/sre/SreExperience.tsx:1554:        className={choiceClass(controls.journey === "cpu")}
+src/components/sre/SreExperience.tsx:1555:        onClick={() => setJourney("cpu")}
+src/components/Projects.tsx:54:                Interview practice, status sharing, and hands-on engineering labs.
+src/components/products/larder/LarderApp.tsx:577:        <strong>Degraded since 10:30.</strong> The processor’s status page reads: “Elevated latency on charge requests in us-east. Charges complete, more slowly than usual.”
+src/lib/experience/cascade.ts:18:export type JourneyOutcome = "open" | "ok" | "timeout" | "rejected";
+src/lib/experience/cascade.ts:66:type Journey = {
+src/lib/experience/cascade.ts:71:  outcome: JourneyOutcome;
+src/lib/experience/cascade.ts:82:  journeyId: string;
+src/lib/experience/cascade.ts:92:  journeys: Journey[];
+src/lib/experience/cascade.ts:118:  outcome: JourneyOutcome;
+src/lib/experience/cascade.ts:145:  openJourneys: number;
+src/lib/experience/cascade.ts:200:    journeys: [],
+src/lib/experience/cascade.ts:245:  const finished = state.journeys.filter(
+src/lib/experience/cascade.ts:246:    (journey) => journey.finishedAt != null && journey.finishedAt >= from && journey.finishedAt <= t + 1e-9,
+src/lib/experience/cascade.ts:248:  const successes = finished.filter((journey) => journey.outcome === "ok");
+src/lib/experience/cascade.ts:249:  const traceIds = new Set(finished.map((journey) => journey.traceId));
+src/lib/experience/cascade.ts:254:    .filter((journey) => journey.finishedAt != null)
+src/lib/experience/cascade.ts:255:    .map((journey) => (journey.finishedAt! - journey.arrivedAt) * 1000);
+src/lib/experience/cascade.ts:273:    openJourneys: state.journeys.filter((journey) => journey.outcome === "open").length,
+src/lib/experience/cascade.ts:340:  const open = state.journeys.filter((journey) => journey.outcome === "open").length;
+src/lib/experience/cascade.ts:347:    state.journeys.push({
+src/lib/experience/cascade.ts:362:  state.journeys.push({
+src/lib/experience/cascade.ts:374:  schedule(state, { t: t + GATEWAY_SEC, type: "gateway-done", journeyId: traceId, spanId: span.id });
+src/lib/experience/cascade.ts:378:    journeyId: traceId,
+src/lib/experience/cascade.ts:393:  const journey = findJourney(state, ev.journeyId);
+src/lib/experience/cascade.ts:395:  if (!journey || !span || span.status !== "open") return;
+src/lib/experience/cascade.ts:398:  const checkout = makeSpan(state, journey.traceId, span.id, "checkout", 1, ev.t);
+src/lib/experience/cascade.ts:400:  schedule(state, { t: ev.t + CHECKOUT_SEC, type: "checkout-done", journeyId: journey.id, spanId: checkout.id });
+src/lib/experience/cascade.ts:404:  const journey = findJourney(state, ev.journeyId);
+src/lib/experience/cascade.ts:406:  if (!journey || !span || span.status !== "open") return;
+src/lib/experience/cascade.ts:409:  const payment = makeSpan(state, journey.traceId, span.id, "payment", 1, ev.t);
+src/lib/experience/cascade.ts:410:  journey.paymentSpanId = payment.id;
+src/lib/experience/cascade.ts:412:  startAttempt(state, rng, journey, ev.t);
+src/lib/experience/cascade.ts:415:function startAttempt(state: CascadeState, rng: Rng, journey: Journey, t: number) {
+src/lib/experience/cascade.ts:416:  if (journey.outcome === "rejected" || journey.outcome === "ok") return;
+src/lib/experience/cascade.ts:418:  const payment = journey.paymentSpanId ? findSpan(state, journey.paymentSpanId) : undefined;
+src/lib/experience/cascade.ts:419:  if (state.controls.propagateDeadline && (journey.clientClosed || t + latency > journey.deadlineAt)) {
+src/lib/experience/cascade.ts:429:    failJourney(state, journey, t);
+src/lib/experience/cascade.ts:432:  journey.providerAttempts += 1;
+src/lib/experience/cascade.ts:435:    journey.traceId,
+src/lib/experience/cascade.ts:436:    journey.paymentSpanId,
+src/lib/experience/cascade.ts:438:    journey.providerAttempts,
+src/lib/experience/cascade.ts:441:  pushLog(state, t, span, "start", `Payment started provider attempt ${journey.providerAttempts}.`);
+src/lib/experience/cascade.ts:445:    journeyId: journey.id,
+src/lib/experience/cascade.ts:462:    journeyId: span.traceId,
+src/lib/experience/cascade.ts:470:  const journey = findJourney(state, ev.journeyId);
+src/lib/experience/cascade.ts:471:  if (!span || !journey || span.status === "ok" || span.status === "cancelled" || span.status === "rejected") return;
+src/lib/experience/cascade.ts:491:  const retried = maybeRetry(state, journey, ev.t);
+src/lib/experience/cascade.ts:492:  if (!retried) failJourney(state, journey, ev.t);
+src/lib/experience/cascade.ts:500:  const journey = findJourney(state, span.traceId);
+src/lib/experience/cascade.ts:510:  if (journey && !journey.clientClosed && journey.outcome === "open") {
+src/lib/experience/cascade.ts:511:    const payment = journey.paymentSpanId ? findSpan(state, journey.paymentSpanId) : undefined;
+src/lib/experience/cascade.ts:516:    journey.outcome = "ok";
+src/lib/experience/cascade.ts:517:    journey.finishedAt = ev.t;
+src/lib/experience/cascade.ts:518:    journey.clientClosed = true;
+src/lib/experience/cascade.ts:525:  const journey = findJourney(state, ev.journeyId);
+src/lib/experience/cascade.ts:526:  if (!journey || journey.outcome !== "open") return;
+src/lib/experience/cascade.ts:527:  journey.clientClosed = true;
+src/lib/experience/cascade.ts:528:  journey.outcome = "timeout";
+src/lib/experience/cascade.ts:529:  journey.finishedAt = ev.t;
+src/lib/experience/cascade.ts:530:  const gateway = state.spans.find((span) => span.traceId === journey.traceId && span.service === "gateway");
+src/lib/experience/cascade.ts:535:    cancelOpenProvider(state, rng, journey, ev.t);
+src/lib/experience/cascade.ts:540:  const journey = findJourney(state, ev.journeyId);
+src/lib/experience/cascade.ts:541:  if (!journey || journey.outcome === "ok" || journey.outcome === "rejected") return;
+src/lib/experience/cascade.ts:542:  if (journey.clientClosed && state.controls.propagateDeadline) return;
+src/lib/experience/cascade.ts:543:  if (journey.providerAttempts >= state.controls.maxRetries + 1) return;
+src/lib/experience/cascade.ts:544:  startAttempt(state, rng, journey, ev.t);
+src/lib/experience/cascade.ts:547:function maybeRetry(state: CascadeState, journey: Journey, t: number): boolean {
+src/lib/experience/cascade.ts:548:  if (journey.outcome === "ok" || journey.outcome === "rejected") return false;
+src/lib/experience/cascade.ts:549:  if (journey.providerAttempts >= state.controls.maxRetries + 1) return false;
+src/lib/experience/cascade.ts:550:  if (journey.clientClosed && state.controls.propagateDeadline) return false;
+src/lib/experience/cascade.ts:553:  if (state.controls.propagateDeadline && when + latency > journey.deadlineAt) return false;

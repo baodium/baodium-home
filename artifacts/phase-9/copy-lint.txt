@@ -1,0 +1,5 @@
+
+> baodium@0.1.0 copy:lint
+> node scripts/copy-lint.mjs
+
+copy-lint: clean
