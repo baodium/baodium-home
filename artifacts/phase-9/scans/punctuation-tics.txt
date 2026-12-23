@@ -1,0 +1,12 @@
+content/validate.ts:6:if (!result.success) {
+content/registry.ts:6:if (!parsed.success) {
+content/copy/home.ts:13:  /** Brief §4.1.2 link labels — not invented. */
+content/copy/home.ts:35:  /** Brief §4.1.5 — link to /about. */
+content/copy/formats.ts:1:/** Five practice format names — use exactly these strings sitewide. */
+content/copy/home-labs-callouts.ts:4: * Home Labs section pins (brief §4.1.3 + L3). Wording is brief-only — do not invent.
+content/copy/home-labs-callouts.ts:25:    // Brief L3 (preferred shop callout) — payment alert + off-by-a-cent total.
+content/copy/home-labs-callouts.ts:32:    // Brief §4.1.3 — keep amount_mismatch literal (resolution check + logs wording).
+content/copy/home-labs-callouts.ts:39:    // Brief §4.1.3 — Code panel test failures.
+content/copy/home-labs-callouts.ts:47:if (!parsed.success) {
+content/copy/chapter1.ts:13:  /** Deleted per §5 — do not render. */
+content/copy/labs.ts:20:  /** Brief §2.4 L3 — label on Larder failing-state previews. */

@@ -1,0 +1,139 @@
+{
+  "route": "/labs/lessons/cascade",
+  "status": 200,
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "nodes": [
+        {
+          "target": [
+            ".cascade-mode:nth-child(2) > button[type=\"button\"]"
+          ],
+          "html": "<button type=\"button\" aria-pressed=\"false\">Practice</button>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 7.9pt (10.56px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".cascade-mode:nth-child(3) > button[type=\"button\"]"
+          ],
+          "html": "<button type=\"button\" aria-pressed=\"false\">Challenge</button>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 7.9pt (10.56px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".cascade-clock"
+          ],
+          "html": "<span class=\"cascade-clock\">t <!-- -->0.0<!-- -->s · seed 42</span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".mode-track-count"
+          ],
+          "html": "<p class=\"mode-track-count\">0<!-- --> of 3 modes saved from a passing run</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".cascade-step"
+          ],
+          "html": "<p class=\"cascade-step\">Step <!-- -->1<!-- --> of <!-- -->6</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".cascade-figure[data-tone=\"wait\"]:nth-child(1) > dt"
+          ],
+          "html": "<dt>Success</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #6e7a74, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".cascade-figure[data-tone=\"wait\"]:nth-child(2) > dt"
+          ],
+          "html": "<dt>Calls</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #6e7a74, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".cascade-figure[data-tone=\"wait\"]:nth-child(3) > dt"
+          ],
+          "html": "<dt>Slots</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #6e7a74, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    },
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/target-size?application=playwright",
+      "tags": [
+        "cat.sensory-and-visual-cues",
+        "wcag22aa",
+        "wcag258"
+      ],
+      "nodes": [
+        {
+          "target": [
+            ".lesson-step-dots > button[role=\"tab\"][type=\"button\"]:nth-child(1)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"true\" aria-label=\"The failure spreads because retries and a full set of slots turn one slow dependency into a queue., step 1\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (18.4px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 14.4px instead of at least 24px."
+        },
+        {
+          "target": [
+            ".lesson-step-dots > button[role=\"tab\"][type=\"button\"]:nth-child(2)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"Shedding requests can hide the damage if you only count the calls that were allowed to finish. This lab counts timeouts and rejected ",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            ".lesson-step-dots > button[role=\"tab\"][type=\"button\"]:nth-child(3)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"The same seed is the comparison. A change that only looks better on a different run has not been shown., step 3\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            ".lesson-step-dots > button[role=\"tab\"][type=\"button\"]:nth-child(4)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"Which control did you move, and which number told you it was the right one?, step 4\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"][type=\"button\"]:nth-child(5)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"What did the retry buy you, and what did it cost the next charge?, step 5\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"][type=\"button\"]:nth-child(6)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"If the provider stayed slow, which limit would you leave in place overnight?, step 6\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        }
+      ]
+    }
+  ],
+  "passes": 33,
+  "incomplete": 1
+}

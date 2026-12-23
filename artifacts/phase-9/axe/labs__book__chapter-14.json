@@ -1,0 +1,111 @@
+{
+  "route": "/labs/book/chapter-14",
+  "status": 200,
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "nodes": [
+        {
+          "target": [
+            "section:nth-child(1) > details > summary"
+          ],
+          "html": "<summary>Situation and terms</summary>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".tracking-\\[0\\.16em\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[color:var(--exp-faint)]\">A<!-- --> of <!-- -->D</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "section[aria-label=\"Live metrics\"] > details > summary"
+          ],
+          "html": "<summary>What each metric means</summary>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "div:nth-child(1) > .leading-snug.text-\\[0\\.78rem\\].text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"mt-1 text-[0.78rem] leading-snug text-[color:var(--exp-faint)]\">The launch estimate is 1,440 European Catalog reads a second.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "div:nth-child(2) > .leading-snug.text-\\[0\\.78rem\\].text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"mt-1 text-[0.78rem] leading-snug text-[color:var(--exp-faint)]\">Mean time a connection is held. The measured class is 12 ms. The planning case uses 18 ms.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "div:nth-child(3) > .leading-snug.text-\\[0\\.78rem\\].text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"mt-1 text-[0.78rem] leading-snug text-[color:var(--exp-faint)]\">Percent added for the planning case. The chapter uses 25 percent.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "div:nth-child(4) > .leading-snug.text-\\[0\\.78rem\\].text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"mt-1 text-[0.78rem] leading-snug text-[color:var(--exp-faint)]\">How many Catalog instances open a pool. The configuration uses four.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "div:nth-child(5) > .leading-snug.text-\\[0\\.78rem\\].text-\\[color\\:var\\(--exp-faint\\)\\]"
+          ],
+          "html": "<p class=\"mt-1 text-[0.78rem] leading-snug text-[color:var(--exp-faint)]\">The local pool size. The configuration uses 20.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    },
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/target-size?application=playwright",
+      "tags": [
+        "cat.sensory-and-visual-cues",
+        "wcag22aa",
+        "wcag258"
+      ],
+      "nodes": [
+        {
+          "target": [
+            "input[aria-label=\"Connections per instance\"]"
+          ],
+          "html": "<input class=\"run-token\" aria-label=\"Connections per instance\" title=\"Connections per instance\" inputmode=\"decimal\" size=\"2\" value=\"8\">",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (41px by 20.3px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 21.8px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[aria-label=\"One instance is down\"]"
+          ],
+          "html": "<button type=\"button\" class=\"run-token\" aria-label=\"One instance is down\" title=\"One instance is down\" aria-pressed=\"false\">False</button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (38px by 20.3px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 21.8px instead of at least 24px."
+        }
+      ]
+    }
+  ],
+  "passes": 32,
+  "incomplete": 2
+}

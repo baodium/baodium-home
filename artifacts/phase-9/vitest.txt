@@ -1,0 +1,23 @@
+
+> baodium@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /agent/repos/baodium-home
+
+ ✓ |node| src/lib/progress.test.ts (5 tests) 3ms
+ ✓ |node| src/lib/labs-filters.test.ts (3 tests) 2ms
+ ✓ |dom| src/components/ui/Tabs.test.tsx (2 tests) 117ms
+ ✓ |dom| src/components/ui/Table.test.tsx (1 test) 93ms
+ ✓ |dom| src/components/ui/Tooltip.test.tsx (1 test) 75ms
+ ✓ |dom| src/components/ui/Dialog.test.tsx (2 tests) 100ms
+ ✓ |node| src/lib/products/product-labs.characterization.test.ts (16 tests) 2306ms
+   ✓ Northlight: frankfurt > 60s broken is unhealthy; drain fra-2 then 60s resolves  363ms
+   ✓ Northlight: cache-key > broken is unhealthy; scoping live rule resolves  444ms
+   ✓ Northlight: resume > broken is unhealthy; PROGRESS_FIX path resolves  338ms
+
+ Test Files  7 passed (7)
+      Tests  30 passed (30)
+   Start at  05:54:44
+   Duration  3.15s (transform 756ms, setup 0ms, collect 2.59s, tests 2.70s, environment 1.55s, prepare 630ms)
+

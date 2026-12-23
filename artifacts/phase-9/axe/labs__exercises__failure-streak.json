@@ -1,0 +1,63 @@
+{
+  "route": "/labs/exercises/failure-streak",
+  "status": 200,
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "nodes": [
+        {
+          "target": [
+            ".cm-activeLine > .ͼp"
+          ],
+          "html": "<span class=\"ͼp\">def</span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.43 (foreground color: #c678dd, background color: #2b313d, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".ͼq:nth-child(3)"
+          ],
+          "html": "<span class=\"ͼq\">outcomes</span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.08 (foreground color: #e06c75, background color: #2b313d, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".ͼq:nth-child(5)"
+          ],
+          "html": "<span class=\"ͼq\">threshold</span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.08 (foreground color: #e06c75, background color: #2b313d, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".cm-line:nth-child(3) > .ͼw"
+          ],
+          "html": "<span class=\"ͼw\"># TODO 1: a success resets the streak.</span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.86 (foreground color: #7d8799, background color: #282c34, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".cm-line:nth-child(4) > .ͼw"
+          ],
+          "html": "<span class=\"ͼw\"># TODO 2: return the index when the streak reaches threshold.</span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.86 (foreground color: #7d8799, background color: #282c34, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    }
+  ],
+  "passes": 27,
+  "incomplete": 2
+}

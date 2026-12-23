@@ -1,0 +1,63 @@
+{
+  "route": "/labs/lessons/deployment",
+  "status": 200,
+  "violations": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/target-size?application=playwright",
+      "tags": [
+        "cat.sensory-and-visual-cues",
+        "wcag22aa",
+        "wcag258"
+      ],
+      "nodes": [
+        {
+          "target": [
+            "button[role=\"tab\"][type=\"button\"]:nth-child(1)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"true\" aria-label=\"The size of the incident is the share of traffic you leave on the bad release., step 1\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (18.4px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 14.4px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"][type=\"button\"]:nth-child(2)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"A canary only limits damage if someone is watching it and can take the traffic back., step 2\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"][type=\"button\"]:nth-child(3)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"Rollback stops the share. A fixed release also works when the customer numbers show the failures are gone., step 3\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"][type=\"button\"]:nth-child(4)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"At what failure rate did you judge the share was too large?, step 4\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"][type=\"button\"]:nth-child(5)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"What would you want the next ten minutes of the stable release to show before you tried again?, step 5\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"][type=\"button\"]:nth-child(6)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"Who is allowed to set that share to zero, and how long does it take them?, step 6\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        }
+      ]
+    }
+  ],
+  "passes": 31,
+  "incomplete": 2
+}

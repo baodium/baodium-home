@@ -1,0 +1,7 @@
+{
+  "route": "/labs/incidents/porch/slow-posts",
+  "status": 200,
+  "violations": [],
+  "passes": 32,
+  "incomplete": 2
+}

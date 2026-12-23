@@ -1,0 +1,42 @@
+{
+  "route": "/labs/incidents/northlight/stalls",
+  "status": 200,
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "nodes": [
+        {
+          "target": [
+            "li[data-tone=\"muted\"]"
+          ],
+          "html": "<li data-tone=\"muted\"><span aria-hidden=\"true\"></span>540p<strong>0.0%</strong></li>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.54 (foreground color: #9aa5a0, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "time"
+          ],
+          "html": "<time>10:33:00</time>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #8a948f, background color: #ffffff, font size: 8.6pt (11.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    }
+  ],
+  "passes": 31,
+  "incomplete": 2
+}

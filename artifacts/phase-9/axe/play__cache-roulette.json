@@ -1,0 +1,55 @@
+{
+  "route": "/play/cache-roulette",
+  "status": 200,
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "nodes": [
+        {
+          "target": [
+            "summary"
+          ],
+          "html": "<summary>Metric definitions</summary>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.42 (foreground color: #6e7a74, background color: #fdfefe, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    },
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/target-size?application=playwright",
+      "tags": [
+        "cat.sensory-and-visual-cues",
+        "wcag22aa",
+        "wcag258"
+      ],
+      "nodes": [
+        {
+          "target": [
+            "button[aria-label=\"Share one loader\"]"
+          ],
+          "html": "<button type=\"button\" class=\"run-token\" aria-label=\"Share one loader\" title=\"Share one loader\" aria-pressed=\"false\">each reader</button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (80px by 20.3px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.6px instead of at least 24px."
+        }
+      ]
+    }
+  ],
+  "passes": 30,
+  "incomplete": 1
+}
