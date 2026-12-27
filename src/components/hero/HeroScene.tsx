@@ -7,6 +7,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { KineticRoles } from "@/components/hero/KineticRoles";
 import { SignatureTrace } from "@/components/hero/SignatureTrace";
+import { ToptalBadge } from "@/components/hero/ToptalBadge";
 import { Magnetic } from "@/components/Magnetic";
 import { book } from "@/data/writing";
 import { useHeroMotionOk, usePrefersReducedMotion } from "@/lib/motion-prefs";
@@ -172,6 +173,15 @@ export function HeroScene({ hasVideo }: { hasVideo: boolean }) {
               >
                 Chapter 1 lab
               </Link>
+            </motion.div>
+
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : 1.55, ease }}
+              className="pointer-events-auto mt-4 lg:mt-6"
+            >
+              <ToptalBadge />
             </motion.div>
           </motion.div>
         </div>

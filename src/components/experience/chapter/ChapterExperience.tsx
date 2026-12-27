@@ -274,7 +274,7 @@ function ChapterSession({ killercodaUrl, runnerUrl, labUrl }: ChapterProps) {
                   : "The same product page, on real services.",
               body_md:
                 actId === "operate"
-                  ? "The flag is at 100%. The product page calls Recommendation Service, and every lookup waits on the pool.\n\nWork the pool from this state. The story stays here."
+                  ? "The flag is at 100%. The product page calls Recommendation Service, and every lookup waits on the pool.\n\nWork the pool from this state. The story continues from this act."
                   : "The product page calls Recommendation Service. Every lookup waits on the pool of 40. Start the store and turn the flag on.",
               view: "xray",
               target: 1,
@@ -305,7 +305,10 @@ function ChapterSession({ killercodaUrl, runnerUrl, labUrl }: ChapterProps) {
         <LessonSteps
           label="After the lesson"
           beats={[
-            { title: "Requests waited for a connection. The SQL stayed fast.", body: "" },
+            {
+              title: "Query time stayed near 70 ms while acquire p99 reached about 600 ms.",
+              body: "",
+            },
             { title: "One percent of customers can still fill one pool of 40.", body: "" },
             { title: "The flag stops new lookups. Connections already held still finish.", body: "" },
           ]}

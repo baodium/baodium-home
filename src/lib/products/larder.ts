@@ -187,7 +187,7 @@ export const LARDER_INCIDENTS: IncidentDef[] = [
     steps: [
       "In the support view you are signed in as Ruth. Open Orders, then her order from 10:39, and read the processor charges under it.",
       "Copy her checkout id and search the logs for it. Compare the idempotency key on each charge attempt, then read docs/payments-api.md in Code.",
-      "Check out on the processor test card to see it happen. Read charge.js and the storefront releases; the change that matters went out before 10:30.",
+      "Check out on the processor test card to see it happen. Read charge.js and the storefront releases; the relevant change went out before 10:30.",
       "Fix chargeCheckout, run the tests, and deploy. Refund the extra charges in Releases and config, then pay with the test card again.",
     ],
     checks: [

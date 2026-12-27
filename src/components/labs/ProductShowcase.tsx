@@ -110,14 +110,22 @@ export function ProductShowcase() {
         const resolved = def.incidents.filter((item) => progress[item.id]).length;
         return (
           <li key={id} className="hub-product">
-            <Link href={`/sre-labs/${id}/${next.id}`} className="hub-preview-link" tabIndex={-1} aria-hidden="true">
+            <Link
+              href={`/sre-labs/${id}/${next.id}`}
+              className="hub-preview-link"
+              aria-label={`Open ${def.name}: ${next.title}`}
+            >
               <Preview />
             </Link>
             <div className="hub-product-copy">
               <p className="hub-domain">
                 {def.domain} · {def.kind}
               </p>
-              <h3>{def.name}</h3>
+              <h3>
+                <Link href={`/sre-labs/${id}/${next.id}`} className="hub-product-title">
+                  {def.name}
+                </Link>
+              </h3>
               <p>{def.description}</p>
               <ol className="hub-incidents" aria-label={`${def.name} incidents`}>
                 {def.incidents.map((item) => (
