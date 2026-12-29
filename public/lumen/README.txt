@@ -1,4 +1,4 @@
-Lumen 1.36.13 download channel
+Lumen 1.36.14 download channel
 ===============================
 
 Install:
@@ -8,9 +8,9 @@ Update (keeps AI key):
   cd ~/lumen-portable && ./lumen update
 
 Direct downloads:
-  https://github.com/baodium/baodium-home/releases/download/lumen-v1.36.13/Install-Lumen.command
-  https://github.com/baodium/baodium-home/releases/download/lumen-v1.36.13/lumen-portable.tar.gz
-  https://github.com/baodium/baodium-home/releases/download/lumen-v1.36.13/lumen-portable-windows.zip
-  https://github.com/baodium/baodium-home/releases/download/lumen-v1.36.13/Lumen-mac.zip
+  https://github.com/baodium/baodium-home/releases/download/lumen-v1.36.14/Install-Lumen.command
+  https://github.com/baodium/baodium-home/releases/download/lumen-v1.36.14/lumen-portable.tar.gz
+  https://github.com/baodium/baodium-home/releases/download/lumen-v1.36.14/lumen-portable-windows.zip
+  https://github.com/baodium/baodium-home/releases/download/lumen-v1.36.14/Lumen-mac.zip
 
 Windows: see WINDOWS.md in the zip. License keys are personal — do not reshare.
