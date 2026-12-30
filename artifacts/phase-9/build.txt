@@ -1,0 +1,185 @@
+
+> baodium@0.1.0 prebuild
+> npm run content:validate && node scripts/convert-manuscript.mjs && node scripts/enhance-book-html.mjs
+
+
+> baodium@0.1.0 content:validate
+> npx --yes tsx content/validate.ts
+
+content ok: 10 incidents, 8 lessons, 20 exercises, 14 chapters
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-preface' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-acknowledgements' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch01_production_decisions_under_uncertainty' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch02_modeling_requests_latency_throughput' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch03_state_identity_data_ownership' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch04_service_communication_failure_propagation' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch05_caching_performance_optimization' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch06_containers_and_orchestration' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch07_data_access_storage_scaling' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch08_observability_system_visibility' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch09_guardrails_failure_containment' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch10_deployments_as_controlled_experiments' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch11_decomposing_complexity_monolith_to_services' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch12_event_driven_systems_stream_processing' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch13_machine_learning_systems_in_production' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-ch14_designing_from_production_experience' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-epilogue' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-appendix_a' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-appendix_b' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-appendix_c' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-worksheet' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-glossary' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-further_reading' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-index' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[WARNING] This document format requires a nonempty <title> element.
+  Defaulting to 'baodium-about_author' as the title.
+  To specify a title, use 'title' in metadata or --metadata title="...".
+[convert-manuscript] Converted 25 chapters → /agent/repos/baodium-home/src/generated/book
+[enhance-book-html] Enhanced 25 chapters — listings 99, callouts 39, katex 362, imgs-with-alt 37, missing-xrefs 8, leftover-fences 0, leftover-math 0, leftover-listing-meta 0
+[enhance-book-html] Enhanced 25 chapters — listings 99, callouts 39, katex 362, imgs-with-alt 37, missing-xrefs 8, leftover-fences 0, leftover-math 0, leftover-listing-meta 0
+
+> baodium@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 31ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.6s
+  Running TypeScript ...
+  Finished TypeScript in 9.0s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/143) ...
+  Generating static pages using 3 workers (35/143) 
+  Generating static pages using 3 workers (71/143) 
+  Generating static pages using 3 workers (107/143) 
+✓ Generating static pages using 3 workers (143/143) in 1651ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /apple-icon
+├ ○ /dev/ui
+├ ○ /icon
+├ ○ /labs
+├ ○ /news
+├ ○ /opengraph-image
+├ ○ /play
+├   /play/[slug]
+│ ├ ● /play/slo-watch
+│ ├ ● /play/traffic-surge
+│ ├ ● /play/cascade
+│ └ ● [+2 more paths]
+├ ○ /projects
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /sre-labs
+├   /sre-labs/[product]
+│ ├ ● /sre-labs/larder
+│ ├ ● /sre-labs/northlight
+│ └ ● /sre-labs/porch
+├   /sre-labs/[product]/[incident]
+│ ├ ● /sre-labs/larder/checkout-errors
+│ ├ ● /sre-labs/larder/slow-checkout
+│ ├ ● /sre-labs/larder/double-charge
+│ └ ● [+7 more paths]
+├ ○ /sre-labs/alert
+├ ○ /sre-labs/analytics
+├ ○ /sre-labs/api
+├ ○ /sre-labs/capacity
+├ ○ /sre-labs/cascade
+├ ○ /sre-labs/coding
+├ ƒ /sre-labs/coding/[problem]
+├ ○ /sre-labs/deployment
+├ ○ /sre-labs/instrument
+├ ○ /sre-labs/observability
+├   /sre-labs/observability/[lesson]
+│ ├ ● /sre-labs/observability/setup
+│ ├ ● /sre-labs/observability/metrics
+│ ├ ● /sre-labs/observability/promql
+│ └ ● [+5 more paths]
+├ ○ /sre-labs/slo
+├ ○ /system-design
+├   /system-design/[slug]
+│ ├ ● /system-design/preface
+│ ├ ● /system-design/acknowledgements
+│ ├ ● /system-design/chapter-1
+│ └ ● [+22 more paths]
+├ ○ /system-design/experience
+├   /system-design/experience/[slug]
+│ ├ ● /system-design/experience/chapter-2
+│ ├ ● /system-design/experience/chapter-4
+│ ├ ● /system-design/experience/chapter-5
+│ └ ● [+3 more paths]
+├ ○ /system-design/experience/chapter-1
+├ ○ /system-design/experience/chapter-3
+└ ○ /twitter-image
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

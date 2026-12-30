@@ -1,0 +1,118 @@
+{
+  "route": "/labs/lessons/analytics",
+  "status": 200,
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "nodes": [
+        {
+          "target": [
+            ".rounded-lg.px-2\\.5.py-2:nth-child(1) > dt > .hint.hint-plain"
+          ],
+          "html": "<span class=\"hint hint-plain\" tabindex=\"0\">Warehouse util<span class=\"hint-bubble\" role=\"tooltip\">Warehouse util is how busy the warehouse writers are. A high reading does not, by itself, mean ingest ",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".rounded-lg.px-2\\.5.py-2:nth-child(2) > dt > .hint.hint-plain"
+          ],
+          "html": "<span class=\"hint hint-plain\" tabindex=\"0\">Short burn<span class=\"hint-bubble\" role=\"tooltip\">Short burn is the 12-second window against the 99.5 percent budget.</span></span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".rounded-lg.px-2\\.5.py-2:nth-child(3) > dt > .hint.hint-plain"
+          ],
+          "html": "<span class=\"hint hint-plain\" tabindex=\"0\">Long burn<span class=\"hint-bubble\" role=\"tooltip\">Long burn is the 60-second window. A page waits until it agrees with the short window.</span></span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".rounded-lg.px-2\\.5.py-2:nth-child(4) > dt > .hint.hint-plain"
+          ],
+          "html": "<span class=\"hint hint-plain\" tabindex=\"0\">Clock<span class=\"hint-bubble\" role=\"tooltip\">Clock is simulation seconds rather than wall time.</span></span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".text-\\[0\\.68rem\\]"
+          ],
+          "html": "<p class=\"font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--exp-faint)]\">Step <!-- -->1<!-- --> of <!-- -->6</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.18 (foreground color: #6e7a74, background color: #f6f8f7, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    },
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/target-size?application=playwright",
+      "tags": [
+        "cat.sensory-and-visual-cues",
+        "wcag22aa",
+        "wcag258"
+      ],
+      "nodes": [
+        {
+          "target": [
+            "button[role=\"tab\"]:nth-child(1)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"true\" aria-label=\"A page should describe pipelines that are still failing. A busy warehouse alone is not enough., step 1\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (18.4px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 14.4px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"]:nth-child(2)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"Warehouse rejects and late batches are different miss classes from a busy writer pool., step 2\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"]:nth-child(3)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"The burn-rate page still needs both the 12-second window and the 60-second window., step 3\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"]:nth-child(4)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"Which scene was easiest to mistake for an incident, and what record separated them?, step 4\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"]:nth-child(5)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"How would you tell a late-batch miss from a warehouse reject in the telemetry?, step 5\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        },
+        {
+          "target": [
+            "button[role=\"tab\"]:nth-child(6)"
+          ],
+          "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-label=\"Who is woken by this page, and what do you expect them to do in the first five minutes?, step 6\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (7.2px by 7.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 3.2px instead of at least 24px."
+        }
+      ]
+    }
+  ],
+  "passes": 30,
+  "incomplete": 1
+}

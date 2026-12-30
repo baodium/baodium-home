@@ -1,0 +1,182 @@
+[
+  {
+    "url": "/",
+    "jsKb": 508,
+    "budget": 130,
+    "pass": false,
+    "lcp": 742,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/about",
+    "jsKb": 160,
+    "budget": 130,
+    "pass": false,
+    "lcp": 651,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/book",
+    "jsKb": 467,
+    "budget": 130,
+    "pass": false,
+    "lcp": 822,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/book/chapter-1",
+    "jsKb": 467,
+    "budget": 300,
+    "pass": false,
+    "lcp": 862,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/labs",
+    "jsKb": 460,
+    "budget": 130,
+    "pass": false,
+    "lcp": 747,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/labs/book",
+    "jsKb": 439,
+    "budget": 130,
+    "pass": false,
+    "lcp": 730,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/labs/book/chapter-1",
+    "jsKb": 363,
+    "budget": 300,
+    "pass": false,
+    "lcp": 888,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/labs/exercises",
+    "jsKb": 202,
+    "budget": 130,
+    "pass": false,
+    "lcp": 761,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/labs/exercises/status-counts",
+    "jsKb": 482,
+    "budget": 300,
+    "pass": false,
+    "lcp": 711,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/labs/incidents/larder/checkout-errors",
+    "jsKb": 437,
+    "budget": 300,
+    "pass": false,
+    "lcp": 940,
+    "cls": 0.002,
+    "tbt": 0
+  },
+  {
+    "url": "/labs/incidents/northlight/stalls",
+    "jsKb": 437,
+    "budget": 300,
+    "pass": false,
+    "lcp": 1044,
+    "cls": 0.001,
+    "tbt": 54
+  },
+  {
+    "url": "/labs/incidents/porch/signin",
+    "jsKb": 437,
+    "budget": 300,
+    "pass": false,
+    "lcp": 925,
+    "cls": 0.002,
+    "tbt": 0
+  },
+  {
+    "url": "/labs/lessons",
+    "jsKb": 546,
+    "budget": 130,
+    "pass": false,
+    "lcp": 725,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/labs/lessons/slo",
+    "jsKb": 270,
+    "budget": 130,
+    "pass": false,
+    "lcp": 796,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/labs/local",
+    "jsKb": 206,
+    "budget": 130,
+    "pass": false,
+    "lcp": 721,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/news",
+    "jsKb": 231,
+    "budget": 130,
+    "pass": false,
+    "lcp": 645,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/play",
+    "jsKb": 373,
+    "budget": 130,
+    "pass": false,
+    "lcp": 801,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/play/slo-watch",
+    "jsKb": 373,
+    "budget": 300,
+    "pass": false,
+    "lcp": 822,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/projects",
+    "jsKb": 154,
+    "budget": 130,
+    "pass": false,
+    "lcp": 712,
+    "cls": 0,
+    "tbt": 0
+  },
+  {
+    "url": "/sre-labs/observability",
+    "jsKb": 206,
+    "budget": 130,
+    "pass": false,
+    "lcp": 713,
+    "cls": 0,
+    "tbt": 0
+  }
+]
